@@ -4,30 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>404 — LYRICX</title>
-<meta name="description" content="This page does not exist. Return to LYRICX.">
+<meta name="description" content="This dimension does not exist. Return to the LYRICX music universe.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Press+Start+2P&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts.css">
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="/styles.css?v=10">
+<link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <body>
 
-<div class="bg-stage" aria-hidden="true">
-  <div class="aurora-orb o1"></div>
-  <div class="aurora-orb o2"></div>
-  <div class="aurora-orb o3"></div>
-  <div class="bg-grid"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="universe-bg" aria-hidden="true">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="perspective-floor-wrap"><div class="perspective-floor"></div></div>
   <canvas id="scene3d"></canvas>
 </div>
+<div class="pixel-noise" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="/"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></a>
+    <a class="hud-brand" href="/"><span class="brand-cube" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="/">HOME</a>
       <a href="/music.html">MUSIC</a>
@@ -39,7 +41,7 @@
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="/download.html" class="start-btn">GET APP ▶</a>
+      <a href="/download.html" class="btn-3d btn-sm magnetic">GET APP ▶</a>
       <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -48,38 +50,42 @@
 <main id="top">
   <section class="page-hero" style="text-align:center;border-bottom:none">
     <div class="page-hero-inner reveal" style="margin:0 auto">
-      <p class="tag">System Error · 404</p>
-      <h1>TRACK <span class="neon">NOT FOUND</span></h1>
-      <p class="page-sub" style="margin-left:auto;margin-right:auto">The page you are looking for does not exist. Head back to the LYRICX home stage.</p>
-      <div class="page-meta" style="justify-content:center"><span>ERROR 404</span><span>PAGE NOT FOUND</span><span>LYRICX</span></div>
-      <div class="hero-actions" style="justify-content:center;margin-top:30px">
-        <a href="/" class="arcade-btn primary">BACK TO HOME ▶</a>
-        <a href="/music.html" class="arcade-btn ghost">EXPLORE MUSIC ▶</a>
+      <p class="tag-pill pink pixel-label">Signal Lost · Error 404</p>
+      <h1>DIMENSION <span class="neon-orange-pink">NOT FOUND.</span></h1>
+      <p class="page-sub" style="margin-left:auto;margin-right:auto">The frequency you are looking for does not exist. Return to the main LYRICX universe.</p>
+      <div class="page-meta" style="justify-content:center"><span>ERROR 404</span><span>OFFLINE SIGNAL</span><span>LYRICX</span></div>
+      <div class="hero-actions" style="justify-content:center;margin-top:32px">
+        <a href="/" class="btn-3d magnetic">[ RETURN HOME ]</a>
+        <a href="/music.html" class="btn-3d ghost magnetic">EXPLORE MUSIC ▶</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
+  <div class="footer-divider" aria-hidden="true"></div>
   <div class="footer-inner">
     <div>
-      <h2>THANKS FOR <span class="neon">LISTENING.</span></h2>
-      <h3>KEEP THE MUSIC ALIVE.</h3>
+      <div class="footer-brand">
+        <span class="brand-cube" aria-hidden="true">LX</span>
+        <span class="font-orbitron" style="font-size:18px;font-weight:800">LYRICX</span>
+      </div>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="neon-purple-pink">THE MUSIC DOESN'T.”</span></h2>
     </div>
     <div class="footer-grid">
-      <div><h4>LYRICX</h4><a href="/">HOME</a><a href="/music.html">MUSIC</a><a href="/download.html">DOWNLOADS</a><a href="/about.html">ABOUT</a></div>
-      <div><h4>LINKS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">ISSUES ↗</a></div>
+      <div><h4>NAVIGATION</h4><a href="/">HOME</a><a href="/music.html">MUSIC</a><a href="/about.html">ABOUT</a><a href="/download.html">DOWNLOAD</a></div>
+      <div><h4>PORTALS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> LYRICX — ALL RIGHTS RESERVED.</span>
-    <span>DEVELOPED BY <span class="neon">AARON</span></span>
+    <span>DEVELOPED BY <span class="neon-blue-cyan">AARON</span></span>
     <button id="backTop">▲ BACK TO TOP</button>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/scene3d.js?v=10"></script>
-<script src="/app.js?v=10"></script>
+<script src="/scene3d.js?v=12"></script>
+<script src="/app.js?v=12"></script>
 </body>
 </html>
