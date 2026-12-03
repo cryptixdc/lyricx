@@ -4,32 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — LYRICX</title>
-<meta name="description" content="LYRICX is a digital universe built for music lovers. Discover iconic English tracks and explore a unique retro-inspired experience.">
-<link rel="canonical" href="https://cryptixdc.github.io/about.html">
+<meta name="description" content="About LYRICX: an open-source YouTube Music player and 18-style Spotify lyric visualizer crafted for visual music lovers.">
+<meta name="application-name" content="LYRICX">
+<meta name="apple-mobile-web-app-title" content="LYRICX">
+<meta property="og:site_name" content="LYRICX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About — LYRICX">
+<meta property="og:description" content="Learn about LYRICX, its 18 lyric visualizer styles, 6 animated shader backgrounds, and desktop/mobile builds.">
+<meta property="og:url" content="https://lyricxy.github.io/about.html">
+<meta property="og:image" content="https://lyricxy.github.io/favicon.png">
+<link rel="canonical" href="https://lyricxy.github.io/about.html">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "LYRICX",
+  "url": "https://lyricxy.github.io/"
+}
+</script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
-<div class="crt" aria-hidden="true"><span class="scan"></span><span class="vignette"></span></div>
+<div class="bg-stage" aria-hidden="true">
+  <div class="aurora-orb o1"></div>
+  <div class="aurora-orb o2"></div>
+  <div class="aurora-orb o3"></div>
+  <div class="bg-grid"></div>
+  <canvas id="scene3d"></canvas>
+</div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <div class="boot" id="boot" aria-hidden="true">
   <div class="boot-box">
-    <div class="boot-logo">LYRICX<span class="cursor">_</span></div>
+    <div class="boot-logo">LYRICX</div>
     <div class="boot-lines" id="bootLines"></div>
     <div class="boot-bar"><i></i></div>
-    <p class="boot-hint">LOADING MUSIC UNIVERSE…</p>
+    <p class="boot-hint">Loading universe</p>
   </div>
 </div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="index.html"><span class="pixel-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>LYRICX</span></a>
+    <a class="hud-brand" href="index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html">HOME</a>
       <a href="music.html">MUSIC</a>
@@ -41,7 +65,7 @@
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="start-btn magnetic">GET APP ▶</a>
+      <a href="download.html" class="start-btn">GET APP ▶</a>
       <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -50,67 +74,69 @@
 <main id="top">
 
   <section class="page-hero">
-    <div class="particles" id="particles" aria-hidden="true"></div>
-    <div class="page-hero-inner">
-      <p class="tag">// ABOUT THIS WORLD</p>
-      <h1 class="glitch" data-text="MORE THAN JUST MUSIC.">MORE THAN JUST <span class="neon">MUSIC.</span></h1>
-      <p class="page-sub">LYRICX is a digital universe built for music lovers. Discover iconic English tracks, explore a unique retro-inspired experience and find your next favourite sound.</p>
-      <div class="page-meta"><span>EST. 2026</span><span>ENGLISH MUSIC</span><span>4 PLATFORMS</span><span>AGPL-3.0</span></div>
+    <div class="page-hero-inner reveal">
+      <p class="tag">About LYRICX</p>
+      <h1>MORE THAN JUST <span class="neon">MUSIC.</span></h1>
+      <p class="page-sub">LYRICX turns every song into an interactive lyric canvas — combining kinetic typography, shaders, and cover-driven colour palettes.</p>
+      <div class="page-meta"><span>EST. 2026</span><span>18 VISUALIZERS</span><span>4 PLATFORMS</span><span>AGPL-3.0</span></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="about-panel reveal">
+    <div class="about-panel reveal" data-tilt data-tilt-strength="4">
       <div class="about-deco" aria-hidden="true">
-        <div class="pixel-heart">♥</div>
-        <div class="pixel-bars"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="pixel-cube"></div>
+        <div class="orbital-core">
+          <div class="orbital-ring"></div>
+          <div class="orbital-ring r2"></div>
+          <div class="pixel-heart">♫</div>
+        </div>
+        <div class="eq-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="about-copy">
-        <p class="tag">// PLAYER PROFILE</p>
+        <p class="tag">Engine Profile</p>
         <h2>BUILT FOR THE <span class="neon">LOVE OF SOUND.</span></h2>
-        <p class="about-text">LYRICX takes the feeling of an old arcade and points it at modern music discovery. No infinite feed. No algorithm chasing your attention. Just a small, deliberate collection of English tracks, presented like items in a game inventory.</p>
-        <p class="about-text">Every cover is real. Every card opens an official destination. The experience is designed to feel like a mysterious retro gaming operating system where music is the main event.</p>
+        <p class="about-text">LYRICX strips away cluttered feeds and treats music listening like stepping inside an interactive art stage. Whether you stream directly from YouTube Music or run Spotify in the background with the Visualizer edition, every lyric line comes alive.</p>
+        <p class="about-text">Every cover generates a matching theme. Every visualizer style — from Metaphor's ink metaballs to Diorama's 3D scenes, Hanabi's fireworks, and Monet's brushstrokes — renders smoothly in real time.</p>
         <div class="info-box">
-          <p><span class="prompt">&gt;</span> GENRE : ENGLISH / POP / ALTERNATIVE</p>
-          <p><span class="prompt">&gt;</span> TRACKS : 12 CURATED</p>
-          <p><span class="prompt">&gt;</span> PLATFORMS : WIN · MAC · LINUX · ANDROID</p>
-          <p><span class="prompt">&gt;</span> STATUS : ONLINE<span class="cursor">_</span></p>
+          <p><span class="prompt">&gt;</span> MAIN EDITION : YOUTUBE MUSIC (WIN · MAC · LINUX · ANDROID)</p>
+          <p><span class="prompt">&gt;</span> VISUALIZER EDITION : SPOTIFY BACKGROUND SYNC (WIN · MAC · LINUX)</p>
+          <p><span class="prompt">&gt;</span> STYLES : 18 LYRIC ENGINES + 6 SHADER BACKGROUNDS</p>
+          <p><span class="prompt">&gt;</span> LICENSE : OPEN SOURCE AGPL-3.0</p>
         </div>
       </div>
     </div>
 
     <div class="about-stats reveal">
-      <div><strong>12</strong><span>CURATED TRACKS</span></div>
-      <div><strong>04</strong><span>PLATFORMS</span></div>
-      <div><strong>1.0.0</strong><span>VERSION</span></div>
+      <div data-tilt><strong data-count="18" data-pad="2">18</strong><span>LYRIC VISUALIZER STYLES</span></div>
+      <div data-tilt><strong data-count="12" data-pad="2">12</strong><span>CURATED TRACKS</span></div>
+      <div data-tilt><strong>1.0.0</strong><span>RELEASE VERSION</span></div>
     </div>
   </section>
 
   <section class="section">
     <div class="section-head reveal">
-      <p class="tag">// PLAYER'S CODE</p>
+      <p class="tag">Design Principles</p>
       <h2>THE RULES OF THIS <span class="neon">WORLD</span></h2>
-      <p>Four rules keep the universe focused.</p>
+      <p>Four principles keep LYRICX focused and fast.</p>
     </div>
     <div class="rule-grid">
-      <div class="rule-card reveal"><span class="rule-num">01</span><h3>ENGLISH ONLY</h3><p>A curated English-language collection. No regional-language filler, no endless catalog.</p></div>
-      <div class="rule-card reveal"><span class="rule-num">02</span><h3>REAL ARTWORK</h3><p>Official album covers, stored locally. No generated covers, no random stock photos.</p></div>
-      <div class="rule-card reveal"><span class="rule-num">03</span><h3>PURE DISCOVERY</h3><p>No song text, no fake playback. Just the music, the artwork and the feeling.</p></div>
-      <div class="rule-card reveal"><span class="rule-num">04</span><h3>OFFICIAL LINKS</h3><p>Every track opens its official YouTube Music destination. Every app build comes from GitHub Releases.</p></div>
+      <div class="rule-card reveal" data-tilt><span class="rule-num">01</span><h3>FOCUSED SOURCES</h3><p>One dedicated YouTube Music build and one dedicated Spotify background Visualizer edition — zero bloated cross-platform clutter.</p></div>
+      <div class="rule-card reveal" data-tilt><span class="rule-num">02</span><h3>18 KINETIC STYLES</h3><p>Switch effortlessly between Metaphor, Diorama, Hanabi, Monet, Nebbia, Tempera, Classic, and more in real time.</p></div>
+      <div class="rule-card reveal" data-tilt><span class="rule-num">03</span><h3>REAL-TIME SYNC</h3><p>Desktop system-media detection (Windows SMTC, macOS AppleScript, Linux MPRIS) pairs with online LRCLIB lyric matching.</p></div>
+      <div class="rule-card reveal" data-tilt><span class="rule-num">04</span><h3>OPEN RELEASES</h3><p>Every installer is built transparently in GitHub Actions and published directly to GitHub Releases under AGPL-3.0.</p></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="cta-band reveal">
+    <div class="cta-band reveal" data-tilt data-tilt-strength="4">
       <div>
-        <p class="tag">// NEXT LEVEL</p>
-        <h2>READY TO <span class="neon">PRESS START?</span></h2>
-        <p>Explore the collection or take LYRICX with you on desktop and Android.</p>
+        <p class="tag">Next Level</p>
+        <h2>READY TO <span class="neon">PRESS PLAY?</span></h2>
+        <p>Explore the curated collection or install LYRICX on your desktop or Android phone.</p>
       </div>
       <div class="cta-actions">
-        <a href="music.html" class="arcade-btn primary magnetic">EXPLORE MUSIC ▶</a>
-        <a href="download.html" class="arcade-btn ghost magnetic">DOWNLOAD ▶</a>
+        <a href="music.html" class="arcade-btn ghost">EXPLORE MUSIC ▶</a>
+        <a href="download.html" class="arcade-btn primary">DOWNLOAD ▶</a>
       </div>
     </div>
   </section>
@@ -119,8 +145,8 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <h2 class="glitch" data-text="THANKS FOR PLAYING.">THANKS FOR PLAYING.</h2>
-      <h3 class="neon">KEEP THE MUSIC ALIVE.</h3>
+      <h2>THANKS FOR <span class="neon">LISTENING.</span></h2>
+      <h3>KEEP THE MUSIC ALIVE.</h3>
     </div>
     <div class="footer-grid">
       <div><h4>LYRICX</h4><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="download.html">DOWNLOADS</a><a href="about.html">ABOUT</a></div>
@@ -135,6 +161,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=8"></script>
+<script src="scene3d.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

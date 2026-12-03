@@ -3,35 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LYRICX — Enter the World of Music</title>
-<meta name="description" content="LYRICX — a curated retro arcade universe for English music discovery. Explore iconic tracks, choose your system and download the app.">
-<link rel="canonical" href="https://cryptixdc.github.io/">
+<title>LYRICX — Lyrics, Reimagined</title>
+<meta name="description" content="LYRICX — YouTube Music player and 18-style Spotify lyric visualizer for Windows, macOS, Linux and Android.">
+<meta name="application-name" content="LYRICX">
+<meta name="apple-mobile-web-app-title" content="LYRICX">
+<meta property="og:site_name" content="LYRICX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LYRICX — Lyrics, Reimagined">
+<meta property="og:description" content="A focused music player and 18-style lyric visualizer for Windows, macOS, Linux and Android.">
+<meta property="og:url" content="https://lyricxy.github.io/">
+<meta property="og:image" content="https://lyricxy.github.io/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LYRICX — Lyrics, Reimagined">
+<meta name="twitter:description" content="YouTube Music player and 18-style Spotify lyric visualizer.">
+<link rel="canonical" href="https://lyricxy.github.io/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="fonts.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "LYRICX",
+      "alternateName": ["LYRICX Music", "LYRICX Visualizer"],
+      "url": "https://lyricxy.github.io/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "LYRICX",
+      "operatingSystem": "Windows, macOS, Linux, Android",
+      "applicationCategory": "MultimediaApplication",
+      "softwareVersion": "1.0.0",
+      "url": "https://lyricxy.github.io/download.html",
+      "author": { "@type": "Person", "name": "Aaron" }
+    }
+  ]
+}
+</script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
-<div class="crt" aria-hidden="true"><span class="scan"></span><span class="vignette"></span></div>
+<div class="bg-stage" aria-hidden="true">
+  <div class="aurora-orb o1"></div>
+  <div class="aurora-orb o2"></div>
+  <div class="aurora-orb o3"></div>
+  <div class="bg-grid"></div>
+  <canvas id="scene3d"></canvas>
+</div>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <!-- BOOT -->
 <div class="boot" id="boot" aria-hidden="true">
   <div class="boot-box">
-    <div class="boot-logo">LYRICX<span class="cursor">_</span></div>
+    <div class="boot-logo">LYRICX</div>
     <div class="boot-lines" id="bootLines"></div>
     <div class="boot-bar"><i></i></div>
-    <p class="boot-hint">LOADING MUSIC UNIVERSE…</p>
+    <p class="boot-hint">Lyrics, reimagined</p>
   </div>
 </div>
 
 <!-- NAV -->
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="index.html"><span class="pixel-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>LYRICX</span></a>
+    <a class="hud-brand" href="index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html" class="active" aria-current="page">HOME</a>
       <a href="music.html">MUSIC</a>
@@ -43,7 +84,7 @@
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="start-btn magnetic">GET APP ▶</a>
+      <a href="download.html" class="start-btn">GET APP ▶</a>
       <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -53,100 +94,107 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="particles" id="particles" aria-hidden="true"></div>
     <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="blink-label">● SYSTEM ONLINE — PLAYER 1 READY</p>
-        <h1 class="glitch" data-text="ENTER THE WORLD">ENTER THE WORLD</h1>
-        <h2 class="glitch" data-text="OF LYRICX">OF <span class="neon">LYRICX</span></h2>
-        <p class="hero-sub">YOUR MUSIC. YOUR UNIVERSE. YOUR NEXT LEVEL.</p>
-        <p class="hero-lede">A curated arcade of iconic English tracks. Discover a sound, unlock a feeling, press start again.</p>
+      <div class="hero-copy reveal">
+        <p class="blink-label"><span class="pulse-dot" aria-hidden="true"></span> LYRICX v1.0.0 — TWO EDITIONS READY</p>
+        <h1>ENTER THE WORLD OF <span class="neon">LYRICX</span></h1>
+        <p class="hero-sub">Lyrics, reimagined in real time.</p>
+        <p class="hero-lede">A focused music experience built around YouTube Music, paired with a standalone Spotify desktop visualizer packing 18 kinetic lyric styles and 6 live shader backgrounds.</p>
         <div class="hero-actions">
-          <a href="music.html" class="arcade-btn primary magnetic">START EXPLORING ▶</a>
-          <a href="download.html" class="arcade-btn ghost magnetic">GET THE APP ▶</a>
+          <a href="download.html" class="arcade-btn primary">DOWNLOAD LYRICX ▶</a>
+          <a href="music.html" class="arcade-btn ghost">EXPLORE TRACKS ▶</a>
         </div>
-        <div class="terminal">
-          <p><span class="prompt">&gt;</span> LYRICX SYSTEM v1.0.0</p>
-          <p><span class="prompt">&gt;</span> MUSIC UNIVERSE LOADED<span class="cursor">_</span></p>
-          <p><span class="prompt">&gt;</span> READY PLAYER ONE</p>
+        <div class="hero-stats">
+          <div class="hero-pill"><strong>18</strong> Visualizer Styles</div>
+          <div class="hero-pill"><strong>06</strong> Animated Backgrounds</div>
+          <div class="hero-pill"><strong>Win · Mac · Linux · Android</strong></div>
         </div>
       </div>
-      <div class="hero-machine">
-        <div class="screen-frame">
-          <div class="screen">
-            <div class="screen-top"><span>LYRICX.EXE</span><span class="screen-dots">■ ■ ■</span></div>
-            <div class="screen-body">
-              <div class="big-logo glitch" data-text="LX">LX</div>
-              <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="screen-caption">NOW LOADING : THE MUSIC WORLD</p>
-              <div class="screen-bar"><i></i></div>
+
+      <div class="stage-3d-wrap reveal">
+        <div class="stage-3d-card" data-tilt data-tilt-strength="12">
+          <span class="float-badge b1">★ 18 LIVE STYLES</span>
+          <span class="float-badge b2">SPOTIFY + YTM</span>
+          <div class="stage-3d-top">
+            <span>LYRICX.STAGE</span>
+            <span class="stage-3d-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="stage-visual">
+            <div class="stage-rings" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="stage-mark">LYRICX</div>
+            <div class="eq-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="stage-lyric-preview">
+              <p class="stage-lyric-line" id="stageLyricLine">I said, ooh, I'm blinded by the lights</p>
+              <p class="stage-lyric-sub" id="stageLyricSub">The Weeknd · Synced word timing</p>
             </div>
           </div>
+          <div class="stage-3d-footer">
+            <span>Active engine:</span>
+            <span class="stage-chip" id="stageStyleChip">METAPHOR</span>
+          </div>
         </div>
-        <span class="pixel-badge b1">★ 8-BIT SOUL</span>
-        <span class="pixel-badge b2">ENGLISH EDITION</span>
       </div>
     </div>
   </section>
 
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true"><div class="ticker-track">
-    <span>★ CURATED ENGLISH CLASSICS ★ NO FILLER. JUST ICONS. ★ PRESS START TO DISCOVER ★ 12 TRACKS. INFINITE FEELING. ★</span>
-    <span>★ CURATED ENGLISH CLASSICS ★ NO FILLER. JUST ICONS. ★ PRESS START TO DISCOVER ★ 12 TRACKS. INFINITE FEELING. ★</span>
+    <span>★ 18 KINETIC LYRIC STYLES ★ 6 SHADER BACKGROUNDS ★ SPOTIFY BACKGROUND VISUALIZER ★ YOUTUBE MUSIC EDITION ★ CURATED TRACKS ★</span>
+    <span>★ 18 KINETIC LYRIC STYLES ★ 6 SHADER BACKGROUNDS ★ SPOTIFY BACKGROUND VISUALIZER ★ YOUTUBE MUSIC EDITION ★ CURATED TRACKS ★</span>
   </div></div>
 
   <!-- FEATURED -->
   <section class="section">
     <div class="section-head reveal">
-      <p class="tag">// LEVEL 01 — FEATURED TRACKS</p>
-      <h2>PRESS START ON A <span class="neon">CLASSIC</span></h2>
-      <p>Three picks from the collection. The full inventory waits on the music page.</p>
+      <p class="tag">Featured Sound</p>
+      <h2>PRESS PLAY ON A <span class="neon">CLASSIC</span></h2>
+      <p>Three picks from our curated collection. Explore all twelve official tracks on the Music page.</p>
     </div>
     <div class="inventory" id="inventory" data-limit="3"></div>
-    <div class="center-cta reveal"><a href="music.html" class="arcade-btn magnetic">VIEW ALL 12 TRACKS ▶</a></div>
+    <div class="center-cta reveal"><a href="music.html" class="arcade-btn ghost">VIEW ALL 12 TRACKS ▶</a></div>
   </section>
 
   <!-- LEVEL SELECT -->
   <section class="section">
     <div class="section-head reveal">
-      <p class="tag">// LEVEL SELECT</p>
-      <h2>EXPLORE THE <span class="neon">UNIVERSE</span></h2>
-      <p>Three doors. One music universe. Pick a level and press start.</p>
+      <p class="tag">Explore LYRICX</p>
+      <h2>THREE WAYS INTO THE <span class="neon">UNIVERSE</span></h2>
+      <p>Browse curated songs, learn how the lyric engines work, or grab your platform build.</p>
     </div>
     <div class="level-grid">
-      <a class="level-card reveal" href="music.html">
+      <a class="level-card reveal" data-tilt href="music.html">
         <span class="level-num">01</span>
         <span class="level-icon" aria-hidden="true">♪</span>
         <h3>MUSIC</h3>
-        <p>Twelve curated English tracks with official artwork and destinations.</p>
-        <span class="level-link">ENTER LEVEL ▶</span>
+        <p>Twelve curated English tracks with official album artwork and direct YouTube Music destinations.</p>
+        <span class="level-link">EXPLORE TRACKS ▶</span>
       </a>
-      <a class="level-card reveal" href="about.html">
+      <a class="level-card reveal" data-tilt href="about.html">
         <span class="level-num">02</span>
-        <span class="level-icon" aria-hidden="true">♥</span>
+        <span class="level-icon" aria-hidden="true">✦</span>
         <h3>ABOUT</h3>
-        <p>The story, the rules and the idea behind the LYRICX universe.</p>
-        <span class="level-link">ENTER LEVEL ▶</span>
+        <p>The philosophy behind LYRICX, its 18 lyric styles, cover-driven themes, and dual editions.</p>
+        <span class="level-link">READ THE STORY ▶</span>
       </a>
-      <a class="level-card reveal" href="download.html">
+      <a class="level-card reveal" data-tilt href="download.html">
         <span class="level-num">03</span>
         <span class="level-icon" aria-hidden="true">▼</span>
         <h3>DOWNLOAD</h3>
-        <p>Windows, macOS, Linux and Android. Version 1.0.0 is ready to install.</p>
-        <span class="level-link">ENTER LEVEL ▶</span>
+        <p>Installers for Windows, macOS, Linux &amp; Android, plus the desktop Spotify Visualizer edition.</p>
+        <span class="level-link">GET THE APP ▶</span>
       </a>
     </div>
   </section>
 
   <!-- CTA -->
   <section class="section">
-    <div class="cta-band reveal">
+    <div class="cta-band reveal" data-tilt data-tilt-strength="4">
       <div>
-        <p class="tag">// READY PLAYER ONE</p>
+        <p class="tag">Ready to Listen</p>
         <h2>TAKE LYRICX <span class="neon">EVERYWHERE.</span></h2>
-        <p>Windows, macOS, Linux and Android. One music universe, four ways to play.</p>
+        <p>Choose the full YouTube Music player or the Spotify background Visualizer edition for desktop.</p>
       </div>
-      <a href="download.html" class="arcade-btn primary magnetic">DOWNLOAD LYRICX ▶</a>
+      <a href="download.html" class="arcade-btn primary">DOWNLOAD LYRICX ▶</a>
     </div>
   </section>
 </main>
@@ -155,8 +203,8 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <h2 class="glitch" data-text="THANKS FOR PLAYING.">THANKS FOR PLAYING.</h2>
-      <h3 class="neon">KEEP THE MUSIC ALIVE.</h3>
+      <h2>THANKS FOR <span class="neon">LISTENING.</span></h2>
+      <h3>KEEP THE MUSIC ALIVE.</h3>
     </div>
     <div class="footer-grid">
       <div><h4>LYRICX</h4><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="download.html">DOWNLOADS</a><a href="about.html">ABOUT</a></div>
@@ -171,6 +219,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=8"></script>
+<script src="scene3d.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
