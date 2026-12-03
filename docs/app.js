@@ -1,4 +1,4 @@
-/* LYRICX — interactive 3D tilt, scroll animations, theme switch & curated track inventory */
+/* LYRICX — Neon Morphism 3D interactions, cursor glow, magnetic buttons, scroll animations & curated English songs */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -24,20 +24,34 @@
       boot.parentNode.removeChild(boot);
     } else {
       var bootLines = $('#bootLines');
-      ['LYRICX ENGINE v1.0.0', 'CALIBRATING 3D LYRIC STAGE…'].forEach(function (line, i) {
+      ['LYRICX UNIVERSE v1.0.0', 'LOADING 3D AUDIO DIMENSION…'].forEach(function (line, i) {
         setTimeout(function () {
           if (!bootLines) return;
           var p = document.createElement('p');
-          p.textContent = line;
+          p.textContent = '> ' + line;
           bootLines.appendChild(p);
         }, 120 + i * 320);
       });
       try { sessionStorage.setItem('lyricx-booted', '1'); } catch (e) {}
       setTimeout(function () {
         boot.classList.add('hide');
-        setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 500);
-      }, 1250);
+        setTimeout(function () { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 450);
+      }, 1150);
     }
+  }
+
+  /* ---------- interactive glowing cursor ---------- */
+  var cursorGlow = $('#cursorGlow');
+  if (cursorGlow && !reducedMotion) {
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      cursorGlow.classList.add('active');
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () {
+      cursorGlow.classList.remove('active');
+    });
   }
 
   /* ---------- theme ---------- */
@@ -50,7 +64,7 @@
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('lyricx-site-theme', next); } catch (e) {}
-      notify(next === 'light' ? 'Light theme active' : 'Dark theme active');
+      notify(next === 'light' ? 'Light dimension active' : 'Dark dimension active');
     });
   }
 
@@ -69,11 +83,11 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- helpers ---------- */
+  /* ---------- year ---------- */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- staggered scroll reveal ---------- */
+  /* ---------- staggered scroll reveals ---------- */
   var io = null;
   function observeReveals(nodes) {
     if (!nodes.length) return;
@@ -86,11 +100,11 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
       }
       nodes.forEach(function (el, idx) {
         if (!el.style.getPropertyValue('--delay')) {
-          el.style.setProperty('--delay', Math.min(idx % 6, 5) * 75 + 'ms');
+          el.style.setProperty('--delay', Math.min(idx % 6, 5) * 70 + 'ms');
         }
         io.observe(el);
       });
@@ -112,27 +126,26 @@
         var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
         if (!Number.isFinite(target)) return;
         var start = performance.now();
-        var duration = 900;
+        var duration = 850;
         function step(now) {
           var p = Math.min(1, (now - start) / duration);
           var eased = 1 - Math.pow(1 - p, 3);
-          var val = Math.round(target * eased);
-          el.textContent = pad > 0 ? String(val).padStart(pad, '0') : String(val);
+          el.textContent = pad > 0 ? String(Math.round(target * eased)).padStart(pad, '0') : String(Math.round(target * eased));
           if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.35 });
     counterNodes.forEach(function (n) { counterIo.observe(n); });
   }
 
-  /* ---------- 3D card tilt + glare ---------- */
+  /* ---------- 3D mouse-following card tilt ---------- */
   function bindTilt(nodes) {
     if (reducedMotion) return;
     nodes.forEach(function (el) {
       if (el.dataset.tiltBound === '1') return;
       el.dataset.tiltBound = '1';
-      var strength = parseFloat(el.getAttribute('data-tilt-strength') || '8');
+      var strength = parseFloat(el.getAttribute('data-tilt-strength') || '10');
       el.addEventListener('pointermove', function (e) {
         if (e.pointerType === 'touch') return;
         var rect = el.getBoundingClientRect();
@@ -142,7 +155,7 @@
         var ry = (px - 0.5) * strength;
         el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
         el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        el.style.transform = 'perspective(950px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+        el.style.transform = 'perspective(1000px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-5px)';
       });
       el.addEventListener('pointerleave', function () {
         el.style.transform = '';
@@ -151,31 +164,20 @@
   }
   bindTilt($$('[data-tilt]'));
 
-  /* ---------- hero 3D lyric showcase ---------- */
-  var stageLyricLine = $('#stageLyricLine');
-  var stageLyricSub = $('#stageLyricSub');
-  var stageStyleChip = $('#stageStyleChip');
-  if (stageLyricLine && stageLyricSub && stageStyleChip) {
-    var showcases = [
-      { line: 'I said, ooh, I\'m blinded by the lights', sub: 'The Weeknd · Synced word timing', style: 'METAPHOR' },
-      { line: 'Late nights in the middle of June', sub: 'Glass Animals · 3D camera scene', style: 'DIORAMA 3D' },
-      { line: 'Look at the stars, look how they shine for you', sub: 'Coldplay · Particle fireworks', style: 'HANABI' },
-      { line: 'Hold me close till I get up', sub: 'Lady Gaga & Bruno Mars · Oil-paint flow', style: 'MONET' }
-    ];
-    var showIdx = 0;
-    setInterval(function () {
-      showIdx = (showIdx + 1) % showcases.length;
-      var item = showcases[showIdx];
-      stageLyricLine.style.opacity = '0';
-      stageLyricLine.style.transform = 'translateY(6px)';
-      setTimeout(function () {
-        stageLyricLine.textContent = item.line;
-        stageLyricSub.textContent = item.sub;
-        stageStyleChip.textContent = item.style;
-        stageLyricLine.style.opacity = '1';
-        stageLyricLine.style.transform = 'translateY(0)';
-      }, 220);
-    }, 3400);
+  /* ---------- magnetic buttons ---------- */
+  if (!reducedMotion) {
+    $$('.magnetic').forEach(function (btn) {
+      btn.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) * 0.16;
+        var dy = (e.clientY - r.top - r.height / 2) * 0.16;
+        btn.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + (dy - 2).toFixed(1) + 'px,0)';
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.transform = '';
+      });
+    });
   }
 
   /* ---------- navigation ---------- */
@@ -200,7 +202,8 @@
     backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   }
 
-  /* ---------- curated English songs (official artwork, official destination) ---------- */
+  /* ---------- curated English songs (official artwork, varied neon accents, NO lyrics) ---------- */
+  var accents = ['purple-pink', 'blue-cyan', 'orange-pink', 'violet-blue', 'cyan-green'];
   var songs = [
     { t: 'Blinding Lights', a: 'The Weeknd', y: '2020', img: 'blinding-lights' },
     { t: 'Starboy', a: 'The Weeknd', y: '2016', img: 'starboy' },
@@ -221,20 +224,21 @@
     var limit = parseInt(inventory.getAttribute('data-limit'), 10);
     if (!limit || limit > songs.length) limit = songs.length;
 
-    inventory.innerHTML = songs.slice(0, limit).map(function (s) {
+    inventory.innerHTML = songs.slice(0, limit).map(function (s, idx) {
       var url = 'https://music.youtube.com/search?q=' + encodeURIComponent(s.t + ' ' + s.a);
-      return '<a class="song-card reveal" data-tilt data-tilt-strength="7" href="' + url + '" target="_blank" rel="noopener">' +
-        '<div class="cover-wrap"><img src="assets/albums/' + s.img + '.jpg" alt="' + s.t + ' official album cover" loading="lazy"><span class="pixel-music">♪</span></div>' +
+      var accent = accents[idx % accents.length];
+      return '<a class="song-card reveal" data-tilt data-tilt-strength="9" data-accent="' + accent + '" href="' + url + '" target="_blank" rel="noopener">' +
+        '<div class="cover-wrap"><img src="assets/albums/' + s.img + '.jpg" alt="' + s.t + ' official album cover" loading="lazy"><div class="cover-holo"></div><span class="collectible-badge">♪</span></div>' +
         '<h3>' + s.t + '</h3><p class="artist">' + s.a + '</p>' +
-        '<div class="song-meta"><span class="year">' + s.y + '</span><span class="year">OFFICIAL</span></div>' +
-        '<span class="view-btn">LISTEN ON YOUTUBE MUSIC ▶</span></a>';
+        '<div class="song-meta"><span class="year-badge">' + s.y + '</span><span class="year-badge">COLLECTIBLE</span></div>' +
+        '<span class="explore-btn">EXPLORE ▶</span></a>';
     }).join('');
 
     var cards = $$('.song-card', inventory);
     observeReveals(cards);
     bindTilt(cards);
     cards.forEach(function (c) {
-      c.addEventListener('click', function () { notify('Opening YouTube Music…'); });
+      c.addEventListener('click', function () { notify('Opening official music destination…'); });
     });
   }
 
