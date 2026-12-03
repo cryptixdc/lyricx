@@ -6970,5 +6970,35 @@ export default {
         "select": "Drag a box on an empty spot to select the cards inside it; {{mod}}-click a card to add or remove it. A panel floats beside the selected cards: add to queue, add to playlist, take out, clear selection. When the selection mixes sources, add to playlist is greyed out."
       }
     }
+  },
+  "visualizerEdition": {
+    "badge": "SPOTIFY VISUALIZER",
+    "styleDrawerTitle": "Visualizer Styles",
+    "lyricStyles": "Lyric styles",
+    "backgrounds": "Animated backgrounds",
+    "styleOptions": "Style options",
+    "backgroundOptions": "Background options",
+    "textSize": "Lyric size",
+    "language": "Language",
+    "chooseStyle": "Change style",
+    "prevStyle": "Previous style",
+    "nextStyle": "Next style",
+    "refreshLyrics": "Refresh lyrics",
+    "alwaysOnTop": "Always on top",
+    "fullscreen": "Fullscreen",
+    "switchToDark": "Dark theme",
+    "switchToLight": "Light theme",
+    "close": "Close",
+    "shortcutHint": "Shortcuts: ← / → style · S panel · T theme · F fullscreen",
+    "connecting": "Connecting…",
+    "waitingForSpotify": "Waiting for Spotify",
+    "waitingShort": "Waiting for Spotify…",
+    "waitingTitle": "Play a track in Spotify",
+    "waitingBody": "Keep Spotify playing in the background. LYRICX Visualizer detects the current track, finds synced lyrics, and adapts the visuals automatically.",
+    "findingLyrics": "Finding lyrics…",
+    "noLyricsFound": "No lyrics found",
+    "lyricsLookupError": "Lyrics lookup failed",
+    "loopbackMode": "Loopback audio",
+    "timingMode": "Playback sync"
   }
 } as const;

@@ -6968,5 +6968,35 @@ export default {
         "select": "Seret kotak di tempat kosong untuk memilih kartu di dalamnya; {{mod}}-klik sebuah kartu untuk menambah atau menguranginya. Sebuah panel mengambang di samping kartu yang dipilih: tambahkan ke antrean, tambahkan ke daftar putar, keluarkan, batalkan pilihan. Bila pilihan berasal dari sumber berbeda, tambahkan ke daftar putar menjadi abu-abu."
       }
     }
+  },
+  "visualizerEdition": {
+    "badge": "SPOTIFY VISUALIZER",
+    "styleDrawerTitle": "Gaya Visualizer",
+    "lyricStyles": "Gaya lirik",
+    "backgrounds": "Latar animasi",
+    "styleOptions": "Opsi gaya",
+    "backgroundOptions": "Opsi latar",
+    "textSize": "Ukuran lirik",
+    "language": "Bahasa",
+    "chooseStyle": "Ganti gaya",
+    "prevStyle": "Gaya sebelumnya",
+    "nextStyle": "Gaya berikutnya",
+    "refreshLyrics": "Muat ulang lirik",
+    "alwaysOnTop": "Selalu di atas",
+    "fullscreen": "Layar penuh",
+    "switchToDark": "Tema gelap",
+    "switchToLight": "Tema terang",
+    "close": "Tutup",
+    "shortcutHint": "Pintasan: ← / → gaya · S panel · T tema · F layar penuh",
+    "connecting": "Menghubungkan…",
+    "waitingForSpotify": "Menunggu Spotify",
+    "waitingShort": "Menunggu Spotify…",
+    "waitingTitle": "Putar lagu di Spotify",
+    "waitingBody": "Biarkan Spotify memutar di latar belakang. LYRICX Visualizer mendeteksi lagu aktif, mencari lirik tersinkronisasi, dan menyesuaikan visual secara otomatis.",
+    "findingLyrics": "Mencari lirik…",
+    "noLyricsFound": "Lirik tidak ditemukan",
+    "lyricsLookupError": "Gagal mencari lirik",
+    "loopbackMode": "Audio loopback",
+    "timingMode": "Sinkronisasi waktu"
   }
 } as const;

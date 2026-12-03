@@ -44,49 +44,8 @@ jobs:
           TAG="${{ steps.tag.outputs.value }}"
           if ! gh release view "$TAG" --repo cryptixdc/lyricx >/dev/null 2>&1; then
             gh release create "$TAG" --repo cryptixdc/lyricx --title "LYRICX Visualizer $TAG" \
-              --notes "Spotify-driven Visualizer edition: follows the track playing in another app and opens straight into the lyrics visualizer. Desktop loopback audio where available; Android uses playback timing."
+              --notes "Spotify-driven desktop Visualizer edition: detects Spotify in the background, fetches synced lyrics from LRCLIB, and includes all 18 lyric visualizer styles and 6 animated backgrounds."
           fi
-
-  android:
-    name: Android APK
-    needs: prepare
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Sync Capacitor and install visualizer web assets
-        run: |
-          npx cap sync android
-          mkdir -p android/app/src/main/assets/public
-          cp -R visualizer/. android/app/src/main/assets/public/
-
-      - name: Build Visualizer APK
-        working-directory: android
-        run: |
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
-          chmod +x ./gradlew
-          ./gradlew assembleVisualizerDebug --no-daemon
-
-      - name: Upload APK
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        shell: bash
-        run: |
-          cp android/app/build/outputs/apk/visualizer/debug/app-visualizer-debug.apk LYRICX-VIS-1.0.0-android.apk
-          gh release upload "${{ needs.prepare.outputs.tag }}" LYRICX-VIS-1.0.0-android.apk --repo cryptixdc/lyricx --clobber
 
   desktop:
     name: Desktop ${{ matrix.label }}
@@ -118,6 +77,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Build Visualizer renderer
+        run: npm run build:visualizer
 
       - name: Package Visualizer edition
         run: npx electron-builder --config electron-builder.visualizer.yml ${{ matrix.args }} --publish never

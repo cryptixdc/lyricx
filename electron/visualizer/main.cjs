@@ -1,28 +1,97 @@
-// LYRICX Visualizer desktop host — follows an external player through the local Now Playing service.
+// LYRICX Visualizer desktop host — follows Spotify/system media in the background and fetches lyrics.
 const { app, BrowserWindow, ipcMain } = require('electron');
+const { execFile, spawn } = require('node:child_process');
+const fs = require('node:fs');
 const path = require('node:path');
 
 const WS_URL = process.env.LYRICX_VIS_WS_URL || 'ws://localhost:9863/api/ws/lyric';
 const RECONNECT_MS = 2500;
+const MAC_LINUX_POLL_MS = 850;
+const LYRICS_USER_AGENT = 'LYRICX-Visualizer/1.0.0 (https://github.com/cryptixdc/lyricx)';
 
 let window = null;
 let socket = null;
 let reconnectTimer = null;
+let nativePollTimer = null;
+let windowsReaderProc = null;
 let stopped = false;
-let status = 'connecting';
-let snapshot = { title: '', artist: '', album: '', durationMs: 0, progressMs: 0, playing: false };
+
+let wsStatus = 'connecting';
+let wsTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
+let wsLyrics = null;
+let nativeStatus = 'waiting';
+let nativeTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
+let lastPublishedKey = '';
 
 function log(...parts) {
     console.log('[Visualizer]', ...parts);
 }
 
 function send(channel, payload) {
-    if (window && !window.isDestroyed()) window.webContents.send(channel, payload);
+    if (window && !window.isDestroyed()) {
+        window.webContents.send(channel, payload);
+    }
 }
 
-function setStatus(next) {
-    status = next;
-    send('vis:status', next);
+function isTrustedVisualizerSender(event) {
+    return Boolean(window && !window.isDestroyed() && event && event.sender === window.webContents);
+}
+
+function trackKeyOf(track) {
+    const artist = String(track?.artist || '').trim().toLowerCase();
+    const title = String(track?.title || '').trim().toLowerCase();
+    return `${artist}|${title}`.replace(/\s+/g, ' ');
+}
+
+function hasTrackInfo(track) {
+    return Boolean(track && (track.title || track.artist));
+}
+
+function getEffectiveState() {
+    if (wsStatus === 'connected' && hasTrackInfo(wsTrack)) {
+        return {
+            ...wsTrack,
+            status: 'connected',
+            source: 'now-playing',
+        };
+    }
+    if (hasTrackInfo(nativeTrack)) {
+        return {
+            ...nativeTrack,
+            status: 'connected',
+            source: 'system-media',
+        };
+    }
+    return {
+        title: '',
+        artist: '',
+        album: '',
+        coverUrl: null,
+        durationMs: 0,
+        progressMs: 0,
+        playing: false,
+        status: wsStatus === 'connected' ? 'connected' : nativeStatus,
+        source: wsStatus === 'connected' ? 'now-playing' : 'none',
+    };
+}
+
+function publishTrackUpdate(force = false) {
+    const effective = getEffectiveState();
+    const signature = JSON.stringify([
+        effective.title,
+        effective.artist,
+        effective.album,
+        effective.durationMs,
+        Math.floor((effective.progressMs || 0) / 400),
+        effective.playing,
+        Boolean(effective.coverUrl),
+        effective.status,
+        effective.source,
+    ]);
+    if (!force && signature === lastPublishedKey) return;
+    lastPublishedKey = signature;
+    send('vis:track', effective);
+    send('vis:status', effective.status);
 }
 
 function normalizeDuration(value) {
@@ -31,7 +100,7 @@ function normalizeDuration(value) {
     return numeric < 10000 ? Math.floor(numeric * 1000) : Math.floor(numeric);
 }
 
-function applyMessage(raw) {
+function applyWsMessage(raw) {
     let payload;
     try {
         payload = JSON.parse(raw);
@@ -46,46 +115,77 @@ function applyMessage(raw) {
             const title = typeof data.title === 'string' ? data.title.trim() : '';
             const artist = (typeof data.author === 'string' ? data.author : '').trim();
             const album = typeof data.album === 'string' ? data.album.trim() : '';
+            const coverUrl = typeof data.cover === 'string' && data.cover.trim() ? data.cover.trim() : null;
             if (!title && !artist) break;
-            snapshot = {
-                ...snapshot,
+            const nextKey = trackKeyOf({ title, artist });
+            if (wsLyrics && wsLyrics.key !== nextKey) {
+                wsLyrics = null;
+            }
+            wsTrack = {
+                ...wsTrack,
                 title,
                 artist,
                 album,
-                durationMs: normalizeDuration(data.duration)
+                coverUrl: coverUrl ?? (nextKey === trackKeyOf(wsTrack) ? wsTrack.coverUrl : null),
+                durationMs: normalizeDuration(data.duration),
             };
             break;
         }
         case 'PlayerPauseState': {
+            const hasSong = data.hasSong !== false;
+            if (!hasSong) {
+                wsTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
+                break;
+            }
             const progress = Number(data.seekbarCurrentPosition);
-            snapshot = {
-                ...snapshot,
+            wsTrack = {
+                ...wsTrack,
                 playing: !Boolean(data.isPaused),
                 progressMs: Number.isFinite(progress)
-                    ? (progress <= snapshot.durationMs / 1000 + 1 ? Math.floor(progress * 1000) : Math.floor(progress))
+                    ? (progress <= wsTrack.durationMs / 1000 + 1 ? Math.floor(progress * 1000) : Math.floor(progress))
                     : (Number(data.statePercent) > 0 && Number(data.statePercent) < 1
-                        ? Math.floor(snapshot.durationMs * Number(data.statePercent))
-                        : snapshot.progressMs)
+                        ? Math.floor(wsTrack.durationMs * Number(data.statePercent))
+                        : wsTrack.progressMs),
             };
             break;
         }
         case 'PlayerProgress': {
             const progress = Number(data.progress);
-            if (Number.isFinite(progress)) snapshot.progressMs = Math.max(0, Math.floor(progress));
+            if (Number.isFinite(progress)) wsTrack.progressMs = Math.max(0, Math.floor(progress));
             break;
         }
         case 'PlayerProgressReplay':
-            snapshot.progressMs = 0;
+            wsTrack.progressMs = 0;
             break;
+        case 'Lyric': {
+            const lrc = typeof data.lrc === 'string' ? data.lrc : '';
+            const karaokeLyric = typeof data.karaokeLyric === 'string' ? data.karaokeLyric : '';
+            const translatedLyric = typeof data.translatedLyric === 'string' ? data.translatedLyric : '';
+            const title = typeof data.title === 'string' ? data.title.trim() : wsTrack.title;
+            const artist = typeof data.author === 'string' ? data.author.trim() : wsTrack.artist;
+            if (lrc.trim() || karaokeLyric.trim()) {
+                wsLyrics = {
+                    key: trackKeyOf({ title, artist }),
+                    syncedLyrics: lrc,
+                    karaokeLyric,
+                    translatedLyric,
+                    plainLyrics: '',
+                    title,
+                    artist,
+                    source: typeof data.source === 'string' ? data.source : 'now-playing',
+                };
+            }
+            break;
+        }
         default:
             break;
     }
-    send('vis:track', getTrack());
+    publishTrackUpdate();
 }
 
-function connect() {
+function connectNowPlayingWs() {
     if (stopped || socket) return;
-    setStatus('connecting');
+    wsStatus = 'connecting';
     try {
         socket = new WebSocket(WS_URL);
     } catch (error) {
@@ -93,13 +193,20 @@ function connect() {
         scheduleReconnect();
         return;
     }
-    socket.onopen = () => setStatus('connected');
-    socket.onmessage = (event) => applyMessage(event.data);
-    socket.onerror = () => setStatus('error');
+    socket.onopen = () => {
+        wsStatus = 'connected';
+        publishTrackUpdate(true);
+    };
+    socket.onmessage = (event) => applyWsMessage(event.data);
+    socket.onerror = () => {
+        wsStatus = 'error';
+        publishTrackUpdate();
+    };
     socket.onclose = () => {
         socket = null;
+        wsStatus = 'error';
         if (!stopped) {
-            setStatus('error');
+            publishTrackUpdate();
             scheduleReconnect();
         }
     };
@@ -109,77 +216,411 @@ function scheduleReconnect() {
     if (reconnectTimer || stopped) return;
     reconnectTimer = setTimeout(() => {
         reconnectTimer = null;
-        connect();
+        connectNowPlayingWs();
     }, RECONNECT_MS);
 }
 
-function getTrack() {
-    return { ...snapshot, status };
+function startWindowsMediaReader() {
+    if (windowsReaderProc || stopped) return;
+    const scriptPath = path.join(__dirname, 'windowsMediaReader.ps1');
+    if (!fs.existsSync(scriptPath)) return;
+
+    try {
+        windowsReaderProc = spawn(
+            'powershell.exe',
+            ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', scriptPath],
+            { stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }
+        );
+    } catch (error) {
+        log('failed to start Windows SMTC reader:', error && error.message);
+        return;
+    }
+
+    let buffer = '';
+    windowsReaderProc.stdout.setEncoding('utf8');
+    windowsReaderProc.stdout.on('data', (chunk) => {
+        buffer += chunk;
+        let newlineIdx = buffer.indexOf('\n');
+        while (newlineIdx !== -1) {
+            const line = buffer.slice(0, newlineIdx).trim();
+            buffer = buffer.slice(newlineIdx + 1);
+            newlineIdx = buffer.indexOf('\n');
+            if (!line) continue;
+            try {
+                const msg = JSON.parse(line);
+                if (msg && msg.active) {
+                    nativeStatus = 'connected';
+                    nativeTrack = {
+                        title: typeof msg.title === 'string' ? msg.title.trim() : '',
+                        artist: typeof msg.artist === 'string' ? msg.artist.trim() : '',
+                        album: typeof msg.album === 'string' ? msg.album.trim() : '',
+                        coverUrl: typeof msg.coverUrl === 'string' && msg.coverUrl ? msg.coverUrl : null,
+                        durationMs: Number(msg.durationMs) || 0,
+                        progressMs: Number(msg.progressMs) || 0,
+                        playing: Boolean(msg.playing),
+                    };
+                } else {
+                    nativeStatus = 'waiting';
+                    nativeTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
+                }
+                publishTrackUpdate();
+            } catch {
+                // Ignore incomplete or non-JSON stdout lines.
+            }
+        }
+    });
+
+    windowsReaderProc.on('exit', () => {
+        windowsReaderProc = null;
+        if (!stopped) {
+            setTimeout(startWindowsMediaReader, 3000);
+        }
+    });
+}
+
+function pollMacSpotify() {
+    const script = [
+        'if application "Spotify" is running then',
+        '  tell application "Spotify"',
+        '    set s to player state as string',
+        '    if s is "stopped" then return "STOPPED"',
+        '    return (name of current track) & "|||" & (artist of current track) & "|||" & (album of current track) & "|||" & (duration of current track as string) & "|||" & (player position as string) & "|||" & s & "|||" & (artwork url of current track)',
+        '  end tell',
+        'else',
+        '  return "NOT_RUNNING"',
+        'end if',
+    ].join('\n');
+
+    execFile('osascript', ['-e', script], { timeout: 1500 }, (err, stdout) => {
+        if (err || !stdout) return;
+        const out = stdout.trim();
+        if (out === 'STOPPED' || out === 'NOT_RUNNING') {
+            nativeStatus = 'waiting';
+            nativeTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
+            publishTrackUpdate();
+            return;
+        }
+        const parts = out.split('|||');
+        if (parts.length < 6) return;
+        const [title, artist, album, durRaw, posRaw, state, artUrl] = parts;
+        const durationMs = normalizeDuration(Number(durRaw));
+        const progressSec = Number(posRaw);
+        const progressMs = Number.isFinite(progressSec) ? Math.max(0, Math.floor(progressSec * 1000)) : 0;
+        nativeStatus = 'connected';
+        nativeTrack = {
+            title: (title || '').trim(),
+            artist: (artist || '').trim(),
+            album: (album || '').trim(),
+            coverUrl: artUrl && artUrl.startsWith('http') ? artUrl.trim() : null,
+            durationMs,
+            progressMs,
+            playing: state === 'playing',
+        };
+        publishTrackUpdate();
+    });
+}
+
+function pollLinuxMpris() {
+    execFile(
+        'playerctl',
+        ['--player=spotify,%any', 'metadata', '--format', '{{status}}|||{{xesam:title}}|||{{xesam:artist}}|||{{xesam:album}}|||{{mpris:length}}|||{{position}}|||{{mpris:artUrl}}'],
+        { timeout: 1500 },
+        (err, stdout) => {
+            if (err || !stdout) {
+                nativeStatus = 'waiting';
+                nativeTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
+                publishTrackUpdate();
+                return;
+            }
+            const parts = stdout.trim().split('|||');
+            if (parts.length < 6) return;
+            const [status, title, artist, album, lengthUs, posUs, artUrl] = parts;
+            const durationMs = Math.max(0, Math.floor((Number(lengthUs) || 0) / 1000));
+            const progressMs = Math.max(0, Math.floor((Number(posUs) || 0) / 1000));
+            nativeStatus = 'connected';
+            nativeTrack = {
+                title: (title || '').trim(),
+                artist: (artist || '').trim(),
+                album: (album || '').trim(),
+                coverUrl: artUrl && /^https?:\/\//i.test(artUrl) ? artUrl.trim() : null,
+                durationMs,
+                progressMs,
+                playing: status === 'Playing',
+            };
+            publishTrackUpdate();
+        }
+    );
+}
+
+function startNativeMediaWatcher() {
+    if (process.platform === 'win32') {
+        startWindowsMediaReader();
+        return;
+    }
+    if (process.platform === 'darwin') {
+        pollMacSpotify();
+        nativePollTimer = setInterval(pollMacSpotify, MAC_LINUX_POLL_MS);
+        return;
+    }
+    if (process.platform === 'linux') {
+        pollLinuxMpris();
+        nativePollTimer = setInterval(pollLinuxMpris, MAC_LINUX_POLL_MS);
+    }
+}
+
+function cleanTrackTitle(title) {
+    return String(title || '')
+        .replace(/\s*[-–—]\s*(?:remaster(?:ed)?|live|acoustic|radio edit|single version|album version|mono|stereo|deluxe|bonus track).*$/i, '')
+        .replace(/\s*\((?:feat\.|ft\.|with|remaster(?:ed)?|live|acoustic|deluxe|explicit|clean|official)[^)]*\)/gi, '')
+        .replace(/\s*\[(?:feat\.|ft\.|remaster(?:ed)?|live|explicit|deluxe)[^\]]*\]/gi, '')
+        .trim();
+}
+
+function cleanArtistName(artist) {
+    return String(artist || '').split(',')[0].split('&')[0].trim();
+}
+
+async function fetchJsonWithTimeout(url) {
+    const response = await fetch(url, {
+        headers: { 'User-Agent': LYRICS_USER_AGENT, Accept: 'application/json' },
+        signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) return { ok: false, status: response.status, body: null };
+    const body = await response.json();
+    return { ok: true, status: response.status, body };
+}
+
+function pickBestSearchMatch(results, targetTitle, targetArtist, durationSec) {
+    if (!Array.isArray(results) || results.length === 0) return null;
+    const normTitle = cleanTrackTitle(targetTitle).toLowerCase();
+    const normArtist = cleanArtistName(targetArtist).toLowerCase();
+
+    let best = null;
+    let bestScore = -Infinity;
+    for (const item of results) {
+        if (!item || (!item.syncedLyrics && !item.plainLyrics)) continue;
+        let score = item.syncedLyrics ? 100 : 10;
+        const itemTitle = cleanTrackTitle(item.trackName || '').toLowerCase();
+        const itemArtist = cleanArtistName(item.artistName || '').toLowerCase();
+        if (itemTitle === normTitle) score += 50;
+        else if (itemTitle.includes(normTitle) || normTitle.includes(itemTitle)) score += 25;
+        if (itemArtist === normArtist) score += 40;
+        else if (itemArtist.includes(normArtist) || normArtist.includes(itemArtist)) score += 20;
+        if (durationSec > 0 && Number(item.duration) > 0) {
+            const diff = Math.abs(Number(item.duration) - durationSec);
+            score -= Math.min(40, diff * 1.5);
+        }
+        if (score > bestScore) {
+            bestScore = score;
+            best = item;
+        }
+    }
+    return best;
 }
 
 async function fetchLyrics(query) {
     const artist = String((query && query.artist) || '').trim();
     const title = String((query && query.title) || '').trim();
     const album = String((query && query.album) || '').trim();
+    const durationMs = Number((query && query.durationMs) || 0) || 0;
+    const durationSec = durationMs > 0 ? Math.round(durationMs / 1000) : 0;
+
     if (!artist || !title) throw new Error('missing artist or title');
-    const url = new URL('https://lrclib.net/api/get');
-    url.searchParams.set('artist_name', artist);
-    url.searchParams.set('track_name', title);
-    if (album) url.searchParams.set('album_name', album);
-    const response = await fetch(url, {
-        headers: { 'User-Agent': 'LYRICX-Visualizer/1.0.0', Accept: 'application/json' },
-        signal: AbortSignal.timeout(15000)
-    });
-    if (!response.ok) throw new Error('lyrics service returned ' + response.status);
-    const body = await response.json();
+
+    const key = trackKeyOf({ artist, title });
+    if (wsLyrics && wsLyrics.key === key) {
+        return wsLyrics;
+    }
+
+    // 1. Exact LRCLIB lookup with album and duration.
+    const exactUrl = new URL('https://lrclib.net/api/get');
+    exactUrl.searchParams.set('artist_name', artist);
+    exactUrl.searchParams.set('track_name', title);
+    if (album) exactUrl.searchParams.set('album_name', album);
+    if (durationSec > 0) exactUrl.searchParams.set('duration', String(durationSec));
+    const exact = await fetchJsonWithTimeout(exactUrl);
+    if (exact.ok && exact.body && (exact.body.syncedLyrics || exact.body.plainLyrics)) {
+        return {
+            syncedLyrics: exact.body.syncedLyrics || '',
+            plainLyrics: exact.body.plainLyrics || '',
+            title: exact.body.trackName || title,
+            artist: exact.body.artistName || artist,
+            source: 'lrclib',
+        };
+    }
+
+    // 2. Retry without album (Spotify edition names often differ from LRCLIB album tags).
+    const cleanedTitle = cleanTrackTitle(title) || title;
+    const primaryArtist = cleanArtistName(artist) || artist;
+    const noAlbumUrl = new URL('https://lrclib.net/api/get');
+    noAlbumUrl.searchParams.set('artist_name', primaryArtist);
+    noAlbumUrl.searchParams.set('track_name', cleanedTitle);
+    const noAlbum = await fetchJsonWithTimeout(noAlbumUrl);
+    if (noAlbum.ok && noAlbum.body && (noAlbum.body.syncedLyrics || noAlbum.body.plainLyrics)) {
+        return {
+            syncedLyrics: noAlbum.body.syncedLyrics || '',
+            plainLyrics: noAlbum.body.plainLyrics || '',
+            title: noAlbum.body.trackName || title,
+            artist: noAlbum.body.artistName || artist,
+            source: 'lrclib',
+        };
+    }
+
+    // 3. Fuzzy LRCLIB search fallback.
+    const searchUrl = new URL('https://lrclib.net/api/search');
+    searchUrl.searchParams.set('track_name', cleanedTitle);
+    searchUrl.searchParams.set('artist_name', primaryArtist);
+    const search = await fetchJsonWithTimeout(searchUrl);
+    const match = pickBestSearchMatch(search.body, title, artist, durationSec);
+    if (match) {
+        return {
+            syncedLyrics: match.syncedLyrics || '',
+            plainLyrics: match.plainLyrics || '',
+            title: match.trackName || title,
+            artist: match.artistName || artist,
+            source: 'lrclib-search',
+        };
+    }
+
     return {
-        syncedLyrics: body.syncedLyrics || '',
-        plainLyrics: body.plainLyrics || '',
-        title: body.trackName || title,
-        artist: body.artistName || artist
+        syncedLyrics: '',
+        plainLyrics: '',
+        title,
+        artist,
+        source: 'none',
     };
 }
 
+async function fetchCover(query) {
+    const artist = cleanArtistName((query && query.artist) || '');
+    const title = cleanTrackTitle((query && query.title) || '');
+    if (!title) return null;
+    try {
+        const url = new URL('https://itunes.apple.com/search');
+        url.searchParams.set('term', `${artist} ${title}`.trim());
+        url.searchParams.set('entity', 'song');
+        url.searchParams.set('limit', '1');
+        const res = await fetchJsonWithTimeout(url);
+        const artwork = res.ok && res.body?.results?.[0]?.artworkUrl100;
+        if (typeof artwork === 'string' && artwork) {
+            return artwork.replace('100x100bb', '600x600bb');
+        }
+    } catch {
+        // Cover lookup is optional.
+    }
+    return null;
+}
+
 function registerIpc() {
-    ipcMain.handle('vis:get-track', () => getTrack());
-    ipcMain.handle('vis:status', () => status);
-    ipcMain.handle('vis:fetch-lyrics', (event, query) => fetchLyrics(query));
+    ipcMain.handle('vis:get-track', (event) => {
+        if (!isTrustedVisualizerSender(event)) return null;
+        return getEffectiveState();
+    });
+    ipcMain.handle('vis:status', (event) => {
+        if (!isTrustedVisualizerSender(event)) return null;
+        return getEffectiveState().status;
+    });
+    ipcMain.handle('vis:fetch-lyrics', (event, query) => {
+        if (!isTrustedVisualizerSender(event)) return null;
+        return fetchLyrics(query);
+    });
+    ipcMain.handle('vis:fetch-cover', (event, query) => {
+        if (!isTrustedVisualizerSender(event)) return null;
+        return fetchCover(query);
+    });
+    ipcMain.handle('vis:set-always-on-top', (event, enabled) => {
+        if (!isTrustedVisualizerSender(event)) return false;
+        const next = Boolean(enabled);
+        window.setAlwaysOnTop(next);
+        return window.isAlwaysOnTop();
+    });
+    ipcMain.handle('vis:toggle-fullscreen', (event) => {
+        if (!isTrustedVisualizerSender(event)) return false;
+        const next = !window.isFullScreen();
+        window.setFullScreen(next);
+        return next;
+    });
+    ipcMain.handle('vis:get-window-state', (event) => {
+        if (!isTrustedVisualizerSender(event)) return null;
+        return {
+            alwaysOnTop: window.isAlwaysOnTop(),
+            fullScreen: window.isFullScreen(),
+        };
+    });
 }
 
 function createWindow() {
     window = new BrowserWindow({
-        width: 1120,
-        height: 860,
-        minWidth: 420,
-        minHeight: 560,
-        backgroundColor: '#0b0b0f',
+        width: 1200,
+        height: 820,
+        minWidth: 480,
+        minHeight: 540,
+        backgroundColor: '#07060d',
+        title: 'LYRICX Visualizer',
         webPreferences: {
             contextIsolation: true,
             nodeIntegration: false,
-            preload: path.join(__dirname, 'preload.cjs')
-        }
+            preload: path.join(__dirname, 'preload.cjs'),
+        },
     });
     window.setMenuBarVisibility(false);
-    window.loadFile(path.join(__dirname, '..', '..', 'visualizer', 'index.html'));
+    window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+
+    const devUrl = process.env.LYRICX_VIS_DEV_URL;
+    if (devUrl) {
+        void window.loadURL(devUrl);
+    } else {
+        const builtEntry = path.join(__dirname, '..', '..', 'dist-visualizer', 'visualizer-edition.html');
+        if (fs.existsSync(builtEntry)) {
+            void window.loadFile(builtEntry);
+        } else {
+            void window.loadFile(path.join(__dirname, '..', '..', 'visualizer', 'index.html'));
+        }
+    }
+
     window.on('closed', () => { window = null; });
 }
 
+function cleanup() {
+    stopped = true;
+    if (socket) {
+        try { socket.close(); } catch { /* ignore */ }
+        socket = null;
+    }
+    if (reconnectTimer) {
+        clearTimeout(reconnectTimer);
+        reconnectTimer = null;
+    }
+    if (nativePollTimer) {
+        clearInterval(nativePollTimer);
+        nativePollTimer = null;
+    }
+    if (windowsReaderProc) {
+        try { windowsReaderProc.kill(); } catch { /* ignore */ }
+        windowsReaderProc = null;
+    }
+}
+
 app.whenReady().then(() => {
+    if (process.platform === 'win32') {
+        app.setAppUserModelId('top.izuna.lyricx.visualizer');
+    }
     registerIpc();
     createWindow();
-    connect();
+    connectNowPlayingWs();
+    startNativeMediaWatcher();
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) {
             stopped = false;
             createWindow();
-            connect();
+            connectNowPlayingWs();
+            startNativeMediaWatcher();
         }
     });
 });
 
+app.on('before-quit', cleanup);
 app.on('window-all-closed', () => {
-    stopped = true;
-    if (socket) socket.close();
-    if (reconnectTimer) clearTimeout(reconnectTimer);
+    cleanup();
     if (process.platform !== 'darwin') app.quit();
 });

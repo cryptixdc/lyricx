@@ -4,7 +4,7 @@ productName: LYRICX Visualizer
 extraMetadata:
   main: electron/visualizer/main.cjs
 files:
-  - visualizer/**/*
+  - dist-visualizer/**/*
   - electron/visualizer/**/*
   - package.json
   - "!node_modules/**"

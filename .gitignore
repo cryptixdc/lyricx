@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-visualizer
 dist-ssr
 *.local
 
@@ -30,6 +31,7 @@ dist-ssr
 dev-dist/
 example/
 release/
+release-visualizer/
 packaging/aur/folia-major-bin/FIRST_RELEASE.md
 packaging/aur/folia-major-bin/README.md
 .codex

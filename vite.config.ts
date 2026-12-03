@@ -203,6 +203,8 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
     .digest('hex')
     .slice(0, 12)}`;
 
+  const isVisualizerEdition = process.env.VITE_VISUALIZER_EDITION === 'true';
+
   return {
     base: process.env.ELECTRON === 'true' ? './' : '/',
     worker: {
@@ -218,12 +220,15 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
       include: ['music-metadata'],
     },
     build: {
+      outDir: isVisualizerEdition ? 'dist-visualizer' : 'dist',
       rollupOptions: {
-        input: {
-          main: 'index.html',
-          stageClient: 'stage-client.html',
-          modExport: 'mod-export.html',
-        },
+        input: isVisualizerEdition
+          ? { visualizer: 'visualizer-edition.html' }
+          : {
+              main: 'index.html',
+              stageClient: 'stage-client.html',
+              modExport: 'mod-export.html',
+            },
         output: {
           // Rolldown ignores manualChunks once codeSplitting is set, so every manual split lives here.
           codeSplitting: {
@@ -278,7 +283,9 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
       icuFoliaDataPlugin(),
       nebbiaStrokesPlugin(),
       react(),
-      VitePWA({
+      ...(isVisualizerEdition
+        ? []
+        : [VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['icon.svg'],
         devOptions: {
@@ -320,7 +327,7 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
             }
           ]
         }
-      })
+      })]),
     ],
     define: {
       '__COMMIT_HASH__': JSON.stringify(commitHash + commitSuffix),

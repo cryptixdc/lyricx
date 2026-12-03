@@ -6961,5 +6961,35 @@ export default {
         "select": "在空白处拖出一个框，框住的卡片就选中了；按住 {{mod}} 点卡片可以逐张加减。选中的卡片旁边浮出一块板：入队、加入歌单、移出、取消选择。选中的来自不同来源时，加入歌单是灰的。"
       }
     }
+  },
+  "visualizerEdition": {
+    "badge": "SPOTIFY VISUALIZER",
+    "styleDrawerTitle": "歌词动画样式",
+    "lyricStyles": "歌词样式",
+    "backgrounds": "动态背景",
+    "styleOptions": "样式选项",
+    "backgroundOptions": "背景选项",
+    "textSize": "歌词字号",
+    "language": "语言",
+    "chooseStyle": "切换样式",
+    "prevStyle": "上一个样式",
+    "nextStyle": "下一个样式",
+    "refreshLyrics": "重新获取歌词",
+    "alwaysOnTop": "置顶窗口",
+    "fullscreen": "全屏",
+    "switchToDark": "深色外观",
+    "switchToLight": "浅色外观",
+    "close": "关闭",
+    "shortcutHint": "快捷键：← / → 切换样式 · S 面板 · T 明暗 · F 全屏",
+    "connecting": "正在连接…",
+    "waitingForSpotify": "等待 Spotify 播放",
+    "waitingShort": "等待 Spotify 播放…",
+    "waitingTitle": "在 Spotify 中播放一首歌",
+    "waitingBody": "让 Spotify 在后台播放即可。LYRICX Visualizer 会自动识别曲目、匹配同步歌词并随音乐切换视觉效果。",
+    "findingLyrics": "正在查找歌词…",
+    "noLyricsFound": "未找到歌词",
+    "lyricsLookupError": "歌词获取失败",
+    "loopbackMode": "系统音频内录",
+    "timingMode": "播放时间同步"
   }
 } as const;

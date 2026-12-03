@@ -33,7 +33,7 @@ LYRICX is a music player and lyric visualizer with two independent builds:
 | **LYRICX** | YouTube Music only | Search, play, and follow lyrics with animated visualizers, themes, and desktop extras. |
 | **LYRICX Visualizer** | Spotify (background playback) | Follows the current Spotify track and opens straight into a lyrics visualizer. |
 
-Both editions are version **1.0.0**, are open source under **AGPL-3.0**, and can be installed side by side on Android.
+Both editions are version **1.0.0** and open source under **AGPL-3.0**.
 
 ## Highlights
 
@@ -43,7 +43,7 @@ Both editions are version **1.0.0**, are open source under **AGPL-3.0**, and can
 - 🗣️ **Multilingual interface and fonts** — English, Malayalam, Indonesian, and Vietnamese.
 - 🧠 **AI themes and word segmentation** — optional and local-friendly.
 - 🪟 **Desktop lyrics** — Chrome/OBS display window, wallpaper mode, and a system tray.
-- 📱 **Dedicated Android apps** — the YouTube Music player and the Spotify visualizer are native Capacitor apps, not wrapped desktop windows.
+- 📱 **Dedicated Android app** — the YouTube Music player is a native Capacitor app, not a wrapped desktop window.
 - 🌐 **Works offline** — the main build ships the fonts and assets it needs.
 - 🔄 **Continuous delivery** — CI builds desktop and Android installers directly into GitHub Releases.
 
@@ -67,7 +67,7 @@ Installers are published on the [v1.0.0 release](../../releases/latest):
 
 ### Visualizer edition (Spotify)
 
-A separate, co-installable build that follows whatever is playing in Spotify and opens directly into the lyrics visualizer. The YouTube Music build above is unchanged.
+A separate desktop build that follows whatever Spotify is playing in the background and opens directly into the lyrics visualizer. The YouTube Music build above is unchanged.
 
 | Platform | File |
 |---|---|
@@ -75,15 +75,13 @@ A separate, co-installable build that follows whatever is playing in Spotify and
 | macOS (Apple Silicon) | `LYRICX-VIS-1.0.0-arm64.dmg` |
 | macOS (Intel) | `LYRICX-VIS-1.0.0-x64.dmg` |
 | Linux | `LYRICX-VIS-1.0.0-linux-x86_64.AppImage`, `LYRICX-VIS-1.0.0-linux-amd64.deb` |
-| Android | `LYRICX-VIS-1.0.0-android.apk` |
 
 Get them from the [Visualizer release](../../releases/tag/v1.0.0-visualizer) or the [download page](https://lyricxy.github.io/download.html#visualizer).
 
-- **Android:** grant notification access once. A native media-session listener reads Spotify's track metadata; the visualizer follows playback timing because Android does not allow one app to capture another app's audio.
-- **Desktop:** follows Spotify through the local [Now Playing](https://github.com/Widdit/now-playing-service/) service (`ws://localhost:9863/api/ws/lyric`). When a loopback input device exists, the visualizer uses real system audio; otherwise it follows playback timing. macOS loopback needs a virtual device such as BlackHole.
-- **Lyric styles:** the same **Metaphor** look as the YouTube Music edition — ink metaballs, halftone, grain, keyword colours, and hard camera cuts over animated backgrounds (fluid, aurora, or grid). Switch to **Classic bars** at any time.
+- **Background Spotify tracking:** automatically detects Spotify via Windows Media Session (SMTC), macOS AppleScript, or Linux MPRIS (`playerctl`), plus optional [Now Playing](https://github.com/Widdit/now-playing-service/) WebSocket (`ws://localhost:9863/api/ws/lyric`). When a loopback input device exists, the visualizer uses real system audio; otherwise it follows playback timing. macOS loopback needs a virtual device such as BlackHole.
+- **Lyric styles:** includes **all 18 lyric visualizer styles** and **6 animated backgrounds** from the main LYRICX edition, switchable at any time via the Style Drawer (`S`) or arrow keys.
 - **Lyrics:** looked up online from LRCLIB on every track change. This edition has no offline lyrics cache.
-- **Languages:** English, Malayalam, Simplified Chinese, and Indonesian.
+- **Languages:** English, Malayalam, Indonesian, and Vietnamese.
 
 ## Website
 
@@ -118,12 +116,8 @@ npx electron-builder --win --x64
 Visualizer edition:
 
 ```bash
-# Desktop — plain HTML/CSS/JS, no renderer build required
+npm run build:visualizer
 npx electron-builder --config electron-builder.visualizer.yml --win --x64 --publish never
-
-# Android — in a separate checkout: this replaces the YTM web assets in place
-cp -R visualizer/. android/app/src/main/assets/public/
-cd android && ./gradlew assembleVisualizerDebug
 ```
 
 Useful checks:
@@ -140,7 +134,7 @@ npm run test:unit
 |---|---|
 | `.github/workflows/release.yml` | YouTube Music desktop installers for Windows, macOS (x64/arm64), and Linux |
 | `.github/workflows/android.yml` | YouTube Music Android APK (`assembleYtmDebug`) |
-| `.github/workflows/visualizer-release.yml` | Visualizer desktop installers and Android APK (`assembleVisualizerDebug`) |
+| `.github/workflows/visualizer-release.yml` | Visualizer desktop installers (Windows, macOS, Linux) |
 
 All three publish assets into the `cryptixdc/lyricx` GitHub Releases.
 

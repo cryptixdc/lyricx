@@ -6968,5 +6968,35 @@ export default {
         "select": "Kéo một khung ở chỗ trống để chọn các thẻ bên trong; {{mod}}-nhấn một thẻ để thêm hoặc bỏ chọn. Một bảng nổi bên cạnh các thẻ đã chọn: thêm vào hàng đợi, thêm vào danh sách phát, bỏ ra, bỏ chọn. Khi mục chọn đến từ nhiều nguồn, thêm vào danh sách phát sẽ bị mờ."
       }
     }
+  },
+  "visualizerEdition": {
+    "badge": "SPOTIFY VISUALIZER",
+    "styleDrawerTitle": "Kiểu hiệu ứng lời",
+    "lyricStyles": "Kiểu lời bài hát",
+    "backgrounds": "Nền động",
+    "styleOptions": "Tùy chọn kiểu",
+    "backgroundOptions": "Tùy chọn nền",
+    "textSize": "Cỡ chữ lời",
+    "language": "Ngôn ngữ",
+    "chooseStyle": "Đổi kiểu",
+    "prevStyle": "Kiểu trước",
+    "nextStyle": "Kiểu tiếp",
+    "refreshLyrics": "Tải lại lời",
+    "alwaysOnTop": "Luôn nổi trên cùng",
+    "fullscreen": "Toàn màn hình",
+    "switchToDark": "Giao diện tối",
+    "switchToLight": "Giao diện sáng",
+    "close": "Đóng",
+    "shortcutHint": "Phím tắt: ← / → kiểu · S bảng · T sáng/tối · F toàn màn hình",
+    "connecting": "Đang kết nối…",
+    "waitingForSpotify": "Đang chờ Spotify",
+    "waitingShort": "Đang chờ Spotify…",
+    "waitingTitle": "Phát một bài trên Spotify",
+    "waitingBody": "Hãy để Spotify phát ở nền. LYRICX Visualizer tự động nhận diện bài hát, tìm lời đồng bộ và điều chỉnh hiệu ứng.",
+    "findingLyrics": "Đang tìm lời…",
+    "noLyricsFound": "Không tìm thấy lời",
+    "lyricsLookupError": "Lỗi tìm lời",
+    "loopbackMode": "Âm thanh loopback",
+    "timingMode": "Đồng bộ phát"
   }
 } as const;
