@@ -220,21 +220,49 @@ function scheduleReconnect() {
     }, RECONNECT_MS);
 }
 
+function resolveWindowsReaderScriptPath() {
+    const sourcePath = path.join(__dirname, 'windowsMediaReader.ps1');
+    // External powershell.exe cannot read files inside Electron's app.asar archive, so prefer an
+    // unpacked path or mirror the script into userData on the real filesystem.
+    const unpackedPath = sourcePath.replace(/app\.asar([\\/])/i, 'app.asar.unpacked$1');
+    if (!unpackedPath.toLowerCase().includes('.asar') && fs.existsSync(unpackedPath)) {
+        return unpackedPath;
+    }
+    if (!fs.existsSync(sourcePath)) return null;
+    try {
+        const targetDir = app.getPath('userData');
+        fs.mkdirSync(targetDir, { recursive: true });
+        const targetPath = path.join(targetDir, 'windowsMediaReader.ps1');
+        const contents = fs.readFileSync(sourcePath, 'utf8');
+        fs.writeFileSync(targetPath, contents, 'utf8');
+        return targetPath;
+    } catch (error) {
+        log('failed to stage windowsMediaReader.ps1:', error && error.message);
+        return null;
+    }
+}
+
 function startWindowsMediaReader() {
     if (windowsReaderProc || stopped) return;
-    const scriptPath = path.join(__dirname, 'windowsMediaReader.ps1');
-    if (!fs.existsSync(scriptPath)) return;
+    const scriptPath = resolveWindowsReaderScriptPath();
+    if (!scriptPath) return;
 
     try {
         windowsReaderProc = spawn(
             'powershell.exe',
             ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', scriptPath],
-            { stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }
+            { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }
         );
     } catch (error) {
         log('failed to start Windows SMTC reader:', error && error.message);
         return;
     }
+
+    windowsReaderProc.stderr.setEncoding('utf8');
+    windowsReaderProc.stderr.on('data', (chunk) => {
+        const msg = String(chunk || '').trim();
+        if (msg) log('Windows SMTC reader stderr:', msg);
+    });
 
     let buffer = '';
     windowsReaderProc.stdout.setEncoding('utf8');
@@ -419,57 +447,62 @@ function pickBestSearchMatch(results, targetTitle, targetArtist, durationSec) {
 }
 
 async function fetchLyrics(query) {
-    const artist = String((query && query.artist) || '').trim();
+    const rawArtist = String((query && query.artist) || '').trim();
+    const artist = /^unknown artist$/i.test(rawArtist) ? '' : rawArtist;
     const title = String((query && query.title) || '').trim();
     const album = String((query && query.album) || '').trim();
     const durationMs = Number((query && query.durationMs) || 0) || 0;
     const durationSec = durationMs > 0 ? Math.round(durationMs / 1000) : 0;
 
-    if (!artist || !title) throw new Error('missing artist or title');
+    if (!title) throw new Error('missing title');
 
-    const key = trackKeyOf({ artist, title });
+    const key = trackKeyOf({ artist: rawArtist, title });
     if (wsLyrics && wsLyrics.key === key) {
         return wsLyrics;
     }
 
-    // 1. Exact LRCLIB lookup with album and duration.
-    const exactUrl = new URL('https://lrclib.net/api/get');
-    exactUrl.searchParams.set('artist_name', artist);
-    exactUrl.searchParams.set('track_name', title);
-    if (album) exactUrl.searchParams.set('album_name', album);
-    if (durationSec > 0) exactUrl.searchParams.set('duration', String(durationSec));
-    const exact = await fetchJsonWithTimeout(exactUrl);
-    if (exact.ok && exact.body && (exact.body.syncedLyrics || exact.body.plainLyrics)) {
-        return {
-            syncedLyrics: exact.body.syncedLyrics || '',
-            plainLyrics: exact.body.plainLyrics || '',
-            title: exact.body.trackName || title,
-            artist: exact.body.artistName || artist,
-            source: 'lrclib',
-        };
-    }
+    if (artist) {
+        // 1. Exact LRCLIB lookup with album and duration.
+        const exactUrl = new URL('https://lrclib.net/api/get');
+        exactUrl.searchParams.set('artist_name', artist);
+        exactUrl.searchParams.set('track_name', title);
+        if (album) exactUrl.searchParams.set('album_name', album);
+        if (durationSec > 0) exactUrl.searchParams.set('duration', String(durationSec));
+        const exact = await fetchJsonWithTimeout(exactUrl);
+        if (exact.ok && exact.body && (exact.body.syncedLyrics || exact.body.plainLyrics)) {
+            return {
+                syncedLyrics: exact.body.syncedLyrics || '',
+                plainLyrics: exact.body.plainLyrics || '',
+                title: exact.body.trackName || title,
+                artist: exact.body.artistName || artist,
+                source: 'lrclib',
+            };
+        }
 
-    // 2. Retry without album (Spotify edition names often differ from LRCLIB album tags).
-    const cleanedTitle = cleanTrackTitle(title) || title;
-    const primaryArtist = cleanArtistName(artist) || artist;
-    const noAlbumUrl = new URL('https://lrclib.net/api/get');
-    noAlbumUrl.searchParams.set('artist_name', primaryArtist);
-    noAlbumUrl.searchParams.set('track_name', cleanedTitle);
-    const noAlbum = await fetchJsonWithTimeout(noAlbumUrl);
-    if (noAlbum.ok && noAlbum.body && (noAlbum.body.syncedLyrics || noAlbum.body.plainLyrics)) {
-        return {
-            syncedLyrics: noAlbum.body.syncedLyrics || '',
-            plainLyrics: noAlbum.body.plainLyrics || '',
-            title: noAlbum.body.trackName || title,
-            artist: noAlbum.body.artistName || artist,
-            source: 'lrclib',
-        };
+        // 2. Retry without album (Spotify edition names often differ from LRCLIB album tags).
+        const cleanedTitle = cleanTrackTitle(title) || title;
+        const primaryArtist = cleanArtistName(artist) || artist;
+        const noAlbumUrl = new URL('https://lrclib.net/api/get');
+        noAlbumUrl.searchParams.set('artist_name', primaryArtist);
+        noAlbumUrl.searchParams.set('track_name', cleanedTitle);
+        const noAlbum = await fetchJsonWithTimeout(noAlbumUrl);
+        if (noAlbum.ok && noAlbum.body && (noAlbum.body.syncedLyrics || noAlbum.body.plainLyrics)) {
+            return {
+                syncedLyrics: noAlbum.body.syncedLyrics || '',
+                plainLyrics: noAlbum.body.plainLyrics || '',
+                title: noAlbum.body.trackName || title,
+                artist: noAlbum.body.artistName || artist,
+                source: 'lrclib',
+            };
+        }
     }
 
     // 3. Fuzzy LRCLIB search fallback.
+    const cleanedTitle = cleanTrackTitle(title) || title;
+    const primaryArtist = cleanArtistName(artist);
     const searchUrl = new URL('https://lrclib.net/api/search');
     searchUrl.searchParams.set('track_name', cleanedTitle);
-    searchUrl.searchParams.set('artist_name', primaryArtist);
+    if (primaryArtist) searchUrl.searchParams.set('artist_name', primaryArtist);
     const search = await fetchJsonWithTimeout(searchUrl);
     const match = pickBestSearchMatch(search.body, title, artist, durationSec);
     if (match) {
@@ -486,24 +519,51 @@ async function fetchLyrics(query) {
         syncedLyrics: '',
         plainLyrics: '',
         title,
-        artist,
+        artist: rawArtist,
         source: 'none',
     };
 }
 
 async function fetchCover(query) {
-    const artist = cleanArtistName((query && query.artist) || '');
+    const rawArtist = String((query && query.artist) || '').trim();
+    const artist = /^unknown artist$/i.test(rawArtist) ? '' : cleanArtistName(rawArtist);
     const title = cleanTrackTitle((query && query.title) || '');
     if (!title) return null;
+
+    // 1. Deezer public search (high-res 1000px album cover).
+    try {
+        const deezerUrl = new URL('https://api.deezer.com/search');
+        deezerUrl.searchParams.set('q', artist ? `artist:"${artist}" track:"${title}"` : title);
+        deezerUrl.searchParams.set('limit', '1');
+        const res = await fetch(deezerUrl, {
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(8000),
+        });
+        if (res.ok) {
+            const body = await res.json();
+            const cover = body?.data?.[0]?.album?.cover_xl || body?.data?.[0]?.album?.cover_big;
+            if (typeof cover === 'string' && cover) return cover;
+        }
+    } catch {
+        // Fall through to iTunes Search.
+    }
+
+    // 2. iTunes Search without custom bot User-Agent (custom UA causes empty results).
     try {
         const url = new URL('https://itunes.apple.com/search');
         url.searchParams.set('term', `${artist} ${title}`.trim());
         url.searchParams.set('entity', 'song');
         url.searchParams.set('limit', '1');
-        const res = await fetchJsonWithTimeout(url);
-        const artwork = res.ok && res.body?.results?.[0]?.artworkUrl100;
-        if (typeof artwork === 'string' && artwork) {
-            return artwork.replace('100x100bb', '600x600bb');
+        const res = await fetch(url, {
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(8000),
+        });
+        if (res.ok) {
+            const body = await res.json();
+            const artwork = body?.results?.[0]?.artworkUrl100;
+            if (typeof artwork === 'string' && artwork) {
+                return artwork.replace('100x100bb', '600x600bb');
+            }
         }
     } catch {
         // Cover lookup is optional.

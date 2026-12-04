@@ -8,6 +8,8 @@ files:
   - electron/visualizer/**/*
   - package.json
   - "!node_modules/**"
+asarUnpack:
+  - electron/visualizer/windowsMediaReader.ps1
 directories:
   output: release-visualizer
 win:

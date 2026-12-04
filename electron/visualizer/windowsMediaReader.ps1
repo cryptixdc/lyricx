@@ -42,36 +42,83 @@ function Read-ThumbnailDataUrl {
     }
 }
 
+function Select-BestSession {
+    param($Manager)
+    $sessions = @($Manager.GetSessions())
+    if ($sessions.Count -eq 0) { return $null }
+
+    $playingSpotify = $null
+    $playingOther = $null
+    $pausedSpotify = $null
+
+    foreach ($s in $sessions) {
+        if ($null -eq $s) { continue }
+        $appId = [string]$s.SourceAppUserModelId
+        $pb = $s.GetPlaybackInfo()
+        $isPlaying = ($null -ne $pb -and [string]$pb.PlaybackStatus -eq 'Playing')
+        $isSpotify = ($appId -match 'spotify')
+
+        if ($isSpotify -and $isPlaying) {
+            $playingSpotify = $s
+            break
+        }
+        if ($isPlaying -and $null -eq $playingOther) {
+            $playingOther = $s
+        } elseif ($isSpotify -and $null -eq $pausedSpotify) {
+            $pausedSpotify = $s
+        }
+    }
+
+    if ($null -ne $playingSpotify) { return $playingSpotify }
+    if ($null -ne $playingOther) { return $playingOther }
+    if ($null -ne $pausedSpotify) { return $pausedSpotify }
+
+    return $null
+}
+
+function Read-SpotifyWindowFallback {
+    $procs = @(Get-Process -Name 'Spotify' -ErrorAction SilentlyContinue)
+    foreach ($p in $procs) {
+        $winTitle = [string]$p.MainWindowTitle
+        if (-not $winTitle) { continue }
+        if ($winTitle -match '^Spotify(\s+Free|\s+Premium)?$') { continue }
+        $sepIdx = $winTitle.IndexOf(' - ')
+        if ($sepIdx -gt 0) {
+            $artist = $winTitle.Substring(0, $sepIdx).Trim()
+            $title = $winTitle.Substring($sepIdx + 3).Trim()
+            if ($title -and $artist) {
+                return @{
+                    active = $true
+                    appId = 'Spotify.WindowTitle'
+                    title = $title
+                    artist = $artist
+                    album = ''
+                    durationMs = 0
+                    progressMs = 0
+                    playing = $true
+                    coverUrl = $null
+                }
+            }
+        }
+    }
+    return $null
+}
+
 $manager = Await-WinRt ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]::RequestAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager])
 $lastThumbKey = ''
 $lastThumbDataUrl = $null
 
 while ($true) {
     try {
-        $sessions = @($manager.GetSessions())
-        $selected = $null
-
-        # Prefer Spotify (desktop or Microsoft Store package) whenever present.
-        foreach ($s in $sessions) {
-            $appId = [string]$s.SourceAppUserModelId
-            if ($appId -match 'spotify') {
-                $selected = $s
-                break
-            }
-        }
-
-        # Otherwise fall back to the active/playing current session.
-        if ($null -eq $selected) {
-            $current = $manager.GetCurrentSession()
-            if ($null -ne $current) {
-                $selected = $current
-            } elseif ($sessions.Count -gt 0) {
-                $selected = $sessions[0]
-            }
-        }
+        $selected = Select-BestSession $manager
 
         if ($null -eq $selected) {
-            Write-Output '{"active":false}'
+            $fallback = Read-SpotifyWindowFallback
+            if ($null -ne $fallback) {
+                Write-Output ($fallback | ConvertTo-Json -Compress)
+            } else {
+                Write-Output '{"active":false}'
+            }
         } else {
             $pb = $selected.GetPlaybackInfo()
             $tl = $selected.GetTimelineProperties()
@@ -81,8 +128,9 @@ while ($true) {
             $album = if ($props -and $props.AlbumTitle) { [string]$props.AlbumTitle } else { '' }
             $isPlaying = ($null -ne $pb -and [string]$pb.PlaybackStatus -eq 'Playing')
 
-            $posMs = if ($tl) { [math]::Max(0, [math]::Floor($tl.Position.TotalMilliseconds)) } else { 0 }
-            $durMs = if ($tl) { [math]::Max(0, [math]::Floor($tl.EndTime.TotalMilliseconds)) } else { 0 }
+            $startMs = if ($tl) { $tl.StartTime.TotalMilliseconds } else { 0 }
+            $posMs = if ($tl) { [math]::Max(0, [math]::Floor($tl.Position.TotalMilliseconds - $startMs)) } else { 0 }
+            $durMs = if ($tl) { [math]::Max(0, [math]::Floor($tl.EndTime.TotalMilliseconds - $startMs)) } else { 0 }
 
             # Extrapolate from LastUpdatedTime when playing because Spotify updates SMTC Position lazily.
             if ($isPlaying -and $tl -and $tl.LastUpdatedTime.Year -gt 2000) {
