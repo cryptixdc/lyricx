@@ -52,10 +52,7 @@ jobs:
 
           <br>
 
-          [![Edition](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](https://lyricxy.github.io/download.html#visualizer)
-          [![Version](https://img.shields.io/badge/Release-$TAG-8B5CF6?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/$TAG)
-          [![Platforms](https://img.shields.io/badge/Desktop-Windows%20%7C%20macOS%20%7C%20Linux-00C8FF?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/$TAG)
-          [![License](https://img.shields.io/badge/License-AGPL--3.0-FF3CAC?style=for-the-badge)](https://github.com/cryptixdc/lyricx/blob/master/LICENSE)
+          [![Edition](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](https://lyricxy.github.io/download.html#visualizer) [![Version](https://img.shields.io/badge/Release-$TAG-8B5CF6?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/$TAG) [![Platforms](https://img.shields.io/badge/Desktop-Windows%20%7C%20macOS%20%7C%20Linux-00C8FF?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/$TAG) [![License](https://img.shields.io/badge/License-AGPL--3.0-FF3CAC?style=for-the-badge)](https://github.com/cryptixdc/lyricx/blob/master/LICENSE)
 
           <br>
 
