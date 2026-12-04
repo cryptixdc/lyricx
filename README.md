@@ -1,180 +1,169 @@
 <div align="center">
 
-# LYRICX
+<img src=".github/assets/release-ytm-banner.png" width="100%" alt="LYRICX — Digital Music Universe">
 
-**Lyrics, reimagined.**
+<br><br>
 
-A focused desktop and Android music experience built around **YouTube Music**, plus a separate Spotify-driven visualizer edition that follows whatever is playing in the background.
-
-Website: **[https://lyricxy.github.io/](https://lyricxy.github.io/)** · Organization: **[lyricxy](https://github.com/lyricxy)**
-
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-lightgrey.svg)](#download)
-[![Version](https://img.shields.io/badge/version-1.0.0-7c3aed.svg)](../../releases/latest)
-[![Website](https://img.shields.io/badge/website-lyricxy.github.io-7c3aed.svg)](https://lyricxy.github.io/)
+[![Website](https://img.shields.io/badge/Website-lyricxy.github.io-FF3CAC?style=for-the-badge)](https://lyricxy.github.io/) [![Version](https://img.shields.io/badge/Version-v1.0.0-8B5CF6?style=for-the-badge)](../../releases) [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-00C8FF?style=for-the-badge)](#installation-tutorial) [![Spotify Visualizer](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](../../releases/tag/v1.0.0-visualizer) [![License](https://img.shields.io/badge/License-AGPL--3.0-5B21B6?style=for-the-badge)](LICENSE)
 
 <br>
 
-| [<img src="docs/assets/apple.svg" width="34" alt="macOS"><br>**macOS**<br><sub>Apple Silicon & Intel</sub>](../../releases/latest) | [<img src="docs/assets/windows.svg" width="32" alt="Windows"><br>**Windows**<br><sub>64-bit installer</sub>](../../releases/latest) | [<img src="docs/assets/linux.svg" width="34" alt="Linux"><br>**Linux**<br><sub>AppImage & .deb</sub>](../../releases/latest) | [<img src="docs/assets/os/android.svg" width="30" alt="Android"><br>**Android**<br><sub>APK sideload</sub>](https://github.com/cryptixdc/lyricx/releases/download/v1.0.0/LYRICX-1.0.0-android.apk) |
+> **"Where music meets another dimension — a YouTube Music player with 18 lyric visualizers, plus a standalone Spotify background Visualizer edition."**
+
+<br>
+
+| [<img src="docs/assets/windows.svg" width="32" alt="Windows"><br>**Windows**<br><sub>`.exe` Installer</sub>](../../releases/download/v1.0.0/LYRICX-Setup-1.0.0.exe) | [<img src="docs/assets/apple.svg" width="34" alt="macOS"><br>**macOS**<br><sub>Apple Silicon & Intel `.dmg`</sub>](../../releases/tag/v1.0.0) | [<img src="docs/assets/linux.svg" width="34" alt="Linux"><br>**Linux**<br><sub>`AppImage` & `.deb`</sub>](../../releases/tag/v1.0.0) | [<img src="https://img.shields.io/badge/%20-3DDC84?style=for-the-badge&logo=android&logoColor=white" height="32" alt="Android"><br>**Android**<br><sub>`.apk` Download</sub>](../../releases/download/v1.0.0/LYRICX-1.0.0-android.apk) |
 |:---:|:---:|:---:|:---:|
 
-**[Download the latest release →](../../releases/latest)** · **[Visit the website →](https://lyricxy.github.io/)**
+**[Download Main Edition (`v1.0.0`) →](../../releases/tag/v1.0.0)** · **[Download Spotify Visualizer (`v1.0.0-visualizer`) →](../../releases/tag/v1.0.0-visualizer)** · **[Visit Official Website →](https://lyricxy.github.io/)**
 
 </div>
 
 ---
 
-## What is LYRICX?
+## Two Editions, Built for How You Listen
 
-LYRICX is a music player and lyric visualizer with two independent builds:
+| Edition | Music Source | Supported Platforms | Direct Release |
+|---|---|---|---|
+| **LYRICX** | YouTube Music (Search, Playback, Playlists, Lyrics) | Windows, macOS, Linux, Android | [Get `v1.0.0` →](../../releases/tag/v1.0.0) |
+| **LYRICX Visualizer** | Spotify playing in the background (SMTC / AppleScript / MPRIS) | Windows, macOS, Linux | [Get `v1.0.0-visualizer` →](../../releases/tag/v1.0.0-visualizer) |
 
-| Edition | Music source | What it does |
-|---|---|---|
-| **LYRICX** | YouTube Music only | Search, play, and follow lyrics with animated visualizers, themes, and desktop extras. |
-| **LYRICX Visualizer** | Spotify (background playback) | Follows the current Spotify track and opens straight into a lyrics visualizer. |
-
-Both editions are version **1.0.0** and open source under **AGPL-3.0**.
-
-## Highlights
-
-- 🎵 **YouTube Music only** — the main build keeps one clean source for music, lyrics, and playlists.
-- 🎨 **20+ lyric animation styles** — from calm still frames to full motion-graphics presentations.
-- 🌊 **Live audio visualizers** — shaders, fluid glow, and cover-driven colour themes.
-- 🗣️ **Multilingual interface and fonts** — English, Malayalam, Indonesian, and Vietnamese.
-- 🧠 **AI themes and word segmentation** — optional and local-friendly.
-- 🪟 **Desktop lyrics** — Chrome/OBS display window, wallpaper mode, and a system tray.
-- 📱 **Dedicated Android app** — the YouTube Music player is a native Capacitor app, not a wrapped desktop window.
-- 🌐 **Works offline** — the main build ships the fonts and assets it needs.
-- 🔄 **Continuous delivery** — CI builds desktop and Android installers directly into GitHub Releases.
-
-## Download
-
-### YouTube Music edition
-
-Installers are published on the [v1.0.0 release](../../releases/latest):
-
-| Platform | File |
-|---|---|
-| Windows | `LYRICX-Setup-1.0.0.exe` |
-| macOS (Apple Silicon) | `LYRICX-1.0.0-arm64.dmg` |
-| macOS (Intel) | `LYRICX-1.0.0-x64.dmg` |
-| Linux | `LYRICX-1.0.0-linux-x86_64.AppImage`, `LYRICX-1.0.0-linux-amd64.deb` |
-| Android | `LYRICX-1.0.0-android.apk` |
-
-> **macOS tip:** the build is ad-hoc signed. If macOS blocks it, right-click the app → **Open** → **Open** again.
-
-> **Android tip:** the APK is debug-signed. Allow installs from your browser or file manager, then install. Playback uses the official YouTube embed. Requires Android 8.0 or newer.
-
-### Visualizer edition (Spotify)
-
-A separate desktop build that follows whatever Spotify is playing in the background and opens directly into the lyrics visualizer. The YouTube Music build above is unchanged.
-
-| Platform | File |
-|---|---|
-| Windows | `LYRICX-VIS-Setup-1.0.0.exe` |
-| macOS (Apple Silicon) | `LYRICX-VIS-1.0.0-arm64.dmg` |
-| macOS (Intel) | `LYRICX-VIS-1.0.0-x64.dmg` |
-| Linux | `LYRICX-VIS-1.0.0-linux-x86_64.AppImage`, `LYRICX-VIS-1.0.0-linux-amd64.deb` |
-
-Get them from the [Visualizer release](../../releases/tag/v1.0.0-visualizer) or the [download page](https://lyricxy.github.io/download.html#visualizer).
-
-- **Background Spotify tracking:** automatically detects Spotify via Windows Media Session (SMTC), macOS AppleScript, or Linux MPRIS (`playerctl`), plus optional [Now Playing](https://github.com/Widdit/now-playing-service/) WebSocket (`ws://localhost:9863/api/ws/lyric`). When a loopback input device exists, the visualizer uses real system audio; otherwise it follows playback timing. macOS loopback needs a virtual device such as BlackHole.
-- **Lyric styles:** includes **all 18 lyric visualizer styles** and **6 animated backgrounds** from the main LYRICX edition, switchable at any time via the Style Drawer (`S`) or arrow keys.
-- **Lyrics:** looked up online from LRCLIB on every track change. This edition has no offline lyrics cache.
-- **Languages:** English, Malayalam, Indonesian, and Vietnamese.
-
-## Website
-
-The four-page site lives at **[https://lyricxy.github.io/](https://lyricxy.github.io/)**:
-
-| Page | URL |
-|---|---|
-| Home | https://lyricxy.github.io/ |
-| Music | https://lyricxy.github.io/music.html |
-| About | https://lyricxy.github.io/about.html |
-| Download | https://lyricxy.github.io/download.html |
-
-It is a static site with a shared retro arcade design system, a light/dark switch, twelve curated English tracks with official artwork, and separate download sections for both editions. The old `/lyricx/` address redirects to the new home.
-
-## Building from source
-
-Requirements: **Node.js 24+**, npm, and the platform tooling used by `electron-builder`. Android builds also need JDK 21 and the Android SDK.
-
-```bash
-git clone https://github.com/cryptixdc/lyricx.git
-cd lyricx
-npm install
-$env:VITE_YTM_ONLY='true'   # PowerShell — use VITE_YTM_ONLY=true on macOS/Linux
-npm run typecheck
-npm run test:unit
-npm run build
-npx electron-builder --win --x64
-```
-
-`VITE_YTM_ONLY=true` registers only the YouTube Music provider.
-
-Visualizer edition:
-
-```bash
-npm run build:visualizer
-npx electron-builder --config electron-builder.visualizer.yml --win --x64 --publish never
-```
-
-Useful checks:
-
-```bash
-npm run typecheck
-npm run dedicatus
-npm run test:unit
-```
-
-## Release automation
-
-| Workflow | Output |
-|---|---|
-| `.github/workflows/release.yml` | YouTube Music desktop installers for Windows, macOS (x64/arm64), and Linux |
-| `.github/workflows/android.yml` | YouTube Music Android APK (`assembleYtmDebug`) |
-| `.github/workflows/visualizer-release.yml` | Visualizer desktop installers (Windows, macOS, Linux) |
-
-All three publish assets into the `cryptixdc/lyricx` GitHub Releases.
-
-## Project layout
-
-- `src/` — renderer: UI, visualizers, i18n, stores, and services
-- `electron/` — desktop main process, native IPC, tray, and updater
-- `electron/visualizer/` — desktop host and preload for the Visualizer edition
-- `visualizer/` — standalone Visualizer edition web UI
-- `mobile/` — YouTube Music Android web UI
-- `android/app/src/main/java/.../` — YouTube Music native HTTP bridge
-- `android/app/src/visualizer/` — Visualizer flavor: notification listener and native bridge
-- `android/app/src/ytm/` — YouTube Music flavor entry point
-- `docs/` — four-page LYRICX website
-- `.github/workflows/` — release automation
-
-## Troubleshooting
-
-- **macOS says the app is damaged:** right-click → **Open** → **Open** again. The build is ad-hoc signed.
-- **Android blocks the APK:** allow installs from your browser or file manager, then choose **More details → Install anyway**.
-- **Visualizer shows no track on desktop:** install and start the local Now Playing service; the app reads `ws://localhost:9863/api/ws/lyric`.
-- **Visualizer bars are timing-driven:** no loopback input device was found. Add a virtual loopback device for real system audio.
-- **Visualizer has no lyrics:** LRCLIB has no synced entry for that exact title/artist, or the network is unavailable. Tap **Refresh lyrics** to retry.
-
-## Credits
-
-Developer: **Aaron**.
-
-LYRICX is built and maintained for people who love lyrics and music discovery.
-
-## License
-
-[AGPL-3.0](LICENSE). See the license file for the full terms.
-
----
+<br>
 
 <div align="center">
 
-Made with care for people who love lyrics.
+<img src=".github/assets/release-visualizer-banner.png" width="100%" alt="LYRICX Visualizer — Spotify Edition">
 
-**[⬇ Download LYRICX](../../releases/latest)** · **[🌐 Visit the website](https://lyricxy.github.io/)**
+<br><br>
+
+<img src=".github/assets/release-visualizer-live.png" width="90%" alt="LYRICX Visualizer Live Preview">
+
+<sub>Live desktop capture of <strong>LYRICX Visualizer</strong> running in <code>Sonnet</code> mode with synced LRCLIB lyrics and album artwork palette extraction.</sub>
+
+</div>
+
+---
+
+## Key Highlights
+
+- **YouTube Music Native (`v1.0.0`)** — One focused player for searching, streaming, managing playlists, and viewing synced lyrics without clutter.
+- **Background Spotify Visualizer (`v1.0.0-visualizer`)** — Leave Spotify running in the background; LYRICX detects the active song automatically, downloads synced lyrics from LRCLIB, pulls high-res cover artwork, and adapts colors in real time.
+- **18 Lyric Visualizer Styles + 6 Animated Backgrounds** — Instant switching from minimal editorial typography to fluid WebGL/canvas shaders.
+- **Desktop Extras (`v1.0.0`)** — OBS / Chrome lyrics display overlay, live wallpaper mode, and system tray controls.
+- **Native Android App (`v1.0.0`)** — Purpose-built Capacitor mobile experience for phones and tablets (Android 8.0+).
+- **Multilingual & Offline Fonts** — English (`EN`), Malayalam (`ML`), Indonesian (`ID`), and Vietnamese (`VI`) UI with bundled fonts.
+
+<details>
+<summary><strong>Explore all 18 Lyric Styles &amp; 6 Animated Backgrounds</strong></summary>
+
+<br>
+
+**18 Lyric Visualizer Styles**
+`Cadenza` · `Cappella` · `Claddagh` · `Classic` · `Diorama` · `Fume` · `Hanabi` · `Lumiere` · `Machi` · `Metaphor` · `Monet` · `Nebbia` · `Partita` · `Pendolo` · `Sonnet` · `Still` · `Tempera` · `Tilt`
+
+**6 Animated Backgrounds**
+`Common` · `Latent` · `Monet` · `Nomand` · `Sora` · `URL`
+
+</details>
+
+---
+
+## Installation Tutorial
+
+### 1. Windows (`Windows 10 / 11 · 64-bit`)
+
+1. Download your preferred installer:
+   - **YouTube Music Edition:** [`LYRICX-Setup-1.0.0.exe`](../../releases/download/v1.0.0/LYRICX-Setup-1.0.0.exe)
+   - **Spotify Visualizer Edition:** [`LYRICX-VIS-Setup-1.0.0.exe`](../../releases/download/v1.0.0-visualizer/LYRICX-VIS-Setup-1.0.0.exe)
+2. Double-click the `.exe` installer and follow the setup wizard (you can choose any install folder).
+3. Launch **LYRICX** or **LYRICX Visualizer** from your Start Menu or Desktop shortcut.
+
+> [!TIP]
+> For **LYRICX Visualizer**, start playing any song in **Spotify Desktop** first or while the visualizer is open — synced lyrics and album colors load automatically.
+
+---
+
+### 2. macOS (`Apple Silicon M-series` & `Intel`)
+
+1. Download the matching `.dmg` for your Mac:
+   - **Apple Silicon (`arm64`):** [`LYRICX-1.0.0-arm64.dmg`](../../releases/download/v1.0.0/LYRICX-1.0.0-arm64.dmg) · [`LYRICX-VIS-1.0.0-arm64.dmg`](../../releases/download/v1.0.0-visualizer/LYRICX-VIS-1.0.0-arm64.dmg)
+   - **Intel (`x64`):** [`LYRICX-1.0.0-x64.dmg`](../../releases/download/v1.0.0/LYRICX-1.0.0-x64.dmg) · [`LYRICX-VIS-1.0.0-x64.dmg`](../../releases/download/v1.0.0-visualizer/LYRICX-VIS-1.0.0-x64.dmg)
+2. Open the `.dmg` file and drag the app into your **Applications** folder.
+3. On first launch, macOS Gatekeeper may warn that the build is ad-hoc signed:
+   - Open **Finder → Applications**, **right-click** the app → click **Open** → click **Open** again.
+
+---
+
+### 3. Linux (`AppImage` or `.deb`)
+
+**Option A — Universal AppImage (any distro):**
+
+1. Download [`LYRICX-1.0.0-linux-x86_64.AppImage`](../../releases/download/v1.0.0/LYRICX-1.0.0-linux-x86_64.AppImage) or [`LYRICX-VIS-1.0.0-linux-x86_64.AppImage`](../../releases/download/v1.0.0-visualizer/LYRICX-VIS-1.0.0-linux-x86_64.AppImage).
+2. Make it executable and run it:
+
+```bash
+chmod +x LYRICX-*.AppImage
+./LYRICX-*.AppImage
+```
+
+**Option B — Debian / Ubuntu (`.deb`):**
+
+```bash
+sudo apt install ./LYRICX-*.deb
+```
+
+*(For background Spotify detection on Linux, ensure `playerctl` / MPRIS is available so Spotify Desktop exposes active track metadata.)*
+
+---
+
+### 4. Android (`YouTube Music Edition · Android 8.0+`)
+
+1. Download [`LYRICX-1.0.0-android.apk`](../../releases/download/v1.0.0/LYRICX-1.0.0-android.apk) on your Android device.
+2. Tap the downloaded APK file. If prompted, enable **Install unknown apps** for your browser or file manager.
+3. Because the APK is debug-signed, tap **More details → Install anyway** when Google Play Protect asks.
+4. Open **LYRICX** and enjoy.
+
+---
+
+## Using the Spotify Visualizer Edition
+
+1. Play any track in **Spotify** on Windows, macOS, or Linux.
+2. Open **LYRICX Visualizer** — it automatically reads system media playback (Windows Media SMTC + Spotify window fallback, macOS AppleScript, or Linux MPRIS).
+3. Hover the bottom HUD (or press arrow keys / **`S`**) to switch between all **18 lyric visualizer styles**, **6 backgrounds**, font size, cover-reactive theme colors, **Always on Top**, and **Fullscreen**.
+
+---
+
+## Troubleshooting
+
+- **macOS says the app cannot be opened or is damaged:** Right-click the app in Applications → **Open** → **Open** (first launch only).
+- **Android blocks APK installation:** Enable installs from your browser/file manager, then tap **More details → Install anyway**.
+- **Visualizer is waiting for Spotify on Windows:** Make sure Spotify is actively playing audio (not paused on another browser tab) and restart LYRICX Visualizer if you upgraded from an older build.
+- **Visualizer bars react cleanly without a mic/loopback device:** When a system audio loopback device isn't active, visuals smoothly follow track playback timing. (On macOS, install a virtual audio device like BlackHole for live waveform input.)
+- **No synced lyrics found for a song:** LRCLIB may not have timed lyrics for that exact title/artist, or your network was offline. Tap **Refresh lyrics** to retry.
+
+---
+
+## Official Website
+
+Explore curated tracks, visual previews, and downloads at **[https://lyricxy.github.io/](https://lyricxy.github.io/)**:
+
+| Page | Link |
+|---|---|
+| **Home** | https://lyricxy.github.io/ |
+| **Music** | https://lyricxy.github.io/music.html |
+| **About** | https://lyricxy.github.io/about.html |
+| **Download** | https://lyricxy.github.io/download.html |
+
+---
+
+## Credits & License
+
+Developer: **Aaron** · Open-source under **[AGPL-3.0](LICENSE)**.
+
+<div align="center">
+
+<br>
+
+**[Download LYRICX `v1.0.0` →](../../releases/tag/v1.0.0)** · **[Download Visualizer `v1.0.0-visualizer` →](../../releases/tag/v1.0.0-visualizer)** · **[Website →](https://lyricxy.github.io/)**
 
 </div>
