@@ -93,11 +93,8 @@ jobs:
             label: Windows
             args: --win --x64
           - os: macos-latest
-            label: macOS arm64
-            args: --mac --arm64
-          - os: macos-latest
-            label: macOS x64
-            args: --mac --x64
+            label: macOS (arm64 + x64)
+            args: --mac --arm64 --x64
           - os: ubuntu-latest
             label: Linux
             args: --linux --x64
