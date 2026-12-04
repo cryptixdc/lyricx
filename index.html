@@ -3,26 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LYRICX — Welcome to the Digital Music Universe</title>
-<meta name="description" content="LYRICX is a futuristic 3D digital music universe for iconic English tracks, YouTube Music playback, and a 18-style Spotify visualizer for Windows, macOS, Linux, and Android.">
+<title>LYRICX — Spatial 3D Music Universe</title>
+<meta name="description" content="LYRICX is a spatial 3D digital music universe for iconic English tracks, YouTube Music playback, and an 18-style Spotify visualizer for Windows, macOS, Linux, and Android.">
 <meta name="application-name" content="LYRICX">
 <meta name="apple-mobile-web-app-title" content="LYRICX">
 <meta property="og:site_name" content="LYRICX">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LYRICX — Where Music Meets Another Dimension">
-<meta property="og:description" content="Explore curated English music collectibles, 3D holographic visuals, and official LYRICX builds.">
+<meta property="og:description" content="Explore curated English music collectibles, 3D wireframe spaces, and official LYRICX builds.">
 <meta property="og:url" content="https://lyricxy.github.io/">
 <meta property="og:image" content="https://lyricxy.github.io/favicon.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LYRICX — Digital Music Universe">
+<meta name="twitter:title" content="LYRICX — Spatial Music Universe">
 <meta name="twitter:description" content="Where music meets another dimension.">
 <link rel="canonical" href="https://lyricxy.github.io/">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Press+Start+2P&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fonts.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,35 +42,33 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
-<body>
+<body class="has-stage">
 
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-<div class="universe-bg" aria-hidden="true">
-  <div class="orb o1"></div>
-  <div class="orb o2"></div>
-  <div class="orb o3"></div>
-  <div class="perspective-floor-wrap"><div class="perspective-floor"></div></div>
-  <canvas id="scene3d"></canvas>
-</div>
-<div class="pixel-noise" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="orbs" id="orbs"></div>
+<div class="grain-veil" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
-<!-- BOOT -->
-<div class="boot" id="boot" aria-hidden="true">
+<!-- GATE PRELOADER -->
+<div class="boot" id="boot">
   <div class="boot-box">
-    <div class="boot-logo">LYRICX</div>
-    <div class="boot-lines" id="bootLines"></div>
+    <div class="boot-mark"><span class="brand-box">LX</span><span class="boot-logo">LYRICX</span></div>
+    <p class="boot-quote">“Where music meets another dimension.”</p>
     <div class="boot-bar"><i></i></div>
-    <p class="boot-hint">Entering 3D music dimension</p>
+    <p class="boot-hint">Loading Spatial Dimension · v1.0.1</p>
+    <div class="boot-actions">
+      <button type="button" class="btn-hairline primary" id="enterSoundBtn">ENTER WITH SOUND</button>
+      <button type="button" class="btn-hairline" id="enterSilentBtn">ENTER SILENTLY</button>
+    </div>
   </div>
 </div>
 
-<!-- FLOATING GLASS NAV -->
+<!-- PERSISTENT TOP HUD -->
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="index.html"><span class="brand-cube" aria-hidden="true">LX</span><span>LYRICX</span></a>
+    <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html" class="active" aria-current="page">HOME</a>
       <a href="music.html">MUSIC</a>
@@ -82,11 +76,14 @@
       <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
+      <button class="icon-btn" id="soundBtn" aria-label="Turn ambient sound on" title="Turn ambient sound on" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-3d btn-sm magnetic">GET APP ▶</a>
+      <a href="download.html" class="btn-hairline primary btn-sm">GET APP ▶</a>
       <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -94,134 +91,123 @@
 
 <main id="top">
 
-  <!-- 3. 3D HERO SECTION -->
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-copy reveal">
-        <p class="hero-badge pixel-label"><span class="pulse-dot" aria-hidden="true"></span> DIMENSION 01 // LYRICX v1.0.1</p>
-        <h1>WELCOME TO THE <span class="neon-purple-pink">LYRICX UNIVERSE.</span></h1>
-        <p class="hero-subtitle">“WHERE MUSIC MEETS ANOTHER DIMENSION.”</p>
-        <p class="hero-lede">Step inside a 3D neon music experience crafted around iconic English tracks, futuristic holographic interfaces, and dedicated builds for desktop and Android.</p>
-        <div class="hero-actions">
-          <a href="#explore-universe" class="btn-3d magnetic">[ ENTER THE UNIVERSE ]</a>
-          <a href="download.html" class="btn-3d ghost magnetic">DOWNLOAD APP ▶</a>
-        </div>
-        <div class="hero-metrics">
-          <div class="metric-chip"><strong>12</strong> English Collectibles</div>
-          <div class="metric-chip"><strong>18</strong> Visual Engines</div>
-          <div class="metric-chip"><strong>Win · Mac · Linux · Android</strong></div>
-        </div>
+  <!-- SPATIAL 3D EXPLORER HERO -->
+  <section class="spatial-hero">
+    <aside class="place-card" aria-label="Track Spatial Index">
+      <div class="pc-eyebrow"><span>← SECTOR 00 // SPATIAL STAGE</span><span>v1.0.1</span></div>
+      <h1 class="pc-title">WELCOME TO THE<br><span class="accent-gold">LYRICX UNIVERSE.</span></h1>
+      <p class="pc-sub">“Where music meets another dimension.”</p>
+      <div class="pc-status"><span class="pc-dot" aria-hidden="true"></span><span>LIVE FREQUENCY · 12 CURATED TRACKS</span></div>
+
+      <div class="pc-thumbs">
+        <button type="button" class="pc-thumb" data-idx="0" aria-label="Inspect Blinding Lights"><img src="assets/albums/blinding-lights.jpg" alt="Blinding Lights artwork"></button>
+        <button type="button" class="pc-thumb" data-idx="10" aria-label="Inspect Die With A Smile"><img src="assets/albums/die-with-a-smile.jpg" alt="Die With A Smile artwork"></button>
+        <button type="button" class="pc-thumb" data-idx="11" aria-label="Inspect Birds of a Feather"><img src="assets/albums/birds-of-a-feather.jpg" alt="Birds of a Feather artwork"></button>
       </div>
 
-      <div class="hero-3d-stage reveal">
-        <div class="holo-panel" data-tilt data-tilt-strength="14">
-          <div class="float-obj float-cube" aria-hidden="true">
-            <div class="cube-3d"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          </div>
-          <div class="float-obj float-disc" aria-hidden="true">
-            <div class="float-disc-inner">◉</div>
-          </div>
-          <span class="float-obj float-note n1" aria-hidden="true">♪</span>
-          <span class="float-obj float-note n2" aria-hidden="true">♫</span>
+      <button type="button" class="pc-index-btn" id="indexToggleBtn">
+        <span>TRACK INDEX (12)</span>
+        <span>+ EXPAND</span>
+      </button>
+      <div class="pc-index" id="placesList"></div>
 
-          <div class="holo-top">
-            <span class="pixel-label">LYRICX // 3D STAGE</span>
-            <span class="holo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          </div>
-          <div class="holo-core">
-            <div class="holo-rings" aria-hidden="true"><span></span><span></span><span></span></div>
-            <div class="hero-3d-word">LYRICX</div>
-            <div class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="holo-caption pixel-label">HOLOGRAPHIC FREQUENCY ONLINE</p>
-          </div>
-          <div class="holo-footer">
-            <span class="holo-status">3D Audio Dimension</span>
-            <span class="holo-chip pixel-label">NEON MORPHISM</span>
-          </div>
-        </div>
+      <p class="pc-copy">Each glowing light in orbit holds an iconic English track. Drag the space to orbit, or click any light to inspect its sound artifact.</p>
+
+      <div class="pc-cta-row">
+        <a href="#explore-universe" class="btn-hairline primary">ENTER ARCHIVE ↓</a>
+        <a href="download.html" class="btn-hairline">DOWNLOAD ▶</a>
       </div>
+    </aside>
+
+    <div class="place-nav" aria-label="Orbital track navigator">
+      <div class="pnav-label" id="pnavLabel" hidden></div>
+      <button type="button" class="pnav-btn" id="prevTrackBtn" aria-label="Previous track">&lt;</button>
+      <button type="button" class="pnav-btn" id="resetStageBtn" aria-label="Reset camera view">×</button>
+      <button type="button" class="pnav-btn" id="nextTrackBtn" aria-label="Next track">&gt;</button>
+    </div>
+
+    <div class="spatial-scroll-cue">
+      <p>Drag to orbit the architectural wireframe · Click any orb above the floor.</p>
+      <a href="#explore-universe">SCROLL TO COLLECTIBLES ↓</a>
     </div>
   </section>
 
   <!-- TICKER -->
   <div class="ticker" aria-hidden="true"><div class="ticker-track">
-    <span>★ WELCOME TO THE LYRICX UNIVERSE ★ WHERE MUSIC MEETS ANOTHER DIMENSION ★ CURATED ENGLISH COLLECTIBLES ★ 3D DOWNLOAD ZONE ★</span>
-    <span>★ WELCOME TO THE LYRICX UNIVERSE ★ WHERE MUSIC MEETS ANOTHER DIMENSION ★ CURATED ENGLISH COLLECTIBLES ★ 3D DOWNLOAD ZONE ★</span>
+    <span>★ WELCOME TO THE LYRICX UNIVERSE ★ WHERE MUSIC MEETS ANOTHER DIMENSION ★ 18 VISUALIZER ENGINES ★ DESKTOP &amp; ANDROID v1.0.1 ★</span>
+    <span>★ WELCOME TO THE LYRICX UNIVERSE ★ WHERE MUSIC MEETS ANOTHER DIMENSION ★ 18 VISUALIZER ENGINES ★ DESKTOP &amp; ANDROID v1.0.1 ★</span>
   </div></div>
 
-  <!-- 5. 3D MUSIC COLLECTION PREVIEW -->
+  <!-- FEATURED COLLECTIBLES -->
   <section class="section" id="explore-universe">
     <div class="section-head reveal">
-      <p class="tag-pill pink pixel-label">Sector 01 · Featured Collectibles</p>
-      <h2>ICONIC <span class="neon-orange-pink">SOUND ARTIFACTS</span></h2>
-      <p>Floating 3D music collectibles with authentic official album covers. Click any card to explore on YouTube Music.</p>
+      <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Sector 01 · Sound Artifacts</p>
+      <h2>ICONIC <span class="accent-gold">COLLECTIBLES</span></h2>
+      <p>Curated English tracks presented in stark monochrome frames until focused. Select any card to read its archival reflection or open it on YouTube Music.</p>
     </div>
     <div class="inventory" id="inventory" data-limit="3"></div>
-    <div class="center-cta reveal"><a href="music.html" class="btn-3d cyan magnetic">EXPLORE ALL 12 TRACKS ▶</a></div>
+    <div class="center-cta reveal"><a href="music.html" class="btn-hairline cyan">EXPLORE ALL 12 TRACKS ▶</a></div>
   </section>
 
-  <!-- 10. ABOUT SECTION -->
+  <!-- ABOUT -->
   <section class="section" id="about-universe">
-    <div class="about-panel reveal" data-tilt data-tilt-strength="5">
+    <div class="about-panel reveal" data-tilt data-tilt-strength="4">
       <div class="about-holo" aria-hidden="true">
         <div class="orbital-ring"></div>
         <div class="orbital-ring r2"></div>
         <div class="holo-sphere">♫</div>
       </div>
       <div class="about-copy">
-        <p class="tag-pill cyan pixel-label">Sector 02 · Signal Frequency</p>
-        <h2>NOT JUST A WEBSITE.<br><span class="neon-violet-blue">A WHOLE NEW FREQUENCY.</span></h2>
-        <p class="about-text">“LYRICX is a digital music universe where iconic English tracks meet futuristic visual experiences. Discover music, explore creative interfaces and experience a different dimension of the digital world.”</p>
+        <p class="eyebrow">Sector 02 · Signal Frequency</p>
+        <h2>NOT JUST A WEBSITE.<br><span class="accent-gold">A WHOLE NEW FREQUENCY.</span></h2>
+        <p class="about-text">“LYRICX pairs architectural minimalism with tactile 3D presence. Built cleanly around YouTube Music for desktop and Android (`v1.0.1`), plus a dedicated Spotify Visualizer edition (`v1.0.1-visualizer`) featuring all 18 shader styles.”</p>
         <div class="info-box">
-          <p><span class="prompt">&gt;</span> INTERFACE : NEON MORPHISM + 3D HOLOGRAPHIC DEPTH</p>
-          <p><span class="prompt">&gt;</span> MAIN APP : YOUTUBE MUSIC (WIN · MAC · LINUX · ANDROID)</p>
-          <p><span class="prompt">&gt;</span> VISUALIZER : SPOTIFY BACKGROUND EDITION (18 STYLES)</p>
+          <p><span class="prompt">&gt;</span> MAIN EDITION : YOUTUBE MUSIC (WINDOWS · macOS · LINUX · ANDROID v1.0.1)</p>
+          <p><span class="prompt">&gt;</span> VISUALIZER EDITION : SPOTIFY BACKGROUND SYNC (18 STYLES + 6 BACKGROUNDS)</p>
+          <p><span class="prompt">&gt;</span> INTERACTION : SPATIAL WIREFRAME CAMERA + CHAIKIN LUMINOUS CURSOR</p>
         </div>
-        <div style="margin-top:24px"><a href="about.html" class="btn-3d ghost magnetic">EXPLORE ABOUT ▶</a></div>
+        <div style="margin-top:24px"><a href="about.html" class="btn-hairline">READ ARCHITECTURE ▶</a></div>
       </div>
     </div>
   </section>
 
-  <!-- 6. 3D DOWNLOAD ZONE -->
+  <!-- OS PORTALS -->
   <section class="section" id="dimensions">
     <div class="section-head reveal">
-      <p class="tag-pill green pixel-label">Sector 03 · Official OS Portals</p>
-      <h2>CHOOSE YOUR <span class="neon-cyan-green">DIMENSION.</span></h2>
-      <p>Official operating-system portals alongside dedicated LYRICX &amp; LYRICX Visualizer desktop installers.</p>
+      <p class="eyebrow">Sector 03 · Official Portals</p>
+      <h2>CHOOSE YOUR <span class="accent-gold">DIMENSION.</span></h2>
+      <p>Official operating-system portals alongside dedicated LYRICX &amp; LYRICX Visualizer v1.0.1 installers.</p>
     </div>
 
     <div class="os-grid reveal">
-      <div class="dim-card win" data-tilt data-tilt-strength="11">
+      <div class="dim-card" data-tilt data-tilt-strength="5">
         <div class="dim-logo-wrap"><img src="assets/os/windows.svg" alt="Official Microsoft Windows logo"></div>
         <h3>WINDOWS</h3>
         <p>Windows 11</p>
-        <a class="dim-btn" href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener">DOWNLOAD WINDOWS ▶</a>
+        <a class="dim-btn" href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener">WINDOWS PORTAL ▶</a>
       </div>
-
-      <div class="dim-card linux" data-tilt data-tilt-strength="11">
+      <div class="dim-card" data-tilt data-tilt-strength="5">
         <div class="dim-logo-wrap"><img src="assets/os/linux.svg" alt="Official Tux Linux logo"></div>
         <h3>LINUX</h3>
-        <p>Linux</p>
-        <a class="dim-btn" href="https://www.linux.org/pages/download/" target="_blank" rel="noopener">DOWNLOAD LINUX ▶</a>
+        <p>Linux Kernel</p>
+        <a class="dim-btn" href="https://www.linux.org/pages/download/" target="_blank" rel="noopener">LINUX PORTAL ▶</a>
       </div>
-
-      <div class="dim-card ubuntu" data-tilt data-tilt-strength="11">
+      <div class="dim-card" data-tilt data-tilt-strength="5">
         <div class="dim-logo-wrap"><img src="assets/os/ubuntu.svg" alt="Official Ubuntu logo"></div>
         <h3>UBUNTU</h3>
         <p>Ubuntu Desktop</p>
-        <a class="dim-btn" href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener">DOWNLOAD UBUNTU ▶</a>
+        <a class="dim-btn" href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener">UBUNTU PORTAL ▶</a>
       </div>
-
-      <div class="dim-card mac" data-tilt data-tilt-strength="11">
+      <div class="dim-card" data-tilt data-tilt-strength="5">
         <div class="dim-logo-wrap"><img src="assets/os/apple.svg" alt="Official Apple macOS logo"></div>
         <h3>macOS</h3>
         <p>macOS</p>
-        <a class="dim-btn" href="https://www.apple.com/macos/" target="_blank" rel="noopener">DOWNLOAD macOS ▶</a>
+        <a class="dim-btn" href="https://www.apple.com/macos/" target="_blank" rel="noopener">macOS PORTAL ▶</a>
       </div>
     </div>
 
     <div class="center-cta reveal">
-      <a href="download.html" class="btn-3d magnetic">OPEN LYRICX DOWNLOAD ZONE ▶</a>
+      <a href="download.html" class="btn-hairline primary">OPEN LYRICX v1.0.1 DOWNLOAD ZONE ▶</a>
     </div>
   </section>
 
@@ -229,40 +215,38 @@
   <section class="section">
     <div class="level-grid">
       <a class="level-card reveal" data-tilt href="music.html">
-        <span class="level-num">01</span>
+        <span class="level-num">SECTOR 01</span>
         <span class="level-icon" aria-hidden="true">♪</span>
         <h3>MUSIC</h3>
-        <p>Explore twelve curated English music collectibles with authentic square album covers.</p>
+        <p>Explore twelve curated English collectibles with authentic square album artwork.</p>
         <span class="level-link">ENTER SECTOR ▶</span>
       </a>
       <a class="level-card reveal" data-tilt href="about.html">
-        <span class="level-num">02</span>
+        <span class="level-num">SECTOR 02</span>
         <span class="level-icon" aria-hidden="true">✦</span>
         <h3>ABOUT</h3>
-        <p>Step behind the scenes of the 3D music universe and its dual desktop/mobile engines.</p>
+        <p>Step behind the spatial architecture and dual desktop/mobile audio engines.</p>
         <span class="level-link">ENTER SECTOR ▶</span>
       </a>
       <a class="level-card reveal" data-tilt href="download.html">
-        <span class="level-num">03</span>
+        <span class="level-num">SECTOR 03</span>
         <span class="level-icon" aria-hidden="true">▼</span>
         <h3>DOWNLOAD</h3>
-        <p>Get LYRICX 1.0.1 installers or the desktop Spotify Visualizer edition.</p>
+        <p>Get LYRICX 1.0.1 installers for Desktop &amp; Android or the Spotify Visualizer.</p>
         <span class="level-link">ENTER SECTOR ▶</span>
       </a>
     </div>
   </section>
 </main>
 
-<!-- 11. FUTURISTIC FOOTER -->
 <footer class="footer">
-  <div class="footer-divider" aria-hidden="true"></div>
   <div class="footer-inner">
     <div>
       <div class="footer-brand">
-        <span class="brand-cube" aria-hidden="true">LX</span>
-        <span class="font-orbitron" style="font-size:18px;font-weight:800">LYRICX</span>
+        <span class="brand-box" aria-hidden="true">LX</span>
+        <span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span>
       </div>
-      <h2>“THE EXPERIENCE ENDS.<br><span class="neon-purple-pink">THE MUSIC DOESN'T.”</span></h2>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="accent-gold">THE MUSIC DOESN'T.”</span></h2>
     </div>
     <div class="footer-grid">
       <div>
@@ -293,13 +277,14 @@
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> LYRICX — ALL RIGHTS RESERVED.</span>
-    <span>DEVELOPED BY <span class="neon-blue-cyan">AARON</span></span>
+    <span>DEVELOPED BY <span class="accent-gold">AARON</span></span>
     <button id="backTop">▲ BACK TO TOP</button>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="scene3d.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="cursor.js?v=15"></script>
+<script src="scene3d.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>
