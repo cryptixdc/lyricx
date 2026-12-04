@@ -42,9 +42,46 @@ jobs:
         shell: bash
         run: |
           TAG="${{ steps.tag.outputs.value }}"
+          VERSION="${TAG#v}"
+          VERSION="${VERSION%-visualizer}"
           if ! gh release view "$TAG" --repo cryptixdc/lyricx >/dev/null 2>&1; then
-            gh release create "$TAG" --repo cryptixdc/lyricx --title "LYRICX Visualizer $TAG" \
-              --notes "Spotify-driven desktop Visualizer edition: detects Spotify in the background, fetches synced lyrics from LRCLIB, and includes all 18 lyric visualizer styles and 6 animated backgrounds."
+            cat <<EOF > release-notes.md
+          <div align="center">
+
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-banner.png" width="100%" alt="LYRICX Visualizer $TAG">
+
+          <br>
+
+          [![Edition](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](https://lyricxy.github.io/download.html#visualizer)
+          [![Version](https://img.shields.io/badge/Release-$TAG-8B5CF6?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/$TAG)
+          [![Platforms](https://img.shields.io/badge/Desktop-Windows%20%7C%20macOS%20%7C%20Linux-00C8FF?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/$TAG)
+          [![License](https://img.shields.io/badge/License-AGPL--3.0-FF3CAC?style=for-the-badge)](https://github.com/cryptixdc/lyricx/blob/master/LICENSE)
+
+          <br>
+
+          > **"Where Spotify background playback meets 18 full-screen lyric visualizers."**
+
+          <br>
+
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-live.png" width="90%" alt="LYRICX Visualizer Live Preview">
+
+          </div>
+
+          ---
+
+          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **18 lyric visualizer styles** and **6 animated backgrounds**.
+
+          ## Installers
+
+          | Platform | Asset | Link |
+          |---|---|---|
+          | **Windows (x64)** | \`LYRICX-VIS-Setup-$VERSION.exe\` | [Download .exe](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-Setup-$VERSION.exe) |
+          | **macOS (Apple Silicon)** | \`LYRICX-VIS-$VERSION-arm64.dmg\` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-arm64.dmg) |
+          | **macOS (Intel)** | \`LYRICX-VIS-$VERSION-x64.dmg\` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-x64.dmg) |
+          | **Linux (AppImage)** | \`LYRICX-VIS-$VERSION-linux-x86_64.AppImage\` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-linux-x86_64.AppImage) |
+          | **Linux (Debian/Ubuntu)** | \`LYRICX-VIS-$VERSION-linux-amd64.deb\` | [Download .deb](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-linux-amd64.deb) |
+          EOF
+            gh release create "$TAG" --repo cryptixdc/lyricx --title "LYRICX Visualizer $TAG — Spotify Edition" --notes-file release-notes.md
           fi
 
   desktop:
