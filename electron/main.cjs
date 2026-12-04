@@ -2697,9 +2697,9 @@ const MOD_SYSTEM_ENABLED_SETTING_KEY = 'MOD_SYSTEM_ENABLED';
 const DEFAULT_STAGE_API_PORT = 32107;
 const DEFAULT_OBS_BROWSER_SOURCE_PORT = 32108;
 const DEFAULT_LYRIC_API_PORT = 32109;
-const LYRICX_RELEASES_URL = 'https://updates.lyricx.invalid/releases';
+const LYRICX_RELEASES_URL = 'https://github.com/cryptixdc/lyricx/releases';
 const LYRICX_GITHUB_REPOSITORY = {
-  owner: 'lyricx',
+  owner: 'cryptixdc',
   repo: 'lyricx',
 };
 const WINDOWS_APP_USER_MODEL_ID = 'top.izuna.lyricx';

@@ -24,7 +24,7 @@
       boot.parentNode.removeChild(boot);
     } else {
       var bootLines = $('#bootLines');
-      ['LYRICX UNIVERSE v1.0.0', 'LOADING 3D AUDIO DIMENSION…'].forEach(function (line, i) {
+      ['LYRICX UNIVERSE v1.0.1', 'LOADING 3D AUDIO DIMENSION…'].forEach(function (line, i) {
         setTimeout(function () {
           if (!bootLines) return;
           var p = document.createElement('p');

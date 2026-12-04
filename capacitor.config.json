@@ -8,6 +8,6 @@
     "appendUserAgent": "LYRICX-Android"
   },
   "server": {
-    "androidScheme": "http"
+    "androidScheme": "https"
   }
 }

@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag for the Visualizer edition'
         required: true
-        default: 'v1.0.0-visualizer'
+        default: 'v1.0.1-visualizer'
         type: string
 
 permissions:

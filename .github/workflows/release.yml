@@ -4,7 +4,14 @@ on:
   push:
     tags:
       - 'v*'
+      - '!v*-visualizer'
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to publish (optional for manual run)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write

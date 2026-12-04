@@ -2,9 +2,16 @@ name: Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to upload APK into'
+        required: false
+        default: 'v1.0.1'
+        type: string
   push:
     tags:
       - 'v*'
+      - '!v*-visualizer'
 
 permissions:
   contents: write
@@ -46,5 +53,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp android/app/build/outputs/apk/ytm/debug/app-ytm-debug.apk LYRICX-1.0.0-android.apk
-          gh release upload v1.0.0 LYRICX-1.0.0-android.apk --repo cryptixdc/lyricx --clobber
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v$(node -p "require('./package.json').version")"
+          fi
+          VERSION="${TAG#v}"
+          VERSION="${VERSION%-visualizer}"
+          APK_NAME="LYRICX-${VERSION}-android.apk"
+          cp android/app/build/outputs/apk/ytm/debug/app-ytm-debug.apk "${APK_NAME}"
+          if ! gh release view "${TAG}" --repo cryptixdc/lyricx >/dev/null 2>&1; then
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LYRICX ${TAG} — YouTube Music Edition" --notes "LYRICX ${TAG} desktop and Android release."
+          fi
+          gh release upload "${TAG}" "${APK_NAME}" --repo cryptixdc/lyricx --clobber

@@ -1,5 +1,8 @@
 package top.izuna.lyricx;
 
+import android.content.Intent;
+import android.net.Uri;
+
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -14,12 +17,14 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-/** Small native HTTP bridge: WebView fetch is blocked by CORS on the YouTube Music API. */
+/** Native HTTP & external launcher bridge for LYRICX Android. */
 @CapacitorPlugin(name = "LyricHttp")
 public class LyricHttpPlugin extends Plugin {
 
-    @PluginMethod
-    public void post(final PluginCall call) {
+    private static final String MOBILE_UA =
+        "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36";
+
+    private void executeHttp(final String method, final PluginCall call) {
         final String url = call.getString("url");
         final String body = call.getString("body", "{}");
         if (url == null || url.isEmpty()) {
@@ -30,25 +35,41 @@ public class LyricHttpPlugin extends Plugin {
         new Thread(() -> {
             HttpURLConnection connection = null;
             try {
-                connection = (HttpURLConnection) new URL(url).openConnection();
-                connection.setRequestMethod("POST");
-                connection.setConnectTimeout(20000);
-                connection.setReadTimeout(30000);
-                connection.setDoOutput(true);
-                connection.setRequestProperty("Content-Type", "application/json");
+                URL parsed = new URL(url);
+                connection = (HttpURLConnection) parsed.openConnection();
+                connection.setRequestMethod(method);
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(25000);
+                connection.setInstanceFollowRedirects(true);
                 connection.setRequestProperty("Accept", "application/json");
-                connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 12; Pixel 6) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36");
-                try (OutputStream out = connection.getOutputStream()) {
-                    out.write(body.getBytes(StandardCharsets.UTF_8));
+                connection.setRequestProperty("User-Agent", MOBILE_UA);
+
+                String host = parsed.getHost();
+                if (host != null && host.contains("youtube.com")) {
+                    connection.setRequestProperty("Origin", "https://music.youtube.com");
+                    connection.setRequestProperty("Referer", "https://music.youtube.com/");
+                    connection.setRequestProperty("X-YouTube-Client-Name", "67");
+                }
+
+                if ("POST".equals(method)) {
+                    connection.setDoOutput(true);
+                    connection.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
+                    try (OutputStream out = connection.getOutputStream()) {
+                        out.write(body.getBytes(StandardCharsets.UTF_8));
+                    }
                 }
 
                 int status = connection.getResponseCode();
-                InputStream stream = status >= 200 && status < 300 ? connection.getInputStream() : connection.getErrorStream();
+                InputStream stream = status >= 200 && status < 300
+                    ? connection.getInputStream()
+                    : connection.getErrorStream();
                 StringBuilder text = new StringBuilder();
                 if (stream != null) {
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
                         String line;
-                        while ((line = reader.readLine()) != null) text.append(line);
+                        while ((line = reader.readLine()) != null) {
+                            text.append(line);
+                        }
                     }
                 }
 
@@ -62,5 +83,32 @@ public class LyricHttpPlugin extends Plugin {
                 if (connection != null) connection.disconnect();
             }
         }).start();
+    }
+
+    @PluginMethod
+    public void post(final PluginCall call) {
+        executeHttp("POST", call);
+    }
+
+    @PluginMethod
+    public void get(final PluginCall call) {
+        executeHttp("GET", call);
+    }
+
+    @PluginMethod
+    public void openExternal(final PluginCall call) {
+        final String url = call.getString("url");
+        if (url == null || url.isEmpty()) {
+            call.reject("missing url");
+            return;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+            call.resolve();
+        } catch (Exception error) {
+            call.reject("could not open url: " + error.getMessage());
+        }
     }
 }
