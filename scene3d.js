@@ -1,4 +1,4 @@
-/* LYRICX Spatial 3D Wireframe Architecture, Drag-Orbit Camera & Projected Track Orbs */
+/* LYRICX Retro Neon 3D Engine — Synthwave Horizon Grid, Rotating 3D Crystals, CRT Wireframes & Track Orbs */
 (function () {
   var canvas = document.getElementById('scene');
   if (!canvas) return;
@@ -20,9 +20,8 @@
   resize();
   window.addEventListener('resize', resize);
 
-  // Camera spherical coordinates + smooth damping
-  var cam = { theta: 0.55, phi: 0.58, dist: 860 };
-  var goal = { theta: 0.55, phi: 0.58, dist: 860 };
+  var cam = { theta: 0.48, phi: 0.44, dist: 840 };
+  var goal = { theta: 0.48, phi: 0.44, dist: 840 };
   var dragging = false;
   var dragStart = { x: 0, y: 0 };
   var hasStage = document.body.classList.contains('has-stage');
@@ -43,7 +42,7 @@
       dragStart.x = e.clientX;
       dragStart.y = e.clientY;
       goal.theta -= dx * 0.0055;
-      goal.phi = Math.max(0.24, Math.min(1.18, goal.phi + dy * 0.004));
+      goal.phi = Math.max(0.2, Math.min(1.12, goal.phi + dy * 0.004));
     }, { passive: true });
     window.addEventListener('pointerup', function () {
       dragging = false;
@@ -51,106 +50,129 @@
     });
   }
 
-  // Scroll-reactive depth glide
   window.addEventListener('scroll', function () {
     var ratio = Math.min(1, (window.scrollY || 0) / Math.max(1, window.innerHeight * 1.4));
-    goal.dist = 860 - ratio * 230;
+    goal.dist = 840 - ratio * 220;
   }, { passive: true });
 
-  // Build Architectural Wireframe Pavilion Geometry (edges: [x1,y1,z1, x2,y2,z2, alpha])
+  // Neon palettes: 'cyan', 'magenta', 'yellow', 'violet'
   var edges = [];
-  function addEdge(x1, y1, z1, x2, y2, z2, weight) {
-    edges.push([x1, y1, z1, x2, y2, z2, weight || 1]);
+  function addEdge(x1, y1, z1, x2, y2, z2, weight, palette) {
+    edges.push([x1, y1, z1, x2, y2, z2, weight || 1, palette || 'cyan']);
   }
-  function addRect(cx, cz, y, w, d, weight) {
+  function addRect(cx, cz, y, w, d, weight, palette) {
     var hw = w / 2;
     var hd = d / 2;
-    addEdge(cx - hw, y, cz - hd, cx + hw, y, cz - hd, weight);
-    addEdge(cx + hw, y, cz - hd, cx + hw, y, cz + hd, weight);
-    addEdge(cx + hw, y, cz + hd, cx - hw, y, cz + hd, weight);
-    addEdge(cx - hw, y, cz + hd, cx - hw, y, cz - hd, weight);
+    addEdge(cx - hw, y, cz - hd, cx + hw, y, cz - hd, weight, palette);
+    addEdge(cx + hw, y, cz - hd, cx + hw, y, cz + hd, weight, palette);
+    addEdge(cx + hw, y, cz + hd, cx - hw, y, cz + hd, weight, palette);
+    addEdge(cx - hw, y, cz + hd, cx - hw, y, cz - hd, weight, palette);
   }
-  function addBox(cx, yBottom, cz, w, h, d, weight) {
+  function addBox(cx, yBottom, cz, w, h, d, weight, palette) {
     var hw = w / 2;
     var hd = d / 2;
     var yTop = yBottom + h;
-    addRect(cx, cz, yBottom, w, d, weight);
-    addRect(cx, cz, yTop, w, d, weight);
-    addEdge(cx - hw, yBottom, cz - hd, cx - hw, yTop, cz - hd, weight);
-    addEdge(cx + hw, yBottom, cz - hd, cx + hw, yTop, cz - hd, weight);
-    addEdge(cx + hw, yBottom, cz + hd, cx + hw, yTop, cz + hd, weight);
-    addEdge(cx - hw, yBottom, cz + hd, cx - hw, yTop, cz + hd, weight);
+    addRect(cx, cz, yBottom, w, d, weight, palette);
+    addRect(cx, cz, yTop, w, d, weight, palette);
+    addEdge(cx - hw, yBottom, cz - hd, cx - hw, yTop, cz - hd, weight, palette);
+    addEdge(cx + hw, yBottom, cz - hd, cx + hw, yTop, cz - hd, weight, palette);
+    addEdge(cx + hw, yBottom, cz + hd, cx + hw, yTop, cz + hd, weight, palette);
+    addEdge(cx - hw, yBottom, cz + hd, cx - hw, yTop, cz + hd, weight, palette);
   }
-
-  // Terrain topographic grid
-  for (var g = -440; g <= 440; g += 88) {
-    addEdge(g, 0, -440, g, 0, 440, 0.22);
-    addEdge(-440, 0, g, 440, 0, g, 0.22);
-  }
-  // Stepped Pavilion Base & Main Hall
-  addBox(0, 0, 0, 320, 14, 210, 0.55);
-  addBox(-30, 14, -10, 220, 74, 140, 0.95);
-  addBox(95, 14, 30, 96, 52, 86, 0.85);
-  // Facade truss columns & cross-bracing (mirrors wireframe colonnade in reference)
-  for (var cx = -130; cx <= 70; cx += 40) {
-    addEdge(cx, 14, 60, cx, 88, 60, 0.72);
-    addEdge(cx, 14, -80, cx, 88, -80, 0.55);
-    if (cx < 70) {
-      addEdge(cx, 14, 60, cx + 40, 52, 60, 0.42);
-      addEdge(cx + 40, 14, 60, cx, 52, 60, 0.42);
-    }
-  }
-  // Acoustic canopy frames & vinyl-spire antenna
-  addBox(-30, 88, -10, 244, 10, 162, 0.95);
-  addEdge(0, 98, 0, 0, 175, 0, 0.9);
-  // Concentric orbital rings on floor & halo
-  function addCircle(r, y, segs, weight) {
+  function addCircle(r, y, segs, weight, palette) {
     for (var i = 0; i < segs; i++) {
       var a1 = (i / segs) * Math.PI * 2;
       var a2 = ((i + 1) / segs) * Math.PI * 2;
-      addEdge(Math.cos(a1) * r, y, Math.sin(a1) * r, Math.cos(a2) * r, y, Math.sin(a2) * r, weight);
+      addEdge(Math.cos(a1) * r, y, Math.sin(a1) * r, Math.cos(a2) * r, y, Math.sin(a2) * r, weight, palette);
     }
   }
-  addCircle(240, 1, 48, 0.38);
-  addCircle(360, 1, 60, 0.28);
-  addCircle(490, 1, 64, 0.2);
-  addCircle(82, 134, 32, 0.65);
+  function addOctahedron(cx, cy, cz, r, weight, palette) {
+    var top = [cx, cy + r * 1.25, cz];
+    var bot = [cx, cy - r * 1.25, cz];
+    var pts = [
+      [cx + r, cy, cz],
+      [cx, cy, cz + r],
+      [cx - r, cy, cz],
+      [cx, cy, cz - r]
+    ];
+    for (var i = 0; i < 4; i++) {
+      var p = pts[i];
+      var q = pts[(i + 1) % 4];
+      addEdge(p[0], p[1], p[2], q[0], q[1], q[2], weight, palette);
+      addEdge(top[0], top[1], top[2], p[0], p[1], p[2], weight, palette);
+      addEdge(bot[0], bot[1], bot[2], p[0], p[1], p[2], weight, palette);
+    }
+  }
 
-  // Floating atmospheric dust particles
+  // Synthwave Perspective Horizon Floor Grid
+  for (var g = -520; g <= 520; g += 65) {
+    var isAxis = g === 0 || Math.abs(g) === 260;
+    addEdge(g, 0, -520, g, 0, 520, isAxis ? 0.52 : 0.28, isAxis ? 'cyan' : 'violet');
+    addEdge(-520, 0, g, 520, 0, g, isAxis ? 0.52 : 0.28, isAxis ? 'magenta' : 'violet');
+  }
+
+  // Central Retro CRT Arcade Broadcast Monument
+  addBox(0, 0, 0, 310, 14, 210, 0.8, 'magenta');
+  addBox(-14, 14, -6, 210, 86, 136, 1.0, 'cyan');
+  // Recessed inner CRT glass frame on front face
+  addBox(-14, 28, 60, 168, 56, 8, 0.95, 'yellow');
+  // Side synthesizer speaker/EQ tower
+  addBox(108, 14, 24, 72, 62, 76, 0.9, 'magenta');
+  // Acoustic spire & cross-laser braces
+  for (var cx = -114; cx <= 86; cx += 40) {
+    addEdge(cx, 14, 62, cx, 100, 62, 0.68, 'cyan');
+    if (cx < 86) {
+      addEdge(cx, 14, 62, cx + 40, 58, 62, 0.42, 'magenta');
+      addEdge(cx + 40, 14, 62, cx, 58, 62, 0.42, 'magenta');
+    }
+  }
+  addBox(-14, 100, -6, 232, 10, 156, 1.0, 'cyan');
+  addEdge(0, 110, 0, 0, 212, 0, 1.0, 'yellow');
+
+  // Floating 3D neon wireframe octahedron crystals above & flanking the monument
+  addOctahedron(0, 164, 0, 38, 1.0, 'cyan');
+  addOctahedron(-190, 96, -120, 26, 0.85, 'magenta');
+  addOctahedron(195, 108, 105, 24, 0.85, 'yellow');
+
+  // Concentric neon orbital laser rings
+  addCircle(245, 2, 56, 0.62, 'cyan');
+  addCircle(365, 2, 64, 0.48, 'magenta');
+  addCircle(495, 2, 72, 0.34, 'violet');
+  addCircle(92, 164, 36, 0.78, 'magenta');
+
+  // Glowing neon phosphor stars / data sparks
   var motes = [];
-  for (var m = 0; m < 64; m++) {
+  var moteColors = ['0, 245, 212', '255, 60, 172', '255, 230, 0', '168, 85, 247'];
+  for (var m = 0; m < 88; m++) {
     var ang = Math.random() * Math.PI * 2;
-    var rad = 110 + Math.random() * 440;
+    var rad = 90 + Math.random() * 480;
     motes.push({
       x: Math.cos(ang) * rad,
-      y: 12 + Math.random() * 190,
+      y: 10 + Math.random() * 230,
       z: Math.sin(ang) * rad,
       phase: Math.random() * Math.PI * 2,
-      size: 1 + Math.random() * 1.8
+      size: 1.1 + Math.random() * 2.1,
+      rgb: moteColors[m % moteColors.length]
     });
   }
 
-  // Project 3D world point to 2D viewport
   function project(wx, wy, wz) {
     var cosT = Math.cos(cam.theta);
     var sinT = Math.sin(cam.theta);
     var cosP = Math.cos(cam.phi);
     var sinP = Math.sin(cam.phi);
 
-    // Rotate Y (theta)
     var rx = wx * cosT - wz * sinT;
     var rz = wx * sinT + wz * cosT;
-    // Rotate X (phi) around target height y=44
-    var cy = wy - 44;
+    var cy = wy - 48;
     var ry = cy * cosP - rz * sinP;
     var depth = cy * sinP + rz * cosP + cam.dist;
 
     if (depth < 80) return null;
     var fov = Math.min(W, H) * 0.96;
     var scale = fov / depth;
-    // Offset stage gently to the right when left place-card is visible on desktop desktop home
-    var centerX = (hasStage && W > 980) ? W * 0.58 : W * 0.5;
-    var centerY = H * 0.54;
+    var centerX = (hasStage && W > 980) ? W * 0.6 : W * 0.5;
+    var centerY = H * 0.56;
     return {
       x: centerX + rx * scale,
       y: centerY - ry * scale,
@@ -159,7 +181,6 @@
     };
   }
 
-  // Track orbs API
   var orbsContainer = document.getElementById('orbs');
   var trackAnchors = [];
   var orbEls = [];
@@ -173,8 +194,8 @@
     orbEls = [];
     tracks.forEach(function (track, idx) {
       var angle = (idx / tracks.length) * Math.PI * 2 + 0.35;
-      var radius = idx % 2 === 0 ? 275 : 355;
-      var height = 42 + ((idx * 37) % 90);
+      var radius = idx % 2 === 0 ? 275 : 360;
+      var height = 46 + ((idx * 37) % 96);
       trackAnchors.push({
         x: Math.cos(angle) * radius,
         y: height,
@@ -184,7 +205,7 @@
 
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'orb-node';
+      btn.className = 'orb-node ' + (idx % 2 === 0 ? 'orb-cyan' : 'orb-magenta');
       btn.setAttribute('aria-label', track.t + ' by ' + track.a);
       btn.innerHTML =
         '<span class="orb-stem"></span>' +
@@ -233,7 +254,7 @@
     last = now;
 
     if (!dragging && !reduced) {
-      goal.theta += dt * (hasStage ? 0.055 : 0.04);
+      goal.theta += dt * (hasStage ? 0.08 : 0.05);
     }
 
     var ease = 1 - Math.exp(-5.5 * dt);
@@ -244,55 +265,79 @@
     ctx.clearRect(0, 0, W, H);
     var isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
-    // Subtle radial ambient atmospheric wash behind wireframe monument
-    var originP = project(0, 30, 0);
-    if (originP) {
-      var bgGrad = ctx.createRadialGradient(originP.x, originP.y, 12, originP.x, originP.y, Math.max(W, H) * 0.56);
-      bgGrad.addColorStop(0, isLight ? 'rgba(164, 108, 32, 0.14)' : 'rgba(255, 217, 163, 0.12)');
-      bgGrad.addColorStop(0.45, isLight ? 'rgba(164, 108, 32, 0.04)' : 'rgba(18, 22, 34, 0.25)');
-      bgGrad.addColorStop(1, 'rgba(5, 6, 8, 0)');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
-    }
+    // 1. Outrun Synthwave Segmented Horizon Sun + Neon Sky Wash
+    var sunX = (hasStage && W > 980) ? W * 0.62 : W * 0.5;
+    var sunY = H * 0.34;
+    var sunR = Math.min(W, H) * 0.21;
 
-    // Draw 3D Architectural Wireframe Edges
+    var haloGrad = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, Math.max(W, H) * 0.62);
+    haloGrad.addColorStop(0, isLight ? 'rgba(255, 60, 172, 0.2)' : 'rgba(255, 60, 172, 0.24)');
+    haloGrad.addColorStop(0.38, isLight ? 'rgba(0, 168, 255, 0.12)' : 'rgba(139, 92, 246, 0.16)');
+    haloGrad.addColorStop(0.75, 'rgba(0, 245, 212, 0.04)');
+    haloGrad.addColorStop(1, 'rgba(4, 2, 14, 0)');
+    ctx.fillStyle = haloGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+    ctx.clip();
+    var sunGrad = ctx.createLinearGradient(sunX, sunY - sunR, sunX, sunY + sunR);
+    sunGrad.addColorStop(0, isLight ? 'rgba(255, 200, 0, 0.45)' : 'rgba(255, 230, 0, 0.52)');
+    sunGrad.addColorStop(0.45, isLight ? 'rgba(255, 60, 172, 0.38)' : 'rgba(255, 60, 172, 0.48)');
+    sunGrad.addColorStop(1, isLight ? 'rgba(139, 92, 246, 0.32)' : 'rgba(139, 92, 246, 0.42)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(sunX - sunR, sunY - sunR, sunR * 2, sunR * 2);
+    // Horizontal CRT raster cutout stripes across lower sun
+    ctx.globalCompositeOperation = 'destination-out';
+    for (var s = 0; s < 7; s++) {
+      var sliceY = sunY + s * (sunR * 0.135);
+      var sliceH = 2 + s * 1.45;
+      ctx.fillRect(sunX - sunR, sliceY, sunR * 2, sliceH);
+    }
+    ctx.restore();
+
+    // 2. Glowing Neon 3D Wireframe Geometry & Grid
+    var paletteRGB = isLight
+      ? { cyan: '0, 155, 190', magenta: '215, 28, 130', yellow: '195, 135, 0', violet: '115, 62, 210' }
+      : { cyan: '0, 245, 212', magenta: '255, 60, 172', yellow: '255, 230, 0', violet: '148, 86, 255' };
+
     ctx.lineCap = 'round';
-    var lineRGB = isLight ? '28, 24, 20' : '255, 238, 214';
     for (var i = 0; i < edges.length; i++) {
       var e = edges[i];
       var p1 = project(e[0], e[1], e[2]);
       var p2 = project(e[3], e[4], e[5]);
       if (!p1 || !p2) continue;
-      var depthFade = Math.max(0.18, Math.min(1, 950 / ((p1.depth + p2.depth) * 0.5)));
-      var alpha = e[6] * depthFade * (isLight ? 0.48 : 0.72);
-      ctx.strokeStyle = 'rgba(' + lineRGB + ',' + alpha.toFixed(3) + ')';
-      ctx.lineWidth = e[6] > 0.75 ? 1.25 : 0.75;
+      var depthFade = Math.max(0.2, Math.min(1, 960 / ((p1.depth + p2.depth) * 0.5)));
+      var alpha = e[6] * depthFade * (isLight ? 0.62 : 0.85);
+      var rgb = paletteRGB[e[7]] || paletteRGB.cyan;
+      ctx.strokeStyle = 'rgba(' + rgb + ',' + alpha.toFixed(3) + ')';
+      ctx.lineWidth = e[6] > 0.78 ? 1.55 : 0.9;
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.lineTo(p2.x, p2.y);
       ctx.stroke();
     }
 
-    // Draw drifting light motes
-    var moteRGB = isLight ? '164, 108, 32' : '255, 224, 182';
+    // 3. Drifting Neon Phosphor Sparks
     for (var k = 0; k < motes.length; k++) {
       var mt = motes[k];
-      var fy = mt.y + Math.sin(now * 0.0012 + mt.phase) * 8;
+      var fy = mt.y + Math.sin(now * 0.0016 + mt.phase) * 10;
       var pm = project(mt.x, fy, mt.z);
       if (!pm) continue;
-      var pulse = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.002 + mt.phase));
-      ctx.fillStyle = 'rgba(' + moteRGB + ',' + (pulse * (isLight ? 0.55 : 0.75)).toFixed(3) + ')';
+      var pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.0026 + mt.phase));
+      ctx.fillStyle = 'rgba(' + mt.rgb + ',' + (pulse * (isLight ? 0.7 : 0.88)).toFixed(3) + ')';
       ctx.beginPath();
-      ctx.arc(pm.x, pm.y, mt.size * pm.scale * 0.9, 0, Math.PI * 2);
+      ctx.arc(pm.x, pm.y, mt.size * pm.scale * 1.05, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Project Orbital Track Nodes & draw Golden Hover Ray (mirrors reference)
+    // 4. Orbital Track Nodes & Neon Laser Targeting Ray
     if (trackAnchors.length && orbEls.length) {
-      var centerProj = project(0, 46, 0);
+      var centerProj = project(0, 164, 0) || project(0, 54, 0);
       for (var t = 0; t < trackAnchors.length; t++) {
         var ta = trackAnchors[t];
-        var orbY = ta.y + Math.sin(now * 0.0014 + t) * 5;
+        var orbY = ta.y + Math.sin(now * 0.0018 + t) * 7;
         var pt = project(ta.x, orbY, ta.z);
         var base = project(ta.x, 0, ta.z);
         var el = orbEls[t];
@@ -302,7 +347,7 @@
         }
         el.style.display = 'flex';
         var z = Math.round(2000 - pt.depth);
-        var s = Math.max(0.62, Math.min(1.3, pt.scale * 1.15));
+        var s = Math.max(0.62, Math.min(1.32, pt.scale * 1.15));
         el.style.zIndex = String(Math.max(2, z));
         el.style.transform = 'translate3d(' + pt.x.toFixed(1) + 'px,' + pt.y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
         el.classList.toggle('behind', pt.depth > cam.dist + 130);
@@ -315,13 +360,13 @@
           }
         }
 
-        // Draw luminous golden vector ray on hover or selection
         if ((t === hoveredIdx || t === selectedIdx) && centerProj) {
           var rayGrad = ctx.createLinearGradient(centerProj.x, centerProj.y, pt.x, pt.y);
-          rayGrad.addColorStop(0, 'rgba(255, 230, 0, 0.05)');
-          rayGrad.addColorStop(1, 'rgba(255, 224, 182, 0.85)');
+          rayGrad.addColorStop(0, 'rgba(255, 60, 172, 0.25)');
+          rayGrad.addColorStop(0.55, 'rgba(0, 245, 212, 0.85)');
+          rayGrad.addColorStop(1, 'rgba(255, 230, 0, 0.95)');
           ctx.strokeStyle = rayGrad;
-          ctx.lineWidth = 1.4;
+          ctx.lineWidth = 1.9;
           ctx.beginPath();
           ctx.moveTo(centerProj.x, centerProj.y);
           ctx.lineTo(pt.x, pt.y);
@@ -330,7 +375,9 @@
       }
     }
 
-    requestAnimationFrame(render);
+    if (!reduced) {
+      requestAnimationFrame(render);
+    }
   }
   requestAnimationFrame(render);
 })();

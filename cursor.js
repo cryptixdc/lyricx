@@ -122,8 +122,7 @@
     if (points.length >= 2) {
       var smooth = chaikin(points, 2);
       var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      var rgb = isLight ? '164, 108, 32' : '255, 224, 182';
-      var mul = 1 + hot * 0.35;
+      var mul = 1 + hot * 0.4;
 
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -131,25 +130,28 @@
       glowCtx.lineCap = 'round';
       glowCtx.lineJoin = 'round';
 
-      var step = Math.max(1, Math.floor(smooth.length / BUCKETS));
       for (var i = 0; i < smooth.length - 1; i++) {
         var a = smooth[i];
         var b = smooth[i + 1];
         var age = (now - (a.t + b.t) * 0.5) / MAX_AGE_MS;
         var o = Math.max(0, Math.min(1, 1 - age));
         if (o <= 0.01) continue;
-        var alpha = Math.pow(o, 1.5);
-        var taper = (0.2 + 0.8 * o) * mul;
+        var alpha = Math.pow(o, 1.45);
+        var taper = (0.25 + 0.85 * o) * mul;
+        var headRatio = i / Math.max(1, smooth.length - 1);
+        var rgb = headRatio > 0.55
+          ? (isLight ? '0, 155, 190' : '0, 245, 212')
+          : (isLight ? '215, 28, 130' : '255, 60, 172');
 
-        glowCtx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.35).toFixed(3) + ')';
-        glowCtx.lineWidth = 7 * taper;
+        glowCtx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.42).toFixed(3) + ')';
+        glowCtx.lineWidth = 8 * taper;
         glowCtx.beginPath();
         glowCtx.moveTo(a.x, a.y);
         glowCtx.lineTo(b.x, b.y);
         glowCtx.stroke();
 
-        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.75).toFixed(3) + ')';
-        ctx.lineWidth = 1.8 * taper;
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + (alpha * 0.85).toFixed(3) + ')';
+        ctx.lineWidth = 2.0 * taper;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
