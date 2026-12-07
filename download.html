@@ -25,12 +25,13 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="grain-veil" aria-hidden="true"></div>
+<div class="crt-scan-veil" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
@@ -60,8 +61,43 @@
   <section class="page-hero">
     <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Sector 03 · Release Downloads</p>
     <h1>GET <span class="accent-gold">LYRICX 1.1.0.</span></h1>
-    <p class="page-sub">Direct builds from GitHub Releases for Windows, macOS, Linux and Android, plus the standalone desktop Spotify Visualizer edition featuring all 19 visualizers including Retro CRT.</p>
-    <div class="page-meta"><span>VERSION 1.1.0</span><span>DESKTOP + ANDROID</span><span>AGPL-3.0</span></div>
+    <p class="page-sub">Direct builds from GitHub Releases for Windows, macOS, Linux and Android, plus the standalone desktop Spotify Visualizer edition featuring all 19 visualizers including the new <strong>Retro CRT</strong> monitor.</p>
+    <div class="page-meta"><span>VERSION 1.1.0</span><span>NEW: RETRO CRT VISUALIZER</span><span>DESKTOP + ANDROID</span><span>AGPL-3.0</span></div>
+  </section>
+
+  <!-- v1.1.0 UPDATE HIGHLIGHT -->
+  <section class="section crt-update-section">
+    <div class="crt-update-card reveal">
+      <div class="crt-update-banner">
+        <span class="crt-pill"><span class="crt-rec-dot" aria-hidden="true"></span> WHAT'S NEW IN v1.1.0</span>
+        <div class="crt-banner-meta">
+          <span>RETRO CRT (crt)</span>
+          <span>19 VISUALIZERS</span>
+          <span>ANDROID v1.1.0 (versionCode 3)</span>
+        </div>
+      </div>
+      <div class="crt-showcase-grid">
+        <div class="crt-bezel">
+          <img src="assets/crt-preview.png" alt="LYRICX v1.1.0 Retro CRT WebGL2 capture" style="border-radius:12px;width:100%;display:block">
+        </div>
+        <div class="crt-specs">
+          <div class="crt-spec-list">
+            <div class="crt-spec-item">
+              <strong>NEW BUILT-IN STYLE: RETRO CRT</strong>
+              <span>WebGL2 curved monitor glass, horizontal scanlines, RGB chromatic aberration, SMPTE timecode HUD (REC CH-04), dB meter, and kinetic word lock-in.</span>
+            </div>
+            <div class="crt-spec-item">
+              <strong>P31 GREEN · AMBER · RGB BROADCAST · THEME</strong>
+              <span>Switch phosphor palettes and optics directly from the bottom HUD quick bar or Settings panel in both LYRICX and LYRICX Visualizer.</span>
+            </div>
+          </div>
+          <div class="crt-cta-group">
+            <a href="#app" class="btn-hairline primary">DESKTOP &amp; ANDROID ↓</a>
+            <a href="#visualizer" class="btn-hairline cyan">SPOTIFY VISUALIZER ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- MAIN EDITION -->
@@ -222,8 +258,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=15"></script>
-<script src="scene3d.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="cursor.js?v=16"></script>
+<script src="scene3d.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
