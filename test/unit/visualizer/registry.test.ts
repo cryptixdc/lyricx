@@ -23,6 +23,7 @@ describe('visualizer registry', () => {
             'lumiere',
             'hanabi',
             'machi',
+            'crt',
             'nebbia',
             'metaphor',
             'classic',

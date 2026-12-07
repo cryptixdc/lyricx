@@ -15,7 +15,19 @@ export default {
         appLanguageMl: "മലയാളം",
         appLanguageInID: "ഇന്തോനേഷ്യൻ",
         appLanguageViVN: "വിയറ്റ്നാമീസ്",
-        appLanguageSystemHint: "നിലവിലുള്ളത്: {{language}}"
+        appLanguageSystemHint: "നിലവിലുള്ളത്: {{language}}",
+        crtSettings: "റെട്രോ CRT",
+        crtOpticsSection: "ട്യൂബ് ഒപ്റ്റിക്സും ബ്രോഡ്കാസ്റ്റ് സിഗ്നലും",
+        crtPalette: "ഫോസ്ഫർ പാലറ്റ്",
+        crtPaletteGreen: "P31 പച്ച",
+        crtPaletteAmber: "ആംബർ",
+        crtPaletteRgb: "RGB ബ്രോഡ്കാസ്റ്റ്",
+        crtPaletteTheme: "തീം",
+        crtShowBroadcastHud: "ബ്രോഡ്കാസ്റ്റ് HUD ഓവർലേ",
+        crtScanlineIntensity: "സ്കാൻലൈൻ തീവ്രത",
+        crtCurvature: "ഗ്ലാസ് വക്രത",
+        crtChromaticAberration: "ക്രോമാറ്റിക് അബെറേഷൻ",
+        crtGlitchReactivity: "ഗ്ലിച്ച് പ്രതികരണം"
     },
     home: {
         ...en.home,
@@ -80,7 +92,8 @@ export default {
         importFile: "ഫയൽ ഇമ്പോർട്ട് ചെയ്യുക",
         changeFile: "ഫയൽ മാറ്റുക",
         noLyricsAvailable: "വരികൾ ലഭ്യമല്ല",
-        selectPlaceholder: "തിരഞ്ഞെടുക്കുക..."
+        selectPlaceholder: "തിരഞ്ഞെടുക്കുക...",
+        visualizerCrt: "റെട്രോ CRT"
     },
     player: {
         ...en.player,

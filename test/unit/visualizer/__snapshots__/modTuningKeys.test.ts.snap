@@ -84,6 +84,40 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "type": "number",
     },
   },
+  "crt": {
+    "chromaticAberration": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "curvature": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "glitchReactivity": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "palette": {
+      "options": [
+        "green",
+        "amber",
+        "rgb-broadcast",
+        "theme",
+      ],
+      "type": "choice",
+    },
+    "scanlineIntensity": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "showBroadcastHud": {
+      "type": "boolean",
+    },
+  },
   "diorama": {
     "audioReactivity": {
       "max": 1.5,

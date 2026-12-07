@@ -44,6 +44,7 @@ const STYLES = [
     ['pendolo', 'Pendolo', 'DOM + 2D 画布'],
     ['cappella', 'Cappella', 'DOM'],
     ['diorama', '镜台', 'three.js'],
+    ['crt', 'Retro CRT', 'WebGL2 + 2D 画布'],
     ['still', 'Still', 'DOM，不画背景'],
 ];
 
