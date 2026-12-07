@@ -25,6 +25,10 @@ nsis:
     - zh_CN
     - id
     - vi_VN
+  installerHeader: build/visualizerHeader.bmp
+  installerSidebar: build/visualizerSidebar.bmp
+  uninstallerSidebar: build/visualizerSidebar.bmp
+  include: build/visualizerInstaller.nsh
 mac:
   target:
     - target: dmg
