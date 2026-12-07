@@ -460,4 +460,79 @@
       a.addEventListener('click', function () { notify('Starting download…'); });
     });
   }
+
+  /* ---------- v1.1.0 Interactive Retro CRT Showcase ---------- */
+  var crtMonitor = $('#crtDemoMonitor');
+  if (crtMonitor) {
+    var crtWords = $$('#crtLyricLine .crt-word');
+    var crtTimeEl = $('#crtTimecode');
+    var crtDbEl = $('#crtDbReadout');
+    var crtBars = $$('#crtDbBars i');
+    var crtSubEl = $('#crtSubPreview');
+    var captureBtn = $('#crtToggleCapture');
+    var paletteBtns = $$('[data-crt-pick]');
+    var wordIndex = 2;
+    var smpteSec = 845;
+    var subLines = [
+      'NO, I CAN\'T SLEEP UNTIL I FEEL YOUR TOUCH',
+      'I SAID, OOH, I\'M DROWNING IN THE NIGHT',
+      'OH, WHEN I\'M LIKE THIS, YOU\'RE THE ONE I TRUST'
+    ];
+    var subIdx = 0;
+
+    paletteBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pal = btn.getAttribute('data-crt-pick');
+        crtMonitor.setAttribute('data-crt-palette', pal);
+        crtMonitor.classList.remove('show-capture');
+        if (captureBtn) captureBtn.classList.remove('active');
+        paletteBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+        playChime(pal === 'green' ? 1 : pal === 'amber' ? 2 : 0);
+        notify('CRT phosphor: ' + pal.toUpperCase());
+      });
+    });
+
+    if (captureBtn) {
+      captureBtn.addEventListener('click', function () {
+        var showing = crtMonitor.classList.toggle('show-capture');
+        captureBtn.classList.toggle('active', showing);
+        captureBtn.textContent = showing ? 'LIVE INTERACTIVE DEMO' : 'VIEW REAL WEBGL2 CAPTURE';
+        playChime(4);
+      });
+    }
+
+    function updateCrtFrame() {
+      var m = Math.floor(smpteSec / 60);
+      var s = Math.floor(smpteSec % 60);
+      var f = Math.floor((smpteSec * 30) % 30);
+      if (crtTimeEl) {
+        crtTimeEl.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ':' + String(f).padStart(2, '0');
+      }
+      var activeWord = Math.floor(wordIndex) % Math.max(1, crtWords.length);
+      crtWords.forEach(function (w, idx) {
+        w.classList.toggle('active', idx === activeWord);
+        w.classList.toggle('trail', idx === activeWord - 1);
+        w.classList.toggle('passed', idx < activeWord - 1);
+      });
+      var lvl = 0.55 + Math.sin(smpteSec * 4.5) * 0.25 + (activeWord % 2) * 0.14;
+      var db = Math.round(-48 + lvl * 48);
+      if (crtDbEl) crtDbEl.textContent = 'AUD ' + (db >= 0 ? '0' : db) + 'dB';
+      crtBars.forEach(function (bar, i) {
+        bar.classList.toggle('on', lvl >= (i + 1) / crtBars.length);
+      });
+    }
+
+    updateCrtFrame();
+    if (!reducedMotion) {
+      setInterval(function () {
+        smpteSec += 0.28;
+        wordIndex += 0.55;
+        if (Math.floor(wordIndex) % crtWords.length === 0 && crtSubEl) {
+          subIdx = (subIdx + 1) % subLines.length;
+          crtSubEl.textContent = subLines[subIdx];
+        }
+        updateCrtFrame();
+      }, 280);
+    }
+  }
 })();

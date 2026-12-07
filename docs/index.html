@@ -42,13 +42,14 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body class="has-stage">
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="orbs" id="orbs"></div>
 <div class="grain-veil" aria-hidden="true"></div>
+<div class="crt-scan-veil" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <!-- GATE PRELOADER -->
@@ -114,7 +115,7 @@
       <p class="pc-copy">Each glowing light in orbit holds an iconic English track. Drag the space to orbit, or click any light to inspect its sound artifact.</p>
 
       <div class="pc-cta-row">
-        <a href="#explore-universe" class="btn-hairline primary">ENTER ARCHIVE ↓</a>
+        <a href="#new-update-crt" class="btn-hairline primary">NEW v1.1.0 CRT UPDATE ↓</a>
         <a href="download.html" class="btn-hairline">DOWNLOAD ▶</a>
       </div>
     </aside>
@@ -137,6 +138,100 @@
     <span>★ WELCOME TO THE LYRICX UNIVERSE ★ WHERE MUSIC MEETS ANOTHER DIMENSION ★ 19 VISUALIZER ENGINES INC. RETRO CRT ★ DESKTOP &amp; ANDROID v1.1.0 ★</span>
     <span>★ WELCOME TO THE LYRICX UNIVERSE ★ WHERE MUSIC MEETS ANOTHER DIMENSION ★ 19 VISUALIZER ENGINES INC. RETRO CRT ★ DESKTOP &amp; ANDROID v1.1.0 ★</span>
   </div></div>
+
+  <!-- LARGE NEW UPDATE // v1.1.0 RETRO CRT -->
+  <section class="section crt-update-section" id="new-update-crt" aria-labelledby="crtUpdateTitle">
+    <div class="crt-update-card reveal">
+      <div class="crt-update-banner">
+        <span class="crt-pill"><span class="crt-rec-dot" aria-hidden="true"></span> MAJOR NEW UPDATE · RELEASE v1.1.0</span>
+        <div class="crt-banner-meta">
+          <span>NEW VISUALIZER // CRT</span>
+          <span>19 STYLES TOTAL</span>
+          <span>WIN · MAC · LINUX · ANDROID</span>
+        </div>
+      </div>
+
+      <div class="crt-update-head">
+        <h2 id="crtUpdateTitle">INTRODUCING <span class="crt-accent-cyan">RETRO CRT.</span></h2>
+        <p class="crt-update-sub">Broadcast television optics inside a live lyric canvas: curved phosphor monitor glass, animated horizontal scanlines, RGB chromatic aberration, SMPTE timecode HUD, and kinetic word lock-in across both Desktop &amp; Spotify Visualizer editions.</p>
+      </div>
+
+      <div class="crt-showcase-grid">
+        <div class="crt-monitor" id="crtDemoMonitor" data-crt-palette="rgb">
+          <div class="crt-bezel">
+            <div class="crt-glass">
+              <img class="crt-capture-img" src="assets/crt-preview.png" alt="Real WebGL2 capture of the LYRICX v1.1.0 Retro CRT visualizer">
+              <div class="crt-hud-top">
+                <div class="crt-hud-rec">
+                  <span class="crt-rec-dot" aria-hidden="true"></span>
+                  <span>REC  CH-04  <span id="crtTimecode">00:14:05</span></span>
+                </div>
+                <div class="crt-hud-db">
+                  <span id="crtDbReadout">AUD -16dB</span>
+                  <span class="crt-db-bars" id="crtDbBars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="peak"></i><i class="peak"></i>
+                  </span>
+                </div>
+              </div>
+
+              <div class="crt-stage-lyrics">
+                <div class="crt-lyric-line" id="crtLyricLine" aria-label="Interactive Retro CRT lyric preview">
+                  <span class="crt-word passed">salt</span>
+                  <span class="crt-word passed">quiet</span>
+                  <span class="crt-word trail">shore</span>
+                  <span class="crt-word active">echo</span>
+                  <span class="crt-word">lantern</span>
+                  <span class="crt-word">drift</span>
+                </div>
+                <p class="crt-sub-preview" id="crtSubPreview">NO, I CAN'T SLEEP UNTIL I FEEL YOUR TOUCH</p>
+              </div>
+
+              <div class="crt-hud-bottom">
+                <span>BLINDING LIGHTS // THE WEEKND</span>
+                <span>CRT SHADER · 60FPS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="crt-controls-bar">
+            <div class="crt-palette-group" role="group" aria-label="CRT phosphor palette">
+              <button type="button" class="crt-chip active" data-crt-pick="rgb">RGB BROADCAST</button>
+              <button type="button" class="crt-chip" data-crt-pick="green">P31 GREEN</button>
+              <button type="button" class="crt-chip" data-crt-pick="amber">AMBER TUBE</button>
+            </div>
+            <button type="button" class="crt-chip" id="crtToggleCapture">VIEW REAL WEBGL2 CAPTURE</button>
+          </div>
+        </div>
+
+        <div class="crt-specs">
+          <div class="crt-spec-list">
+            <div class="crt-spec-item">
+              <strong>WEBGL2 PHOSPHOR TUBE &amp; BEZEL</strong>
+              <span>Barrel glass curvature, radial vignette, specular glass sheen, and animated horizontal aperture-grille scanlines.</span>
+            </div>
+            <div class="crt-spec-item">
+              <strong>KINETIC WORD LOCK-IN + AFTERGLOW</strong>
+              <span>Sung words snap with phosphor glow, an underline sweep bar, and smooth magenta/cyan afterglow decay trails.</span>
+            </div>
+            <div class="crt-spec-item">
+              <strong>BROADCAST TELEMETRY HUD</strong>
+              <span>Pulsing <code>● REC</code> channel tag, real-time SMPTE timecode, live audio dB meter, and bass transient micro-tear glitches.</span>
+            </div>
+            <div class="crt-spec-item">
+              <strong>CUSTOM OPTICS &amp; STATIC SAFE</strong>
+              <span>Tune curvature, scanlines, aberration, and palette (P31 Green, Amber, RGB, Theme) in Settings or HUD quick chips.</span>
+            </div>
+          </div>
+
+          <div class="crt-cta-group">
+            <a href="download.html" class="btn-hairline primary">DOWNLOAD v1.1.0 ▶</a>
+            <a href="download.html#visualizer" class="btn-hairline cyan">SPOTIFY VISUALIZER ▶</a>
+            <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.1.0" target="_blank" rel="noopener" class="btn-hairline">RELEASE NOTES ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- FEATURED COLLECTIBLES -->
   <section class="section" id="explore-universe">
@@ -283,8 +378,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=15"></script>
-<script src="scene3d.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="cursor.js?v=16"></script>
+<script src="scene3d.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
