@@ -24,6 +24,7 @@ describe('visualizer registry', () => {
             'hanabi',
             'machi',
             'crt',
+            'fisheye',
             'nebbia',
             'metaphor',
             'classic',

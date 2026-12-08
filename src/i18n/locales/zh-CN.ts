@@ -571,6 +571,7 @@ export default {
     "nebbiaReset": "雾笺参数已重置",
     "metaphorReset": "隐喻参数已重置",
     "crtReset": "复古显像管参数已重置",
+    "fisheyeReset": "鱼眼电视参数已重置",
     "hanabiReset": "花火参数已重置",
     "machiReset": "町景参数已重置",
     "uploadEmojiFirst": "请先上传自定义表情包",
@@ -1156,6 +1157,7 @@ export default {
       "visualizer-nebbia": { "title": "切换到可视化：雾笺", "description": "切换到雾笺：在起雾的公交车窗上写歌词" },
       "visualizer-metaphor": { "title": "切换到可视化：隐喻", "description": "切换到隐喻：融球、半调网点和颗粒组成的歌词，镜头硬切" },
       "visualizer-crt": { "title": "切换到可视化：Retro CRT", "description": "切换到模拟荧光屏与转播叠字风格的动态歌词画面" },
+      "visualizer-fisheye": { "title": "切换到可视化：Fisheye TV", "description": "切换到广角鱼眼电视凸面镜头与动态图形歌词画面" },
       "visualizer-hanabi": { "title": "切换到可视化：花火", "description": "切换到花火烟花歌词 PV 可视化" },
       "visualizer-machi": { "title": "切换到可视化：町景", "description": "切换到町景微缩街景可视化" },
       "desktop-toggle-remote-control": { "title": "切换遥控窗口", "description": "打开或关闭遥控窗口" },
@@ -1282,6 +1284,7 @@ export default {
     "visualizerNebbia": "雾笺",
     "visualizerMetaphor": "隐喻",
     "visualizerCrt": "Retro CRT",
+    "visualizerFisheye": "Fisheye TV",
     "visualizerHanabi": "花火",
     "visualizerMachi": "町景",
     "cadenzeTuning": "心象参数",
@@ -3767,6 +3770,19 @@ export default {
     "crtCurvature": "屏幕曲率",
     "crtChromaticAberration": "色差偏移",
     "crtGlitchReactivity": "瞬态信号抖动",
+    "fisheyeSettings": "Fisheye TV",
+    "fisheyeOpticsSection": "鱼眼光学与动态图形",
+    "fisheyePalette": "显像色彩方案",
+    "fisheyePaletteBroadcast": "广播演播",
+    "fisheyePaletteVapor": "蒸汽波",
+    "fisheyePaletteEmerald": "翡翠荧",
+    "fisheyePaletteTheme": "跟随主题",
+    "fisheyeTvFrame": "电视机身边框",
+    "fisheyeShowChannelHud": "频道角标与频谱条",
+    "fisheyeLensStrength": "鱼眼镜头凸度",
+    "fisheyeChromaticSplit": "边缘棱镜色散",
+    "fisheyeScanlineDepth": "扫描线深浅",
+    "fisheyeMotionBounce": "动态弹跳强度",
     "lyricRenderFollowGlobal": "跟随全局",
     "lyricRenderScaleStyleHint": "这个样式按几倍分辨率画，高于 1× 是超采样。跟随全局时用「动画与性能」里的挡位（现在是 {{value}}）。",
     "lyricAntialiasStyleHint": "跟随全局时用「动画与性能」里的挡位（现在是{{value}}）。",
@@ -4284,6 +4300,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "QQ 音乐不公开歌单",
         "description": "登录后，自己创建的不公开歌单也能读取歌曲，并支持真正的分页加载。自建后端需要升级到 qq-music-api 3.1.2 或更新版本；旧后端会自动回退，读不到时会明确提示「不是公开歌单」，不再静默显示为空。"
+      }
+    },
+    "v1_3_0": {
+      "intro": "欢迎来到 1.3.0「Fisheye Update」：带来全新动效「鱼眼电视（Fisheye TV）」歌词样式、零卡顿 WebGL2 着色器纹理复用、Android Media3 ExoPlayer 与黑屏修复，以及内置无损离线演播室音轨。",
+      "fisheyeTv": {
+        "title": "新歌词样式：鱼眼电视",
+        "description": "球面鱼眼凸透镜光学、边缘 RGB 棱镜色散、32 段弧形立体声 VU 频谱、弹簧动效歌词拖尾与 CH-07 广播 HUD。"
+      },
+      "zeroLagShaders": {
+        "title": "零卡顿 60fps 渲染管线",
+        "description": "移除逐词 CPU shadowBlur 与每帧 texImage2D 重分配，改为 texSubImage2D 纹理复用与静态底图缓存，移动端不再拖慢帧率。"
+      },
+      "androidFlagship": {
+        "title": "Android v1.3.0 黑屏修复与 Media3 升级",
+        "description": "针对旧版 WebView 编译降级与 LightningCSS 色彩兼容修复黑屏，换装 Media3 ExoPlayer 实时 PCM 频谱捕获并内置 3 首离线无损曲目。"
+      },
+      "retroCrt": {
+        "title": "复古显像管（60fps 优化）",
+        "description": "升级曲面显像管着色器与 GPU 纹理复用，在桌面端和移动端均保持流畅扫描线表现。"
+      },
+      "visualizerEdition": {
+        "title": "Spotify 视效独立版",
+        "description": "完整支持包含鱼眼电视在内的全部 20 种歌词视觉样式，自动跟随桌面 Spotify 同步歌词。"
       }
     },
     "v1_1_0": {

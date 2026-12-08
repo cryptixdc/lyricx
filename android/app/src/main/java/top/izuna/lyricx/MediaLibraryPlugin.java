@@ -88,7 +88,7 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
         return getPermissionState(requiredAlias()) == PermissionState.GRANTED;
     }
 
-    private void runWithService(Runnable action) {
+    private void runWithService(boolean startForegroundIfNeeded, Runnable action) {
         mainHandler.post(() -> {
             if (bound && playbackService != null) {
                 action.run();
@@ -99,7 +99,13 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
                 bindingInProgress = true;
                 Context ctx = getContext();
                 Intent intent = new Intent(ctx, PlaybackService.class);
-                ContextCompat.startForegroundService(ctx, intent);
+                if (startForegroundIfNeeded) {
+                    try {
+                        ContextCompat.startForegroundService(ctx, intent);
+                    } catch (RuntimeException ignored) {
+                        // Android 12+ background FGS restrictions: fall back cleanly to bindService.
+                    }
+                }
                 boolean didBind = ctx.bindService(intent, connection, Context.BIND_AUTO_CREATE);
                 if (!didBind) {
                     bindingInProgress = false;
@@ -203,7 +209,7 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
             return;
         }
         final Uri uri = Uri.parse(uriStr);
-        runWithService(() -> {
+        runWithService(true, () -> {
             if (playbackService != null) {
                 playbackService.playUri(uri, title, artist, album);
                 call.resolve();
@@ -225,7 +231,7 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
             call.resolve();
             return;
         }
-        runWithService(() -> {
+        runWithService(playing, () -> {
             if (playbackService != null) {
                 playbackService.syncExternalSession(title, artist, album, durationMs, positionMs, playing);
             }
@@ -235,7 +241,7 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
 
     @PluginMethod
     public void pauseTrack(PluginCall call) {
-        mainHandler.post(() -> {
+        runWithService(false, () -> {
             if (playbackService != null) playbackService.pause();
             call.resolve();
         });
@@ -243,7 +249,7 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
 
     @PluginMethod
     public void resumeTrack(PluginCall call) {
-        mainHandler.post(() -> {
+        runWithService(true, () -> {
             if (playbackService != null) playbackService.resume();
             call.resolve();
         });
@@ -252,7 +258,7 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
     @PluginMethod
     public void seekTo(PluginCall call) {
         int pos = call.getInt("positionMs", 0);
-        mainHandler.post(() -> {
+        runWithService(false, () -> {
             if (playbackService != null) playbackService.seekTo(pos);
             call.resolve();
         });
@@ -260,7 +266,11 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
 
     @PluginMethod
     public void stopTrack(PluginCall call) {
-        mainHandler.post(() -> {
+        if (!bound && !bindingInProgress) {
+            call.resolve();
+            return;
+        }
+        runWithService(false, () -> {
             if (playbackService != null) playbackService.stopPlayback();
             call.resolve();
         });
@@ -303,17 +313,41 @@ public class MediaLibraryPlugin extends Plugin implements PlaybackService.Listen
     }
 
     @Override
+    public void onSpectrum(double power, double bass, double mid, double treble, double[] bins) {
+        JSObject payload = new JSObject();
+        payload.put("power", power);
+        payload.put("bass", bass);
+        payload.put("mid", mid);
+        payload.put("treble", treble);
+        if (bins != null && bins.length > 0) {
+            JSArray arr = new JSArray();
+            for (double v : bins) {
+                try {
+                    arr.put(Double.isFinite(v) ? v : 0.0);
+                } catch (org.json.JSONException ignored) {
+                }
+            }
+            payload.put("bins", arr);
+        }
+        notifyListeners("spectrum", payload, true);
+    }
+
+    @Override
     protected void handleOnDestroy() {
         super.handleOnDestroy();
         mainHandler.removeCallbacksAndMessages(null);
         pendingServiceActions.clear();
-        bindingInProgress = false;
-        if (bound) {
+        if (playbackService != null) {
+            playbackService.setListener(null);
+        }
+        if (bound || bindingInProgress) {
             try {
                 getContext().unbindService(connection);
             } catch (Exception ignored) {
             }
             bound = false;
+            bindingInProgress = false;
         }
+        playbackService = null;
     }
 }

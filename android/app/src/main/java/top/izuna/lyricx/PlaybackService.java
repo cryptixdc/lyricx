@@ -5,13 +5,12 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Icon;
-import android.media.AudioAttributes;
 import android.media.MediaMetadata;
-import android.media.MediaPlayer;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.net.Uri;
@@ -22,14 +21,33 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.OptIn;
 import androidx.core.app.ServiceCompat;
+import androidx.media3.common.AudioAttributes;
+import androidx.media3.common.C;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.common.audio.AudioProcessor;
+import androidx.media3.common.util.UnstableApi;
+import androidx.media3.exoplayer.DefaultRenderersFactory;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.audio.AudioSink;
+import androidx.media3.exoplayer.audio.DefaultAudioSink;
+import androidx.media3.exoplayer.audio.TeeAudioProcessor;
 
 import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Foreground media playback service with native Android MediaSession & Notification.MediaStyle
- * providing lockscreen transport controls, Bluetooth/headset media keys, and OLED AOD sync.
+ * Foreground Media3 ExoPlayer playback service with native Android MediaSession,
+ * Notification.MediaStyle lockscreen controls, offline asset playback, and PCM spectrum capture.
  */
+@OptIn(markerClass = UnstableApi.class)
 public class PlaybackService extends Service {
     public static final String CHANNEL_ID = "lyricx_playback_channel";
     public static final int NOTIFICATION_ID = 1104;
@@ -44,6 +62,7 @@ public class PlaybackService extends Service {
         void onSkipToNext();
         void onSkipToPrevious();
         void onSeekRequested(long positionMs);
+        void onSpectrum(double power, double bass, double mid, double treble, double[] bins);
     }
 
     public class LocalBinder extends Binder {
@@ -54,7 +73,8 @@ public class PlaybackService extends Service {
 
     private final IBinder binder = new LocalBinder();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private MediaPlayer mediaPlayer;
+    private final AtomicLong lastSpectrumAtMs = new AtomicLong(0L);
+    private ExoPlayer exoPlayer;
     private MediaSession mediaSession;
     private Bitmap brandArtwork;
     private PowerManager.WakeLock wakeLock;
@@ -66,7 +86,11 @@ public class PlaybackService extends Service {
     private long externalPositionMs = 0L;
     private boolean externalPlaying = false;
     private boolean foregroundActive = false;
+    private boolean metadataSyncedForTrack = false;
     private WeakReference<Listener> listenerRef = new WeakReference<>(null);
+
+    private volatile int pcmEncoding = C.ENCODING_PCM_16BIT;
+    private volatile int pcmChannels = 2;
 
     @Override
     public void onCreate() {
@@ -84,7 +108,7 @@ public class PlaybackService extends Service {
         mediaSession.setCallback(new MediaSession.Callback() {
             @Override
             public void onPlay() {
-                if (mediaPlayer != null) {
+                if (exoPlayer != null) {
                     resume();
                 } else {
                     externalPlaying = true;
@@ -96,7 +120,7 @@ public class PlaybackService extends Service {
 
             @Override
             public void onPause() {
-                if (mediaPlayer != null) {
+                if (exoPlayer != null) {
                     pause();
                 } else {
                     externalPlaying = false;
@@ -120,7 +144,7 @@ public class PlaybackService extends Service {
 
             @Override
             public void onSeekTo(long pos) {
-                if (mediaPlayer != null) {
+                if (exoPlayer != null) {
                     seekTo((int) Math.max(0L, pos));
                 } else {
                     externalPositionMs = Math.max(0L, pos);
@@ -139,22 +163,199 @@ public class PlaybackService extends Service {
         mediaSession.setActive(true);
     }
 
+    private ExoPlayer createExoPlayer() {
+        TeeAudioProcessor.AudioBufferSink pcmSink = new TeeAudioProcessor.AudioBufferSink() {
+            @Override
+            public void flush(int sampleRateHz, int channelCount, @C.PcmEncoding int encoding) {
+                pcmChannels = Math.max(1, channelCount);
+                pcmEncoding = encoding;
+            }
+
+            @Override
+            public void handleBuffer(@NonNull ByteBuffer buffer) {
+                long now = System.currentTimeMillis();
+                long prev = lastSpectrumAtMs.get();
+                if (now - prev < 33L || !lastSpectrumAtMs.compareAndSet(prev, now)) {
+                    return;
+                }
+                if (pcmEncoding != C.ENCODING_PCM_16BIT
+                        && pcmEncoding != C.ENCODING_PCM_24BIT
+                        && pcmEncoding != C.ENCODING_PCM_32BIT
+                        && pcmEncoding != C.ENCODING_PCM_FLOAT) {
+                    return;
+                }
+                ByteBuffer view = buffer.asReadOnlyBuffer().order(ByteOrder.LITTLE_ENDIAN);
+                int bytes = view.remaining();
+                int bytesPerSample = pcmEncoding == C.ENCODING_PCM_16BIT ? 2
+                        : pcmEncoding == C.ENCODING_PCM_24BIT ? 3 : 4;
+                int frameBytes = bytesPerSample * Math.max(1, pcmChannels);
+                int frameCount = bytes / frameBytes;
+                if (frameCount < 16) return;
+
+                int samplePoints = 64;
+                int step = Math.max(1, frameCount / samplePoints);
+                double[] mono = new double[samplePoints];
+                double sumSq = 0.0;
+                double lowAccum = 0.0;
+                double midAccum = 0.0;
+                double highAccum = 0.0;
+                double lpPrev = 0.0;
+                double prevSample = 0.0;
+
+                int basePos = view.position();
+                for (int i = 0; i < samplePoints; i++) {
+                    int byteIdx = basePos + Math.min(frameCount - 1, i * step) * frameBytes;
+                    double sample = readPcmSample(view, byteIdx, pcmEncoding);
+                    mono[i] = sample;
+                    sumSq += sample * sample;
+
+                    lpPrev = lpPrev * 0.86 + sample * 0.14;
+                    double high = sample - prevSample;
+                    double mid = sample - lpPrev - high * 0.45;
+                    prevSample = sample;
+
+                    lowAccum += Math.abs(lpPrev);
+                    midAccum += Math.abs(mid);
+                    highAccum += Math.abs(high);
+                }
+
+                double rms = Math.sqrt(sumSq / samplePoints);
+                double bass = Math.min(1.0, (lowAccum / samplePoints) * 3.8);
+                double midBand = Math.min(1.0, (midAccum / samplePoints) * 3.2);
+                double treble = Math.min(1.0, (highAccum / samplePoints) * 3.0);
+                double power = Math.min(1.0, rms * 2.6);
+
+                double[] bins = new double[32];
+                for (int b = 0; b < 32; b++) {
+                    double bandBase = b < 8 ? bass : (b < 20 ? midBand : treble);
+                    double s0 = Math.abs(mono[b * 2]);
+                    double s1 = Math.abs(mono[b * 2 + 1]);
+                    bins[b] = Math.min(1.0, Math.max(bandBase * 0.72, (s0 + s1) * 1.1));
+                }
+
+                mainHandler.post(() -> {
+                    Listener listener = listenerRef.get();
+                    if (listener != null) {
+                        listener.onSpectrum(power, bass, midBand, treble, bins);
+                    }
+                });
+            }
+        };
+
+        DefaultRenderersFactory renderersFactory = new DefaultRenderersFactory(this) {
+            @Nullable
+            @Override
+            protected AudioSink buildAudioSink(
+                    @NonNull Context context,
+                    boolean enableFloatOutput,
+                    boolean enableAudioTrackPlaybackParams
+            ) {
+                return new DefaultAudioSink.Builder(context)
+                        .setAudioProcessors(new AudioProcessor[]{ new TeeAudioProcessor(pcmSink) })
+                        .build();
+            }
+        };
+
+        ExoPlayer player = new ExoPlayer.Builder(this, renderersFactory).build();
+        AudioAttributes attrs = new AudioAttributes.Builder()
+                .setUsage(C.USAGE_MEDIA)
+                .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+                .build();
+        player.setAudioAttributes(attrs, true);
+        player.addListener(new Player.Listener() {
+            @Override
+            public void onPlaybackStateChanged(int state) {
+                if (state == Player.STATE_READY && !metadataSyncedForTrack) {
+                    metadataSyncedForTrack = true;
+                    long durationMs = Math.max(0L, player.getDuration() == C.TIME_UNSET ? 0L : player.getDuration());
+                    if (mediaSession != null) mediaSession.setActive(true);
+                    syncSessionMetadata(durationMs);
+                    syncSessionState();
+                    startForeground(NOTIFICATION_ID, buildNotification(player.isPlaying()));
+                    foregroundActive = true;
+                } else if (state == Player.STATE_ENDED) {
+                    releaseWakeLock();
+                    syncSessionState();
+                    updateOrStartNotification(false);
+                    notifyPlaybackState(false);
+                    Listener listener = listenerRef.get();
+                    if (listener != null) listener.onTrackEnded();
+                }
+            }
+
+            @Override
+            public void onIsPlayingChanged(boolean isPlaying) {
+                if (isPlaying) {
+                    ensureWakeLock();
+                } else {
+                    releaseWakeLock();
+                }
+                syncSessionState();
+                updateOrStartNotification(isPlaying);
+                notifyPlaybackState(isPlaying);
+            }
+
+            @Override
+            public void onPlayerError(@NonNull PlaybackException error) {
+                releasePlayer();
+                releaseWakeLock();
+                syncSessionState();
+                notifyPlaybackState(false);
+                updateOrStartNotification(false);
+            }
+        });
+        return player;
+    }
+
+    private static double readPcmSample(ByteBuffer view, int byteIdx, int encoding) {
+        if (encoding == C.ENCODING_PCM_16BIT) {
+            return view.getShort(byteIdx) / 32768.0;
+        }
+        if (encoding == C.ENCODING_PCM_24BIT) {
+            int raw = (view.get(byteIdx) & 0xFF)
+                    | ((view.get(byteIdx + 1) & 0xFF) << 8)
+                    | (view.get(byteIdx + 2) << 16);
+            return raw / 8388608.0;
+        }
+        if (encoding == C.ENCODING_PCM_FLOAT) {
+            return Math.max(-1.0, Math.min(1.0, view.getFloat(byteIdx)));
+        }
+        if (encoding == C.ENCODING_PCM_32BIT) {
+            return view.getInt(byteIdx) / 2147483648.0;
+        }
+        return 0.0;
+    }
+
+    private static Uri normalizePlayableUri(Uri input) {
+        String raw = input != null ? input.toString() : "";
+        if (raw.startsWith("./offline-pack/")) {
+            return Uri.parse("asset:///public/" + raw.substring(2));
+        }
+        if (raw.startsWith("/offline-pack/")) {
+            return Uri.parse("asset:///public" + raw);
+        }
+        if (raw.startsWith("offline-pack/")) {
+            return Uri.parse("asset:///public/" + raw);
+        }
+        return input;
+    }
+
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent != null ? intent.getAction() : null;
+        // Enter foreground immediately so startForegroundService callers never hit Android 12+ FGS timeout.
+        boolean currentlyPlaying = !ACTION_STOP.equals(action) && isEffectivePlaying();
+        startForeground(NOTIFICATION_ID, buildNotification(currentlyPlaying));
+        foregroundActive = true;
+
         if (ACTION_STOP.equals(action)) {
-            stopPlayback();
+            stopPlaybackInternal();
             stopSelf();
             return START_NOT_STICKY;
         }
 
-        // Enter foreground immediately so Android 12+ never triggers ForegroundServiceDidNotStartInTimeException.
-        boolean currentlyPlaying = isEffectivePlaying();
-        startForeground(NOTIFICATION_ID, buildNotification(currentlyPlaying));
-        foregroundActive = true;
-
         if (ACTION_TOGGLE.equals(action)) {
-            if (mediaPlayer != null) {
+            if (exoPlayer != null) {
                 if (isPlaying()) pause();
                 else resume();
             } else {
@@ -185,7 +386,7 @@ public class PlaybackService extends Service {
 
     public void syncExternalSession(String title, String artist, String album, long durationMs, long positionMs, boolean playing) {
         mainHandler.post(() -> {
-            if (mediaPlayer != null) {
+            if (exoPlayer != null) {
                 releasePlayer();
                 releaseWakeLock();
             }
@@ -213,96 +414,55 @@ public class PlaybackService extends Service {
             externalDurationMs = 0L;
             externalPositionMs = 0L;
             externalPlaying = false;
+            metadataSyncedForTrack = false;
 
-            releasePlayer();
-            ensureWakeLock();
-
-            mediaPlayer = new MediaPlayer();
-            mediaPlayer.setAudioAttributes(
-                    new AudioAttributes.Builder()
-                            .setUsage(AudioAttributes.USAGE_MEDIA)
-                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                            .build()
-            );
-            mediaPlayer.setOnErrorListener((mp, what, extra) -> {
-                releasePlayer();
-                releaseWakeLock();
-                syncSessionState();
-                notifyPlaybackState(false);
-                updateOrStartNotification(false);
-                return true;
-            });
-            try {
-                mediaPlayer.setDataSource(getApplicationContext(), uri);
-                mediaPlayer.setOnPreparedListener(mp -> {
-                    mp.start();
-                    if (mediaSession != null) mediaSession.setActive(true);
-                    syncSessionMetadata(Math.max(0L, mp.getDuration()));
-                    syncSessionState();
-                    startForeground(NOTIFICATION_ID, buildNotification(true));
-                    foregroundActive = true;
-                    notifyPlaybackState(true);
-                });
-                mediaPlayer.setOnCompletionListener(mp -> {
-                    releaseWakeLock();
-                    syncSessionState();
-                    updateOrStartNotification(false);
-                    notifyPlaybackState(false);
-                    Listener listener = listenerRef.get();
-                    if (listener != null) listener.onTrackEnded();
-                });
-                mediaPlayer.prepareAsync();
-            } catch (Exception ignored) {
-                releasePlayer();
-                releaseWakeLock();
-                syncSessionState();
-                notifyPlaybackState(false);
-                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
-                foregroundActive = false;
+            if (exoPlayer == null) {
+                exoPlayer = createExoPlayer();
             }
+            ensureWakeLock();
+            Uri normalized = normalizePlayableUri(uri);
+            exoPlayer.setMediaItem(MediaItem.fromUri(normalized));
+            exoPlayer.prepare();
+            exoPlayer.play();
+            syncSessionMetadata(0L);
+            syncSessionState();
+            startForeground(NOTIFICATION_ID, buildNotification(true));
+            foregroundActive = true;
         });
     }
 
     public void pause() {
         mainHandler.post(() -> {
-            if (mediaPlayer != null && mediaPlayer.isPlaying()) {
-                mediaPlayer.pause();
-                releaseWakeLock();
-                syncSessionState();
-                updateOrStartNotification(false);
-                notifyPlaybackState(false);
-            } else if (mediaPlayer == null) {
+            if (exoPlayer != null) {
+                exoPlayer.pause();
+            } else {
                 externalPlaying = false;
                 syncSessionState();
                 updateOrStartNotification(false);
+                notifyPlaybackState(false);
             }
         });
     }
 
     public void resume() {
         mainHandler.post(() -> {
-            if (mediaPlayer != null && !mediaPlayer.isPlaying()) {
+            if (exoPlayer != null) {
                 ensureWakeLock();
-                mediaPlayer.start();
-                syncSessionState();
-                updateOrStartNotification(true);
-                notifyPlaybackState(true);
-            } else if (mediaPlayer == null) {
+                exoPlayer.play();
+            } else {
                 externalPlaying = true;
                 syncSessionState();
                 updateOrStartNotification(true);
+                notifyPlaybackState(true);
             }
         });
     }
 
     public void seekTo(int positionMs) {
         mainHandler.post(() -> {
-            if (mediaPlayer != null) {
-                try {
-                    mediaPlayer.seekTo(Math.max(0, positionMs));
-                    syncSessionState();
-                } catch (Exception ignored) {
-                }
+            if (exoPlayer != null) {
+                exoPlayer.seekTo(Math.max(0L, positionMs));
+                syncSessionState();
             } else {
                 externalPositionMs = Math.max(0, positionMs);
                 syncSessionState();
@@ -310,45 +470,52 @@ public class PlaybackService extends Service {
         });
     }
 
+    private void stopPlaybackInternal() {
+        releasePlayer();
+        releaseWakeLock();
+        externalPlaying = false;
+        syncSessionState();
+        notifyPlaybackState(false);
+        if (foregroundActive) {
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
+            foregroundActive = false;
+        }
+    }
+
     public void stopPlayback() {
-        mainHandler.post(() -> {
-            releasePlayer();
-            releaseWakeLock();
-            externalPlaying = false;
-            syncSessionState();
-            notifyPlaybackState(false);
-            if (foregroundActive) {
-                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
-                foregroundActive = false;
-            }
-        });
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            stopPlaybackInternal();
+        } else {
+            mainHandler.post(this::stopPlaybackInternal);
+        }
     }
 
     public boolean isPlaying() {
         try {
-            return mediaPlayer != null && mediaPlayer.isPlaying();
+            return exoPlayer != null && exoPlayer.isPlaying();
         } catch (Exception ignored) {
             return false;
         }
     }
 
     private boolean isEffectivePlaying() {
-        return mediaPlayer != null ? isPlaying() : externalPlaying;
+        return exoPlayer != null ? isPlaying() : externalPlaying;
     }
 
     public int getCurrentPositionMs() {
-        if (mediaPlayer == null) return (int) externalPositionMs;
+        if (exoPlayer == null) return (int) externalPositionMs;
         try {
-            return mediaPlayer.getCurrentPosition();
+            return (int) Math.max(0L, exoPlayer.getCurrentPosition());
         } catch (Exception ignored) {
             return 0;
         }
     }
 
     public int getDurationMs() {
-        if (mediaPlayer == null) return (int) externalDurationMs;
+        if (exoPlayer == null) return (int) externalDurationMs;
         try {
-            return mediaPlayer.getDuration();
+            long dur = exoPlayer.getDuration();
+            return dur == C.TIME_UNSET ? 0 : (int) Math.max(0L, dur);
         } catch (Exception ignored) {
             return 0;
         }
@@ -372,7 +539,7 @@ public class PlaybackService extends Service {
         if (mediaSession == null) return;
         boolean playing = isEffectivePlaying();
         long pos = Math.max(0L, getCurrentPositionMs());
-        int stateCode = (mediaPlayer == null && externalDurationMs == 0L && !playing)
+        int stateCode = (exoPlayer == null && externalDurationMs == 0L && !playing)
                 ? PlaybackState.STATE_PAUSED
                 : (playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED);
         long actions = PlaybackState.ACTION_PLAY
@@ -418,13 +585,13 @@ public class PlaybackService extends Service {
     }
 
     private void releasePlayer() {
-        if (mediaPlayer != null) {
+        if (exoPlayer != null) {
             try {
-                mediaPlayer.reset();
-                mediaPlayer.release();
+                exoPlayer.stop();
+                exoPlayer.release();
             } catch (Exception ignored) {
             }
-            mediaPlayer = null;
+            exoPlayer = null;
         }
     }
 
@@ -540,8 +707,7 @@ public class PlaybackService extends Service {
     public void onDestroy() {
         super.onDestroy();
         mainHandler.removeCallbacksAndMessages(null);
-        releasePlayer();
-        releaseWakeLock();
+        stopPlaybackInternal();
         if (mediaSession != null) {
             mediaSession.setActive(false);
             mediaSession.release();

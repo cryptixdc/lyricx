@@ -73,7 +73,7 @@ void main() {
     vec4 gCol = texture(uTex, sampleUv);
     vec4 bCol = texture(uTex, bUv);
     vec3 color = vec3(rCol.r, gCol.g, bCol.b);
-    float fringeAlpha = max(rCol.r, bCol.b) * 0.9;
+    float fringeAlpha = max(rCol.a, bCol.a);
     float alpha = clamp(max(gCol.a, fringeAlpha), 0.0, 1.0);
 
     // Subtle phosphor horizontal aperture-grille scanlines
@@ -101,8 +101,9 @@ void main() {
         color += vec3(sheen);
         outColor = vec4(color, 1.0);
     } else {
-        // Texture is premultiplied-alpha; keep RGB and A aligned to avoid dark chromatic fringes
-        outColor = vec4(color, alpha * vigAmount);
+        // Texture is premultiplied-alpha; keep RGB clamped within alpha to avoid dark fringes
+        float finalAlpha = clamp(alpha * vigAmount, 0.0, 1.0);
+        outColor = vec4(min(color, vec3(finalAlpha)), finalAlpha);
     }
 }`;
 
@@ -127,6 +128,8 @@ export class CrtGlPresenter {
     private readonly texture: WebGLTexture;
     private readonly handleContextLost: (event: Event) => void;
     private readonly handleContextRestored: () => void;
+    private textureWidth = 0;
+    private textureHeight = 0;
     private contextLost = false;
     private readonly loc: {
         resolution: WebGLUniformLocation | null;
@@ -184,10 +187,14 @@ export class CrtGlPresenter {
             alpha: true,
             antialias: false,
             premultipliedAlpha: true,
-            preserveDrawingBuffer: true,
+            preserveDrawingBuffer: false,
             powerPreference: 'high-performance',
         });
         if (!gl) return null;
+        const failGl = () => {
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+            return null;
+        };
 
         const compile = (type: number, source: string) => {
             const shader = gl.createShader(type);
@@ -206,14 +213,14 @@ export class CrtGlPresenter {
         if (!vs || !fs) {
             if (vs) gl.deleteShader(vs);
             if (fs) gl.deleteShader(fs);
-            return null;
+            return failGl();
         }
 
         const program = gl.createProgram();
         if (!program) {
             gl.deleteShader(vs);
             gl.deleteShader(fs);
-            return null;
+            return failGl();
         }
         gl.attachShader(program, vs);
         gl.attachShader(program, fs);
@@ -222,7 +229,7 @@ export class CrtGlPresenter {
         gl.deleteShader(fs);
         if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
             gl.deleteProgram(program);
-            return null;
+            return failGl();
         }
 
         const vao = gl.createVertexArray();
@@ -233,7 +240,7 @@ export class CrtGlPresenter {
             if (vbo) gl.deleteBuffer(vbo);
             if (vao) gl.deleteVertexArray(vao);
             gl.deleteProgram(program);
-            return null;
+            return failGl();
         }
 
         gl.bindVertexArray(vao);
@@ -285,7 +292,15 @@ export class CrtGlPresenter {
         gl.bindTexture(gl.TEXTURE_2D, this.texture);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
         gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 1);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceCanvas);
+        const texW = sourceCanvas.width;
+        const texH = sourceCanvas.height;
+        if (texW !== this.textureWidth || texH !== this.textureHeight) {
+            this.textureWidth = texW;
+            this.textureHeight = texH;
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sourceCanvas);
+        } else {
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, sourceCanvas);
+        }
 
         gl.uniform2f(this.loc.resolution, outWidth, outHeight);
         gl.uniform1f(this.loc.time, uniforms.time);

@@ -45,6 +45,7 @@ const STYLES = [
     ['cappella', 'Cappella', 'DOM'],
     ['diorama', '镜台', 'three.js'],
     ['crt', 'Retro CRT', 'WebGL2 + 2D 画布'],
+    ['fisheye', 'Fisheye TV', 'WebGL2 + 2D 画布'],
     ['still', 'Still', 'DOM，不画背景'],
 ];
 

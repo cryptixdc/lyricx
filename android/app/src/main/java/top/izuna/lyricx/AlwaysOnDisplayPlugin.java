@@ -244,16 +244,19 @@ public class AlwaysOnDisplayPlugin extends Plugin implements SensorEventListener
     @PluginMethod
     public void exitAod(PluginCall call) {
         final Activity activity = getActivity();
-        if (sensorManager != null) {
-            sensorManager.unregisterListener(this);
-        }
         if (activity == null) {
+            if (sensorManager != null) {
+                sensorManager.unregisterListener(this);
+            }
             aodActive = false;
             if (aodBackCallback != null) aodBackCallback.setEnabled(false);
             call.resolve();
             return;
         }
         activity.runOnUiThread(() -> {
+            if (sensorManager != null) {
+                sensorManager.unregisterListener(this);
+            }
             Window window = activity.getWindow();
             if (window != null) {
                 WindowManager.LayoutParams lp = window.getAttributes();
@@ -302,7 +305,12 @@ public class AlwaysOnDisplayPlugin extends Plugin implements SensorEventListener
 
     @Override
     public void onSensorChanged(SensorEvent event) {
-        if (!aodActive || event == null || event.sensor.getType() != Sensor.TYPE_PROXIMITY) return;
+        if (!aodActive || event == null || event.sensor == null
+                || event.sensor.getType() != Sensor.TYPE_PROXIMITY
+                || event.values == null || event.values.length == 0
+                || proximitySensor == null) {
+            return;
+        }
         float distance = event.values[0];
         boolean near = distance < proximitySensor.getMaximumRange() && distance < 5.0f;
         JSObject payload = new JSObject();

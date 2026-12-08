@@ -571,6 +571,7 @@ export default {
     "nebbiaReset": "Nebbia tuning reset",
     "metaphorReset": "Metaphor tuning reset",
     "crtReset": "Retro CRT tuning reset",
+    "fisheyeReset": "Fisheye TV tuning reset",
     "hanabiReset": "Hanabi tuning reset",
     "machiReset": "Machi tuning reset",
     "uploadEmojiFirst": "Please upload a custom emoji pack first",
@@ -1156,6 +1157,7 @@ export default {
       "visualizer-nebbia": { "title": "Visualizer: Nebbia", "description": "Switch to Nebbia, lyrics written on a fogged-up bus window" },
       "visualizer-metaphor": { "title": "Visualizer: Metaphor", "description": "Switch to Metaphor, lyrics of fusing ink, halftone and grain, cut hard between cameras" },
       "visualizer-crt": { "title": "Visualizer: Retro CRT", "description": "Switch to the Retro CRT broadcast monitor visualizer" },
+      "visualizer-fisheye": { "title": "Visualizer: Fisheye TV", "description": "Switch to the Fisheye TV convex lens & motion-graphics visualizer" },
       "visualizer-hanabi": { "title": "Visualizer: Hanabi", "description": "Switch to the Hanabi fireworks lyric PV" },
       "visualizer-machi": { "title": "Visualizer: Machi", "description": "Switch to the Machi town dioramas" },
       "desktop-toggle-remote-control": { "title": "Toggle remote control window", "description": "Open or close the remote control window" },
@@ -1282,6 +1284,7 @@ export default {
     "visualizerNebbia": "Nebbia",
     "visualizerMetaphor": "Metaphor",
     "visualizerCrt": "Retro CRT",
+    "visualizerFisheye": "Fisheye TV",
     "visualizerHanabi": "Hanabi",
     "visualizerMachi": "Machi",
     "cadenzeTuning": "Mindscape Tuning",
@@ -3774,6 +3777,19 @@ export default {
     "crtCurvature": "Glass Curvature",
     "crtChromaticAberration": "Chromatic Aberration",
     "crtGlitchReactivity": "Transient Glitch Reactivity",
+    "fisheyeSettings": "Fisheye TV",
+    "fisheyeOpticsSection": "Lens Projection & Motion Graphics",
+    "fisheyePalette": "Tube Profile",
+    "fisheyePaletteBroadcast": "Broadcast",
+    "fisheyePaletteVapor": "Vapor",
+    "fisheyePaletteEmerald": "Emerald",
+    "fisheyePaletteTheme": "Theme",
+    "fisheyeTvFrame": "TV Cabinet Bezel",
+    "fisheyeShowChannelHud": "Channel & Stereo Spectrum HUD",
+    "fisheyeLensStrength": "Fisheye Lens Bulge",
+    "fisheyeChromaticSplit": "Edge Prism Split",
+    "fisheyeScanlineDepth": "Scanline Depth",
+    "fisheyeMotionBounce": "Motion Graphics Bounce",
     "lyricRenderFollowGlobal": "Follow global",
     "lyricRenderScaleStyleHint": "How many times the resolution this style draws at; above 1× supersamples. Follow global uses the setting in Performance & motion (now {{value}}).",
     "lyricAntialiasStyleHint": "Follow global uses the setting in Performance & motion (now {{value}}).",
@@ -4291,6 +4307,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Private QQ Music Playlists",
         "description": "When signed in, your own private playlists now load their songs, with real paging. Self-hosted backends must run qq-music-api 3.1.2 or later; older backends fall back automatically, and a playlist that cannot be read now says it is not public instead of silently showing as empty."
+      }
+    },
+    "v1_3_0": {
+      "intro": "Welcome to 1.3.0, the Fisheye Update—introducing the motion-graphic Fisheye TV visualizer, zero-lag WebGL2 shader texture reuse, Media3 ExoPlayer with offline Hi-Fi tracks on Android, and Android black-screen fixes.",
+      "fisheyeTv": {
+        "title": "New lyric style: Fisheye TV",
+        "description": "Convex spherical WebGL2 fisheye optics, edge RGB chromatic split, curved 32-band VU spectrum arcs, spring kinetic word lock-in trails, and CH-07 broadcast HUD."
+      },
+      "zeroLagShaders": {
+        "title": "Zero-lag 60fps visualizer pipeline",
+        "description": "Replaced per-word CPU shadowBlur spikes and per-frame texImage2D reallocations with texSubImage2D texture reuse, cached backdrops, and GPU-friendly mobile overlays."
+      },
+      "androidFlagship": {
+        "title": "Android v1.3.0 Media3 & black-screen fix",
+        "description": "Chrome-79 WebView transpilation, LightningCSS color lowering, AndroidX Media3 ExoPlayer with real-time PCM spectrum capture, and 3 bundled offline studio demo tracks."
+      },
+      "retroCrt": {
+        "title": "Retro CRT (60fps optimized)",
+        "description": "Upgraded curved phosphor monitor shader with reusable GPU textures and smoother aperture-grille scanlines across Desktop and Mobile."
+      },
+      "visualizerEdition": {
+        "title": "Spotify Visualizer Edition",
+        "description": "All 20 lyric visualizer styles including Fisheye TV synced automatically to desktop Spotify playback via SMTC, AppleScript, or MPRIS."
       }
     },
     "v1_1_0": {

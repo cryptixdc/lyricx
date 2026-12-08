@@ -278,6 +278,7 @@
 - `src/components/visualizer/classic/entry.tsx`
 - `src/components/visualizer/crt/entry.tsx`
 - `src/components/visualizer/diorama/entry.tsx`
+- `src/components/visualizer/fisheye/entry.tsx`
 - `src/components/visualizer/fume/entry.tsx`
 - `src/components/visualizer/hanabi/entry.tsx`
 - `src/components/visualizer/lumiere/entry.tsx`
@@ -305,6 +306,7 @@
 - `src/components/visualizer/classic/tuning.ts`
 - `src/components/visualizer/crt/tuning.ts`
 - `src/components/visualizer/diorama/tuning.ts`
+- `src/components/visualizer/fisheye/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
 - `src/components/visualizer/lumiere/tuning.ts`
@@ -332,6 +334,7 @@
 - `src/components/visualizer/classic/tuning.ts`
 - `src/components/visualizer/crt/tuning.ts`
 - `src/components/visualizer/diorama/tuning.ts`
+- `src/components/visualizer/fisheye/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
 - `src/components/visualizer/lumiere/tuning.ts`

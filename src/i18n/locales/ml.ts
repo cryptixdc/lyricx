@@ -27,7 +27,20 @@ export default {
         crtScanlineIntensity: "സ്കാൻലൈൻ തീവ്രത",
         crtCurvature: "ഗ്ലാസ് വക്രത",
         crtChromaticAberration: "ക്രോമാറ്റിക് അബെറേഷൻ",
-        crtGlitchReactivity: "ഗ്ലിച്ച് പ്രതികരണം"
+        crtGlitchReactivity: "ഗ്ലിച്ച് പ്രതികരണം",
+        fisheyeSettings: "ഫിഷ്ഐ TV",
+        fisheyeOpticsSection: "ലെൻസ് പ്രൊജക്ഷനും മോഷൻ ഗ്രാഫിക്സും",
+        fisheyePalette: "ട്യൂബ് പ്രൊഫൈൽ",
+        fisheyePaletteBroadcast: "ബ്രോഡ്കാസ്റ്റ്",
+        fisheyePaletteVapor: "വേപ്പർ",
+        fisheyePaletteEmerald: "എമറാൾഡ്",
+        fisheyePaletteTheme: "തീം",
+        fisheyeTvFrame: "TV കാബിനറ്റ് ഫ്രെയിം",
+        fisheyeShowChannelHud: "ചാനൽ & സ്റ്റീരിയോ സ്പെക്ട്രം HUD",
+        fisheyeLensStrength: "ഫിഷ്ഐ ലെൻസ് വളവ്",
+        fisheyeChromaticSplit: "എഡ്ജ് പ്രിസം സ്പ്ലിറ്റ്",
+        fisheyeScanlineDepth: "സ്കാൻലൈൻ ആഴം",
+        fisheyeMotionBounce: "മോഷൻ ഗ്രാഫിക്സ് ബൗൺസ്"
     },
     home: {
         ...en.home,
@@ -93,7 +106,8 @@ export default {
         changeFile: "ഫയൽ മാറ്റുക",
         noLyricsAvailable: "വരികൾ ലഭ്യമല്ല",
         selectPlaceholder: "തിരഞ്ഞെടുക്കുക...",
-        visualizerCrt: "റെട്രോ CRT"
+        visualizerCrt: "റെട്രോ CRT",
+        visualizerFisheye: "ഫിഷ്ഐ TV"
     },
     player: {
         ...en.player,
@@ -1498,6 +1512,29 @@ export default {
     },
     "releaseNotes": {
         ...en.releaseNotes,
+        "v1_3_0": {
+            "intro": "1.3.0 'Fisheye Update'-ലേക്ക് സ്വാഗതം—Fisheye TV വിഷ്വലൈസർ, ലാഗ് ഇല്ലാത്ത WebGL2 ഷേഡർ, Android കറുത്ത സ്ക്രീൻ പരിഹാരം, Media3 ExoPlayer & ഓഫ്‌ലൈൻ സ്റ്റുഡിയോ ട്രാക്കുകൾ.",
+            "fisheyeTv": {
+                "title": "പുതിയ വരി ശൈലി: Fisheye TV",
+                "description": "കോൺവെക്സ് ഫിഷ്ഐ ലെൻസ്, RGB എഡ്ജ് സ്പ്ലിറ്റ്, വളഞ്ഞ 32-ബാൻഡ് VU സ്പെക്ട്രം, കൈനെറ്റിക് സ്പ്രിംഗ് വരികൾ & CH-07 ബ്രോഡ്കാസ്റ്റ് HUD."
+            },
+            "zeroLagShaders": {
+                "title": "ലാഗ് ഇല്ലാത്ത 60fps റെൻഡറിംഗ്",
+                "description": "CPU shadowBlur-ഉം ഓരോ ഫ്രെയിമിലെയും texImage2D അലോക്കേഷനും ഒഴിവാക്കി texSubImage2D GPU ടെക്സ്ചർ റീയൂസ് ചേർത്തു."
+            },
+            "androidFlagship": {
+                "title": "Android v1.3.0 Media3 & കറുത്ത സ്ക്രീൻ പരിഹാരം",
+                "description": "Chrome-79 കോംപാറ്റിബിൾ ബണ്ടിൽ, Media3 ExoPlayer തത്സമയ PCM സ്പെക്ട്രം, 3 ബിൽറ്റ്-ഇൻ ഓഫ്‌ലൈൻ ലോസ്‌ലെസ്സ് സ്റ്റുഡിയോ ട്രാക്കുകൾ."
+            },
+            "retroCrt": {
+                "title": "Retro CRT (60fps ഒപ്റ്റിമൈസ്ഡ്)",
+                "description": "ഡെസ്ക്ടോപ്പിലും മൊബൈലിലും കൂടുതൽ സുഗമമായ ഫോസ്ഫർ ഷേഡർ പ്രകടനം."
+            },
+            "visualizerEdition": {
+                "title": "Spotify Visualizer Edition",
+                "description": "Fisheye TV ഉൾപ്പെടെയുള്ള 20 വിഷ്വലൈസറുകളും SMTC/AppleScript/MPRIS വഴി Spotify സിങ്കിംഗും."
+            }
+        },
         "v1_1_0": {
             "intro": "1.1.0 'Phosphor Update'-ലേക്ക് സ്വാഗതം—Retro CRT വരികൾ, Spotify Visualizer Edition, YouTube Music മൊബൈൽ മെച്ചപ്പെടുത്തലുകൾ, മലയാളം ഫോണ്ടുകൾ, ഡാർക്ക് Windows ഇൻസ്റ്റാളർ എന്നിവ.",
             "retroCrt": {

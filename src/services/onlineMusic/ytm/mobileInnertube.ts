@@ -183,11 +183,38 @@ export const mountYtmEmbedPlayer = (
     const mount = () => {
         if (!g.YT?.Player) return;
         const orig = window.location.origin.startsWith('http') ? window.location.origin : 'https://localhost';
-        const player = new g.YT.Player(elementId, {
+        let ready = false;
+        let pendingVideoId: string | null = null;
+        let pendingDesiredPlay: boolean | null = null;
+        let pendingSeekSec: number | null = null;
+
+        const rawPlayer = new g.YT.Player(elementId, {
             videoId,
             playerVars: { autoplay: 1, playsinline: 1, rel: 0, enablejsapi: 1, origin: orig },
             events: {
-                onReady: (e) => { try { e.target.playVideo(); } catch { /* ignore */ } },
+                onReady: (e) => {
+                    ready = true;
+                    try {
+                        if (pendingVideoId) {
+                            e.target.loadVideoById(pendingVideoId);
+                            pendingVideoId = null;
+                        }
+                        if (pendingSeekSec !== null) {
+                            e.target.seekTo(pendingSeekSec, true);
+                            pendingSeekSec = null;
+                        }
+                        if (pendingDesiredPlay === false) {
+                            e.target.pauseVideo();
+                        } else if (callbacks.shouldAutoMountOnReady()) {
+                            e.target.playVideo();
+                        } else {
+                            e.target.pauseVideo();
+                        }
+                        pendingDesiredPlay = null;
+                    } catch {
+                        /* ignore */
+                    }
+                },
                 onStateChange: (e) => {
                     const ps = g.YT?.PlayerState;
                     if (ps && e.data === ps.PLAYING) callbacks.onPlaying();
@@ -197,7 +224,31 @@ export const mountYtmEmbedPlayer = (
                 onError: callbacks.onError,
             },
         });
-        callbacks.onPlayerCreated(player);
+
+        const safeHandle: StreamEmbedHandle = {
+            loadVideoById: (id) => {
+                if (ready && typeof rawPlayer.loadVideoById === 'function') rawPlayer.loadVideoById(id);
+                else pendingVideoId = id;
+            },
+            playVideo: () => {
+                if (ready && typeof rawPlayer.playVideo === 'function') rawPlayer.playVideo();
+                else pendingDesiredPlay = true;
+            },
+            pauseVideo: () => {
+                if (ready && typeof rawPlayer.pauseVideo === 'function') rawPlayer.pauseVideo();
+                else pendingDesiredPlay = false;
+            },
+            stopVideo: () => {
+                pendingDesiredPlay = false;
+                if (ready && typeof rawPlayer.stopVideo === 'function') rawPlayer.stopVideo();
+            },
+            seekTo: (sec, allowSeekAhead) => {
+                if (ready && typeof rawPlayer.seekTo === 'function') rawPlayer.seekTo(sec, allowSeekAhead);
+                else pendingSeekSec = sec;
+            },
+            getCurrentTime: () => (ready && typeof rawPlayer.getCurrentTime === 'function' ? rawPlayer.getCurrentTime() : 0),
+        };
+        callbacks.onPlayerCreated(safeHandle);
     };
 
     if (g.YT?.Player) {

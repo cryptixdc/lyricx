@@ -31,7 +31,7 @@ import { useVisualizerSettingsStore } from '../stores/useVisualizerSettingsStore
 import type { Theme, VisualizerBackgroundMode, VisualizerMode } from '../types';
 
 // src/mobile/MobileVisualizerSheet.tsx
-// Full 19-visualizer picker, animated background selector, and style tuning sheet for mobile Stage.
+// Full 20-visualizer picker, animated background selector, and style tuning sheet for mobile Stage.
 
 interface MobileVisualizerSheetProps {
     open: boolean;

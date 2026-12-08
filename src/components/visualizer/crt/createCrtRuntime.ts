@@ -136,7 +136,8 @@ export class CrtRuntime {
     private updateDimensions(width: number, height: number): void {
         const w = Math.max(64, Math.round(width));
         const h = Math.max(48, Math.round(height));
-        const baseDpr = Math.min(2, window.devicePixelRatio || 1);
+        const maxCapDpr = typeof window !== 'undefined' && window.innerWidth <= 900 ? 1.5 : 2;
+        const baseDpr = Math.min(maxCapDpr, window.devicePixelRatio || 1);
         const pixelRatio = this.snapshot.isPreviewMode
             ? baseDpr
             : resolveLyricPixelRatio(baseDpr, this.snapshot.renderScale);

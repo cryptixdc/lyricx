@@ -571,6 +571,7 @@ export default {
     "nebbiaReset": "Đã đặt lại thông số Nebbia",
     "metaphorReset": "Đã đặt lại thông số Metaphor",
     "crtReset": "Đã đặt lại thông số Retro CRT",
+    "fisheyeReset": "Đã đặt lại thông số Fisheye TV",
     "hanabiReset": "Đã đặt lại thông số Hanabi",
     "machiReset": "Đã đặt lại thông số Machi",
     "uploadEmojiFirst": "Cần tải lên gói biểu cảm tùy chỉnh trước",
@@ -1156,6 +1157,7 @@ export default {
       "visualizer-nebbia": { "title": "Hiệu ứng thị giác: Nebbia", "description": "Chuyển sang Nebbia, viết lời bài hát trên cửa kính xe buýt mờ hơi nước" },
       "visualizer-metaphor": { "title": "Hiệu ứng thị giác: Metaphor", "description": "Chuyển sang Metaphor, lời bài hát bằng mực tan chảy, halftone và hạt nhiễu, cắt cảnh dứt khoát giữa các máy quay" },
       "visualizer-crt": { "title": "Hiệu ứng thị giác: Retro CRT", "description": "Chuyển sang kiểu hiển thị màn hình ống phóng điện tử hoài cổ" },
+      "visualizer-fisheye": { "title": "Hiệu ứng thị giác: Fisheye TV", "description": "Chuyển sang hiệu ứng ống kính lồi Fisheye TV và đồ họa chuyển động" },
       "visualizer-hanabi": { "title": "Hiệu ứng thị giác: Hanabi", "description": "Chuyển sang PV lời pháo hoa Hanabi" },
       "visualizer-machi": { "title": "Hiệu ứng thị giác: Machi", "description": "Chuyển sang mô hình phố thu nhỏ Machi" },
       "desktop-toggle-remote-control": { "title": "Bật/tắt cửa sổ điều khiển", "description": "Mở hoặc đóng cửa sổ điều khiển" },
@@ -1282,6 +1284,7 @@ export default {
     "visualizerNebbia": "Nebbia",
     "visualizerMetaphor": "Metaphor",
     "visualizerCrt": "Retro CRT",
+    "visualizerFisheye": "Fisheye TV",
     "visualizerHanabi": "Hanabi",
     "visualizerMachi": "Machi",
     "cadenzeTuning": "Hiệu chỉnh Tâm cảnh",
@@ -3774,6 +3777,19 @@ export default {
     "crtCurvature": "Độ cong mặt kính",
     "crtChromaticAberration": "Quang sai màu",
     "crtGlitchReactivity": "Phản hồi nhiễu tức thời",
+    "fisheyeSettings": "Fisheye TV",
+    "fisheyeOpticsSection": "Ống kính lồi & Đồ họa chuyển động",
+    "fisheyePalette": "Chế độ bóng đèn",
+    "fisheyePaletteBroadcast": "Truyền hình",
+    "fisheyePaletteVapor": "Vapor",
+    "fisheyePaletteEmerald": "Ngọc lục bảo",
+    "fisheyePaletteTheme": "Theo giao diện",
+    "fisheyeTvFrame": "Khung TV cổ điển",
+    "fisheyeShowChannelHud": "HUD kênh & dải phổ stereo",
+    "fisheyeLensStrength": "Độ lồi ống kính Fisheye",
+    "fisheyeChromaticSplit": "Tán sắc lăng kính viền",
+    "fisheyeScanlineDepth": "Độ sâu đường quét",
+    "fisheyeMotionBounce": "Độ nảy đồ họa chuyển động",
     "lyricRenderFollowGlobal": "Theo cài đặt chung",
     "lyricRenderScaleStyleHint": "Kiểu này vẽ ở bao nhiêu lần độ phân giải; trên 1× là siêu lấy mẫu. Theo cài đặt chung dùng giá trị trong Hiệu năng & Hoạt họa (hiện là {{value}}).",
     "lyricAntialiasStyleHint": "Theo cài đặt chung dùng giá trị trong Hiệu năng & Hoạt họa (hiện là {{value}}).",
@@ -4291,6 +4307,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Danh sách phát QQ Music riêng tư",
         "description": "Sau khi đăng nhập, danh sách phát riêng tư của bạn nay có thể tải bài hát với phân trang thực tế. Máy chủ tự lưu trữ cần chạy qq-music-api 3.1.2 trở lên; phiên bản cũ hơn sẽ tự động quay về cơ chế dự phòng, và danh sách phát không đọc được sẽ báo rõ là danh sách không công khai thay vì hiển thị trống."
+      }
+    },
+    "v1_3_0": {
+      "intro": "Chào mừng đến với 1.3.0, Fisheye Update—bản cập nhật mang tới trình hiển thị lời Fisheye TV giàu chuyển động, shader WebGL2 mượt mà không giật lag, Media3 ExoPlayer với nhạc phòng thu offline và sửa triệt để lỗi màn hình đen Android.",
+      "fisheyeTv": {
+        "title": "Kiểu lời mới: Fisheye TV",
+        "description": "Thấu kính lồi WebGL2, tán sắc màu RGB ở viền, thanh phổ âm cong 32 dải, hiệu ứng bật lò xo theo từ và HUD phát sóng CH-07."
+      },
+      "zeroLagShaders": {
+        "title": "Đồ họa 60fps không giật lag",
+        "description": "Thay thế shadowBlur CPU theo từng từ và cấp phát texImage2D mỗi khung hình bằng texSubImage2D, nền cache và lớp phủ thân thiện GPU di động."
+      },
+      "androidFlagship": {
+        "title": "Android v1.3.0 Media3 & sửa màn hình đen",
+        "description": "Biên dịch tương thích WebView Chrome 79, hạ màu LightningCSS, AndroidX Media3 ExoPlayer bắt phổ PCM thời gian thực và 3 bản nhạc studio lossless tích hợp."
+      },
+      "retroCrt": {
+        "title": "Retro CRT (tối ưu 60fps)",
+        "description": "Nâng cấp shader màn hình lân quang cong với cơ chế tái sử dụng kết cấu GPU mượt hơn trên cả máy tính và Android."
+      },
+      "visualizerEdition": {
+        "title": "Spotify Visualizer Edition",
+        "description": "Trọn vẹn 20 kiểu hiển thị lời bài hát bao gồm Fisheye TV đồng bộ tự động theo Spotify qua SMTC, AppleScript hoặc MPRIS."
       }
     },
     "v1_1_0": {

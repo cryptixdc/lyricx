@@ -123,7 +123,10 @@ const VisualizerCrt: React.FC<VisualizerCrtProps> = (props) => {
                 audioPower,
                 snapshot: latestSnapshotRef.current,
                 onContextLost: () => setRuntimeFailed(true),
-                onContextRestored: () => setContextEpoch(epoch => epoch + 1),
+                onContextRestored: () => {
+                    setRuntimeFailed(false);
+                    setContextEpoch(epoch => epoch + 1);
+                },
                 onFirstFrame: () => firstFrameRef.current(),
             });
             runtimeRef.current = runtime;
@@ -163,7 +166,7 @@ const VisualizerCrt: React.FC<VisualizerCrtProps> = (props) => {
             renderBackground={false}
         >
             <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-                <div ref={hostRef} className={runtimeFailed ? 'hidden' : 'absolute inset-0'} aria-hidden="true" />
+                <div ref={hostRef} className={runtimeFailed ? 'pointer-events-none opacity-0 absolute inset-0' : 'absolute inset-0'} aria-hidden="true" />
                 {runtimeFailed && (
                     <div
                         className="absolute inset-0 flex items-center justify-center px-10 text-center"

@@ -19,6 +19,7 @@ export const BUILTIN_VISUALIZER_MODES = [
     'classic',
     'crt',
     'diorama',
+    'fisheye',
     'nebbia',
     'fume',
     'hanabi',

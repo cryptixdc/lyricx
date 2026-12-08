@@ -571,6 +571,7 @@ export default {
     "nebbiaReset": "Setelan Nebbia direset",
     "metaphorReset": "Setelan Metaphor direset",
     "crtReset": "Setelan Retro CRT direset",
+    "fisheyeReset": "Setelan Fisheye TV direset",
     "hanabiReset": "Setelan Hanabi direset",
     "machiReset": "Setelan Machi direset",
     "uploadEmojiFirst": "Unggah dulu paket emoji kustom",
@@ -1156,6 +1157,7 @@ export default {
       "visualizer-nebbia": { "title": "Visualizer: Nebbia", "description": "Alihkan ke Nebbia, lirik ditulis di jendela bus yang berembun" },
       "visualizer-metaphor": { "title": "Visualizer: Metaphor", "description": "Alihkan ke Metaphor, lirik dari tinta yang melebur, halftone, dan butiran, dengan potongan kamera yang tajam" },
       "visualizer-crt": { "title": "Visualizer: Retro CRT", "description": "Alihkan ke visualizer layar tabung retro dengan HUD siaran" },
+      "visualizer-fisheye": { "title": "Visualizer: Fisheye TV", "description": "Alihkan ke visualizer lensa cembung Fisheye TV dengan grafis gerak" },
       "visualizer-hanabi": { "title": "Visualizer: Hanabi", "description": "Alihkan ke PV lirik kembang api Hanabi" },
       "visualizer-machi": { "title": "Visualizer: Machi", "description": "Alihkan ke diorama kota Machi" },
       "desktop-toggle-remote-control": { "title": "Alihkan jendela remote control", "description": "Buka atau tutup jendela remote control" },
@@ -1282,6 +1284,7 @@ export default {
     "visualizerNebbia": "Nebbia",
     "visualizerMetaphor": "Metaphor",
     "visualizerCrt": "Retro CRT",
+    "visualizerFisheye": "Fisheye TV",
     "visualizerHanabi": "Hanabi",
     "visualizerMachi": "Machi",
     "cadenzeTuning": "Penyetelan Mindscape",
@@ -3774,6 +3777,19 @@ export default {
     "crtCurvature": "Kelengkungan Kaca",
     "crtChromaticAberration": "Aberasi Kromatik",
     "crtGlitchReactivity": "Reaktivitas Glitch Transien",
+    "fisheyeSettings": "Fisheye TV",
+    "fisheyeOpticsSection": "Proyeksi Lensa & Grafis Gerak",
+    "fisheyePalette": "Profil Tabung",
+    "fisheyePaletteBroadcast": "Siaran",
+    "fisheyePaletteVapor": "Vapor",
+    "fisheyePaletteEmerald": "Zamrud",
+    "fisheyePaletteTheme": "Tema",
+    "fisheyeTvFrame": "Bingkai Kabinet TV",
+    "fisheyeShowChannelHud": "HUD Saluran & Spektrum Stereo",
+    "fisheyeLensStrength": "Tonjolan Lensa Fisheye",
+    "fisheyeChromaticSplit": "Pecahan Prisma Tepi",
+    "fisheyeScanlineDepth": "Kedalaman Scanline",
+    "fisheyeMotionBounce": "Pantulan Grafis Gerak",
     "lyricRenderFollowGlobal": "Ikuti global",
     "lyricRenderScaleStyleHint": "Berapa kali resolusi gaya ini digambar; di atas 1× melakukan supersampling. Ikuti global memakai pengaturan di Performa & gerakan (sekarang {{value}}).",
     "lyricAntialiasStyleHint": "Ikuti global memakai pengaturan di Performa & gerakan (sekarang {{value}}).",
@@ -4291,6 +4307,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Playlist Pribadi QQ Music",
         "description": "Setelah masuk, playlist pribadi buatan Anda kini dapat memuat lagu dengan paging sungguhan. Backend yang di-host sendiri harus memakai qq-music-api 3.1.2 atau lebih baru; backend lama beralih otomatis, dan playlist yang tidak dapat dibaca kini menjelaskan bahwa playlist itu tidak publik, alih-alih tampil kosong tanpa keterangan."
+      }
+    },
+    "v1_3_0": {
+      "intro": "Selamat datang di 1.3.0, Fisheye Update—menghadirkan visualisator Fisheye TV penuh gerak, shader WebGL2 bebas lag, Media3 ExoPlayer dengan trek studio offline, dan perbaikan layar hitam Android.",
+      "fisheyeTv": {
+        "title": "Gaya lirik baru: Fisheye TV",
+        "description": "Lensa cembung WebGL2 cembung bola, pemisahan warna RGB tepi, spektrum VU melengkung 32-pita, animasi pegas kinetik, dan HUD siaran CH-07."
+      },
+      "zeroLagShaders": {
+        "title": "Pipeline render 60fps bebas lag",
+        "description": "Mengganti shadowBlur CPU per kata dan alokasi ulang texImage2D tiap frame dengan texSubImage2D, latar belakang cache, dan HUD seluler ringan GPU."
+      },
+      "androidFlagship": {
+        "title": "Android v1.3.0 Media3 & perbaikan layar hitam",
+        "description": "Kompilasi kompatibel Chrome-79, penurunan warna LightningCSS, Media3 ExoPlayer dengan penangkapan spektrum PCM, dan 3 trek demo offline bawaan."
+      },
+      "retroCrt": {
+        "title": "Retro CRT (optimal 60fps)",
+        "description": "Shader monitor fosfor melengkung yang ditingkatkan dengan penggunaan ulang tekstur GPU lebih mulus."
+      },
+      "visualizerEdition": {
+        "title": "Spotify Visualizer Edition",
+        "description": "Semua 20 gaya visualisator termasuk Fisheye TV tersinkron otomatis ke Spotify desktop via SMTC, AppleScript, atau MPRIS."
       }
     },
     "v1_1_0": {

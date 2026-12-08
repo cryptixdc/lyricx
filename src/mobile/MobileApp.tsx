@@ -50,11 +50,12 @@ import {
     type NativeAodCapabilities,
 } from './nativeBridge';
 import { MobileVisualizerSheet } from './MobileVisualizerSheet';
+import { OFFLINE_STUDIO_TRACKS, type OfflineStudioTrack } from './offlineStudioTracks';
 import { useMobileEngine } from './useMobileEngine';
 
 // src/mobile/MobileApp.tsx
 // Unified Capacitor mobile application with Local Hi-Fi Library, Stream Explore, Companion Sync,
-// full 19-style LYRICX Visualizer Stage, Android Lockscreen mode, and OLED Always-On Display (AOD).
+// full 20-style LYRICX Visualizer Stage, Android Lockscreen mode, and OLED Always-On Display (AOD).
 
 type MobileTab = 'explore' | 'library' | 'stage' | 'aod';
 
@@ -216,7 +217,7 @@ const MobileApp: React.FC = () => {
                 !aodOpenRef.current
                 && playingRef.current
                 && !dismissedWhileChargingRef.current
-                && (chargingStarted || shouldAutoEnterAod(aodConfigRef.current, next))
+                && chargingStarted
                 && shouldAutoEnterAod(aodConfigRef.current, next)
             ) {
                 void launchAod();
@@ -274,6 +275,12 @@ const MobileApp: React.FC = () => {
         });
     }, []);
 
+    const launchOfflineStudioTrack = useCallback((track: OfflineStudioTrack) => {
+        handleSetVisualizerMode(track.recommendedMode);
+        void engine.playLocalTrack(track);
+        setTab('stage');
+    }, [engine, handleSetVisualizerMode]);
+
     const activeSourceLabel = engine.sourceMode === 'local'
         ? 'LOCAL HI-FI'
         : engine.sourceMode === 'companion'
@@ -286,7 +293,7 @@ const MobileApp: React.FC = () => {
             <div
                 className={
                     tab === 'stage' && showVideoStage && engine.activeTrack?.source === 'stream'
-                        ? 'fixed top-16 left-4 right-4 z-30 aspect-video rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl'
+                        ? 'fixed top-[calc(4.5rem+env(safe-area-inset-top))] left-4 right-4 z-30 aspect-video rounded-2xl overflow-hidden border border-white/15 bg-black shadow-2xl'
                         : 'fixed w-px h-px opacity-0 pointer-events-none'
                 }
             >
@@ -294,7 +301,7 @@ const MobileApp: React.FC = () => {
             </div>
 
             {/* Top Bar */}
-            <header className="shrink-0 z-20 flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#05050a]/90 backdrop-blur-xl">
+            <header className="shrink-0 z-20 flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 border-b border-white/10 bg-[#05050a]/96">
                 <div className="flex items-center gap-2.5">
                     <img
                         src="./icon.svg"
@@ -374,6 +381,44 @@ const MobileApp: React.FC = () => {
                                     {preset}
                                 </button>
                             ))}
+                        </div>
+
+                        <div className="rounded-2xl border border-cyan-400/25 bg-[#090d1a] p-3 space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                                <div>
+                                    <p className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">
+                                        Offline Hi-Fi Studio Pack · Instant 60fps Stage
+                                    </p>
+                                    <p className="text-[11px] text-zinc-400">
+                                        Zero-network lossless audio + word-timed lyrics (Fisheye TV, Retro CRT &amp; AOD)
+                                    </p>
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                {OFFLINE_STUDIO_TRACKS.map((track) => {
+                                    const active = engine.activeTrack?.id === track.id;
+                                    return (
+                                        <button
+                                            key={track.id}
+                                            type="button"
+                                            onClick={() => launchOfflineStudioTrack(track)}
+                                            className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors ${
+                                                active
+                                                    ? 'border-cyan-400 bg-cyan-500/20 text-white'
+                                                    : 'border-white/10 bg-white/[0.04] text-zinc-200'
+                                            }`}
+                                        >
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-semibold truncate">{track.title}</p>
+                                                <p className="text-[10px] text-cyan-300/80 uppercase tracking-wider truncate">
+                                                    {getVisualizerModeLabel(track.recommendedMode, t)}
+                                                </p>
+                                            </div>
+                                            <Play className="w-3.5 h-3.5 shrink-0 fill-current text-cyan-300" />
+                                        </button>
+                                    );
+                                })}
+                            </div>
                         </div>
 
                         {engine.streamError && (
@@ -534,7 +579,7 @@ const MobileApp: React.FC = () => {
                             showText={Boolean(engine.activeTrack)}
                             seed={engine.activeTrack?.id ?? `mobile-${visualizerMode}`}
                             staticMode={staticMode}
-                            paused={!engine.playing}
+                            paused={!engine.playing || studioSheetOpen || aodOpen}
                             visualizerOpacity={visualizerOpacity}
                             background={backgroundConfig}
                             lyricsFontScale={lyricsFontScale}
@@ -542,8 +587,8 @@ const MobileApp: React.FC = () => {
                             {...styleAssets}
                         />
 
-                        {/* Floating Mobile Stage HUD */}
-                        <div className="fixed inset-x-3 bottom-20 z-30 rounded-2xl border border-white/15 bg-zinc-950/78 backdrop-blur-2xl p-3 space-y-2.5">
+                        {/* Floating Mobile Stage HUD (opaque dark surface avoids expensive Android backdrop-blur over WebGL) */}
+                        <div className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 rounded-2xl border border-white/15 bg-[#090910]/94 p-3 space-y-2.5">
                             {engine.embedWarning && (
                                 <div className="flex items-center justify-between gap-2 text-[11px] text-amber-200 bg-amber-500/15 border border-amber-400/25 rounded-lg px-2.5 py-1.5">
                                     <span>{engine.embedWarning}</span>
@@ -656,7 +701,7 @@ const MobileApp: React.FC = () => {
             {tab !== 'stage' && engine.activeTrack && (
                 <div
                     onClick={() => setTab('stage')}
-                    className="fixed inset-x-3 bottom-16 z-30 flex items-center justify-between gap-3 px-3 py-2 rounded-2xl border border-white/15 bg-zinc-900/90 backdrop-blur-xl shadow-xl cursor-pointer"
+                    className="fixed inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 flex items-center justify-between gap-3 px-3 py-2 rounded-2xl border border-white/15 bg-[#0f101a]/96 shadow-xl cursor-pointer"
                 >
                     <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold truncate text-white">{engine.activeTrack.title}</p>
@@ -677,7 +722,7 @@ const MobileApp: React.FC = () => {
             )}
 
             {/* Bottom 4-Tab Bar */}
-            <nav className="shrink-0 z-40 grid grid-cols-4 border-t border-white/10 bg-[#05050a]/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
+            <nav className="shrink-0 z-40 grid grid-cols-4 border-t border-white/10 bg-[#05050a]/96 pb-[env(safe-area-inset-bottom)]">
                 {[
                     { id: 'explore' as const, label: 'Explore', Icon: Compass },
                     { id: 'library' as const, label: 'Library', Icon: FileMusic },

@@ -1,6 +1,7 @@
 import type { AudioBands, Line, Theme, Word } from '../../../types';
 import { resolveThemeFontStack, resolveThemeFontWeight } from '../../../utils/fontStacks';
 import { getLineRenderHints } from '../../../utils/lyrics/renderHints';
+import { segmentGraphemes } from '../graphemeSegmenter';
 import type { CrtResolvedColors } from './crtPalette';
 import type { CrtTuning } from './types';
 
@@ -36,15 +37,53 @@ interface MeasuredRow {
 const CJK_CHAR_RE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 const CLOSING_PUNCT_RE = /^[,.;:!?\])}'"\u3001\u3002\uff01\uff1f\uff0c\uff1b\uff1a]/;
 const OPENING_SPACELESS_RE = /[(\[{'"\s]$/;
-const ROW_LAYOUT_CACHE = new Map<string, MeasuredRow[]>();
+const ROW_LAYOUT_CACHE = new WeakMap<CrtPreparedLine, { key: string; rows: MeasuredRow[] }>();
+let bgCacheCanvas: HTMLCanvasElement | null = null;
+let bgCacheKey = '';
 
-const cacheWrappedRows = (key: string, rows: MeasuredRow[]): MeasuredRow[] => {
-    if (ROW_LAYOUT_CACHE.size >= 48) {
-        const oldest = ROW_LAYOUT_CACHE.keys().next().value;
-        if (oldest !== undefined) ROW_LAYOUT_CACHE.delete(oldest);
+const drawCachedBackdrop = (
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+    colors: CrtResolvedColors,
+    isPreviewMode: boolean,
+) => {
+    const key = `${Math.round(width)}x${Math.round(height)}|${colors.screenBg}|${colors.gridLine}|${isPreviewMode ? 1 : 0}`;
+    if (typeof document !== 'undefined') {
+        if (!bgCacheCanvas) bgCacheCanvas = document.createElement('canvas');
+        if (bgCacheKey !== key || bgCacheCanvas.width !== Math.max(1, Math.round(width)) || bgCacheCanvas.height !== Math.max(1, Math.round(height))) {
+            bgCacheCanvas.width = Math.max(1, Math.round(width));
+            bgCacheCanvas.height = Math.max(1, Math.round(height));
+            const bctx = bgCacheCanvas.getContext('2d');
+            if (bctx) {
+                bctx.fillStyle = colors.screenBg;
+                bctx.fillRect(0, 0, width, height);
+
+                const grad = bctx.createRadialGradient(width * 0.5, height * 0.48, 12, width * 0.5, height * 0.5, Math.max(width, height) * 0.65);
+                grad.addColorStop(0, colors.gridLine);
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                bctx.fillStyle = grad;
+                bctx.fillRect(0, 0, width, height);
+
+                if (!isPreviewMode) {
+                    bctx.strokeStyle = colors.gridLine;
+                    bctx.lineWidth = 1;
+                    bctx.beginPath();
+                    bctx.moveTo(width * 0.5, height * 0.14);
+                    bctx.lineTo(width * 0.5, height * 0.18);
+                    bctx.moveTo(width * 0.5, height * 0.82);
+                    bctx.lineTo(width * 0.5, height * 0.86);
+                    bctx.stroke();
+                }
+            }
+            bgCacheKey = key;
+        }
+        ctx.drawImage(bgCacheCanvas, 0, 0, width, height);
+        return;
     }
-    ROW_LAYOUT_CACHE.set(key, rows);
-    return rows;
+
+    ctx.fillStyle = colors.screenBg;
+    ctx.fillRect(0, 0, width, height);
 };
 
 export interface CrtFrameInput {
@@ -123,12 +162,14 @@ const shouldInsertJoinSpace = (prevText: string, nextText: string): boolean => {
 
 const getWrappedRows = (
     ctx: CanvasRenderingContext2D,
+    prepared: CrtPreparedLine,
     cacheKey: string,
-    tokens: CrtWordToken[],
     maxWidth: number,
 ): MeasuredRow[] => {
-    const cached = ROW_LAYOUT_CACHE.get(cacheKey);
-    if (cached) return cached;
+    const cached = ROW_LAYOUT_CACHE.get(prepared);
+    if (cached && cached.key === cacheKey) return cached.rows;
+
+    const { tokens } = prepared;
 
     const rows: MeasuredRow[] = [];
     let currentItems: MeasuredRowItem[] = [];
@@ -167,8 +208,8 @@ const getWrappedRows = (
         const fullMeasured = ctx.measureText(withSpace ? ` ${rawText}` : rawText).width;
 
         if (fullMeasured > maxWidth && rawText.length > 1) {
-            // Split oversized tokens by grapheme/character so very long single tokens never clip off screen.
-            const chars = Array.from(rawText);
+            // Split oversized tokens cleanly by grapheme cluster so long tokens never break Indic ligatures.
+            const chars = segmentGraphemes(rawText);
             for (let cIdx = 0; cIdx < chars.length; cIdx += 1) {
                 const charNeedSpace = cIdx === 0 && withSpace;
                 pushMeasuredPiece(token, chars[cIdx], charNeedSpace);
@@ -187,7 +228,8 @@ const getWrappedRows = (
             cursor += item.width;
         }
     }
-    return cacheWrappedRows(cacheKey, rows);
+    ROW_LAYOUT_CACHE.set(prepared, { key: cacheKey, rows });
+    return rows;
 };
 
 const drawBroadcastHud = (input: CrtFrameInput) => {
@@ -299,27 +341,7 @@ export const drawCrtContentFrame = (input: CrtFrameInput): void => {
     ctx.clearRect(0, 0, width, height);
 
     if (!seeThrough) {
-        ctx.fillStyle = colors.screenBg;
-        ctx.fillRect(0, 0, width, height);
-
-        // Soft cathode center glow gradient
-        const grad = ctx.createRadialGradient(width * 0.5, height * 0.48, 12, width * 0.5, height * 0.5, Math.max(width, height) * 0.65);
-        grad.addColorStop(0, colors.gridLine);
-        grad.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
-    }
-
-    // Faint broadcast alignment reticle grid inside monitor glass
-    if (!isPreviewMode && !seeThrough) {
-        ctx.strokeStyle = colors.gridLine;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(width * 0.5, height * 0.14);
-        ctx.lineTo(width * 0.5, height * 0.18);
-        ctx.moveTo(width * 0.5, height * 0.82);
-        ctx.lineTo(width * 0.5, height * 0.86);
-        ctx.stroke();
+        drawCachedBackdrop(ctx, width, height, colors, isPreviewMode);
     }
 
     if (showText) {
@@ -355,8 +377,9 @@ export const drawCrtContentFrame = (input: CrtFrameInput): void => {
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
 
-            const wrapKey = `${targetLine.line.startTime}|${targetLine.line.fullText}|${fontSpec}|${Math.round(maxTextWidth)}`;
-            const rows = getWrappedRows(ctx, wrapKey, targetLine.tokens, maxTextWidth);
+            const fontStatus = typeof document !== 'undefined' && document.fonts ? document.fonts.status : 'loaded';
+            const wrapKey = `${fontSpec}|${Math.round(maxTextWidth)}|${fontStatus}`;
+            const rows = getWrappedRows(ctx, targetLine, wrapKey, maxTextWidth);
             const blockHeight = rows.length * lineHeight;
             const startY = centerY - blockHeight * 0.5 + lineHeight * 0.5 + enterOffsetY;
 
@@ -396,8 +419,13 @@ export const drawCrtContentFrame = (input: CrtFrameInput): void => {
                     ctx.translate(wordX, y);
                     if (scale !== 1) ctx.scale(scale, scale);
                     if (glowAlpha > 0) {
-                        ctx.shadowColor = colors.phosphorGlow;
-                        ctx.shadowBlur = 12 * glowAlpha + (isWordActive ? 8 : 0);
+                        // Layered translucent stroke phosphor halo avoids slow CPU shadowBlur passes.
+                        ctx.globalAlpha = 0.28 * glowAlpha;
+                        ctx.lineJoin = 'round';
+                        ctx.lineWidth = isWordActive ? 6 : 4;
+                        ctx.strokeStyle = colors.phosphorGlow;
+                        ctx.strokeText(text, 0, 0);
+                        ctx.globalAlpha = 1;
                     }
                     ctx.fillStyle = fill;
                     ctx.fillText(text, 0, 0);
@@ -407,7 +435,6 @@ export const drawCrtContentFrame = (input: CrtFrameInput): void => {
                         const wordDur = Math.max(0.06, token.endTime - token.startTime);
                         const sweep = clamp01((timeSec - token.startTime) / wordDur);
                         const barW = Math.max(10, coreWidth * 0.92);
-                        ctx.shadowBlur = 6;
                         ctx.fillStyle = colors.hudAccent;
                         ctx.fillRect(coreOffsetX - barW * 0.5, fontSize * 0.52, barW * sweep, Math.max(2, fontSize * 0.065));
                     }

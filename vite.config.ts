@@ -6,6 +6,7 @@ import { commandPinyinPlugin } from './dev/pinyin/commandPinyinPlugin.mjs';
 import { traditionalLocalePlugin } from './dev/i18n/traditionalLocalePlugin.mjs';
 import { icuFoliaDataPlugin } from './dev/icuFolia/icuFoliaDataPlugin.mjs';
 import { nebbiaStrokesPlugin } from './dev/nebbia/nebbiaStrokesPlugin.mjs';
+import { writeOfflineMobilePack } from './dev/mobile/generateOfflinePack.mjs';
 import { normalizeBuildCommit, resolveBuildKind, resolveBuildRepo, resolveDevBuildKindOverride } from './dev/build/buildIdentity.mjs';
 import { VitePWA } from 'vite-plugin-pwa';
 import { execSync } from 'child_process';
@@ -223,6 +224,9 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
     build: {
       outDir: isVisualizerEdition ? 'dist-visualizer' : isMobileEdition ? 'dist-mobile' : 'dist',
       emptyOutDir: isMobileEdition ? true : undefined,
+      target: isMobileEdition ? 'chrome79' : undefined,
+      cssTarget: isMobileEdition ? 'chrome79' : undefined,
+      cssMinify: isMobileEdition ? 'lightningcss' : undefined,
       rollupOptions: {
         input: isVisualizerEdition
           ? { visualizer: 'visualizer-edition.html' }
@@ -241,22 +245,27 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
               // own chunk so it doesn't bloat the main bundle past the PWA precache size limit (each file
               // must stay under workbox.maximumFileSizeToCacheInBytes to be cached for offline use).
               { name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ },
-              // lucide's dynamicIconImports (folium.ui.icon, theme lyricsIcons) makes every icon a dynamic
-              // entry, so rolldown gives each icon a chunk of its own - the ones the app imports by name
-              // too, which turns them into ~200 single-file startup requests the precache leaves out.
-              // An icon referenced by more than its own loader is one the app imports: keep those in
-              // one ordinary chunk.
-              {
-                name: 'lucide-icons',
-                test: /[\\/]node_modules[\\/]lucide-react[\\/]dist[\\/]esm[\\/]icons[\\/]/,
-                minShareCount: 2,
-              },
+              // On Android mobile, consolidate all lucide icons so Capacitor's WebViewAssetLoader
+              // doesn't serve 1,600+ separate small files on disk.
+              isMobileEdition
+                ? {
+                    name: 'lucide-icons',
+                    test: /[\\/]node_modules[\\/]lucide-react[\\/]/,
+                  }
+                : {
+                    name: 'lucide-icons',
+                    test: /[\\/]node_modules[\\/]lucide-react[\\/]dist[\\/]esm[\\/]icons[\\/]/,
+                    minShareCount: 2,
+                  },
             ],
           },
           // Icons only reachable through dynamicIconImports stay one chunk each (~1600 of them), loaded
           // when a mod or a theme's lyricsIcons asks for that icon. They live in one directory so the
           // PWA precache can leave them out; workbox.runtimeCaching keeps the ones that get used.
           chunkFileNames(chunk) {
+            if (isMobileEdition) {
+              return 'assets/[name]-[hash].js';
+            }
             return chunk.moduleIds.some(id => id.includes('/node_modules/lucide-react/dist/esm/icons/'))
               && chunk.moduleIds.length === 1
               ? 'assets/folium-icons/[name]-[hash].js'
@@ -288,16 +297,23 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
       nebbiaStrokesPlugin(),
       react(),
       ...(isMobileEdition
-        ? [{
-            name: 'lyricx-mobile-index-rename',
-            closeBundle() {
-              const emitted = path.resolve(__dirname, 'dist-mobile/mobile-edition.html');
-              const target = path.resolve(__dirname, 'dist-mobile/index.html');
-              if (fs.existsSync(emitted)) {
-                fs.renameSync(emitted, target);
-              }
+        ? [
+            {
+              name: 'lyricx-mobile-finalize',
+              closeBundle() {
+                const distMobileDir = path.resolve(__dirname, 'dist-mobile');
+                const emitted = path.join(distMobileDir, 'mobile-edition.html');
+                const target = path.join(distMobileDir, 'index.html');
+                if (fs.existsSync(emitted)) {
+                  if (fs.existsSync(target)) {
+                    fs.unlinkSync(target);
+                  }
+                  fs.renameSync(emitted, target);
+                }
+                writeOfflineMobilePack(distMobileDir);
+              },
             },
-          }]
+          ]
         : []),
       ...(isVisualizerEdition || isMobileEdition
         ? []

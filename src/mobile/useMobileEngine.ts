@@ -13,6 +13,7 @@ import type { AudioBands, LyricData } from '../types';
 import { findLatestActiveLineIndex } from '../utils/appPlaybackHelpers';
 import { NO_LYRIC_LINES } from '../utils/lyrics/noLyricLines';
 import { fetchMobileLyrics, parseMobileLrcContent } from './mobileLyrics';
+import { OFFLINE_STUDIO_TRACKS, type OfflineStudioTrack } from './offlineStudioTracks';
 import {
     getCompanionPlugin,
     getMediaLibraryPlugin,
@@ -92,6 +93,9 @@ export const useMobileEngine = (langCode: string) => {
     const audioCtxRef = useRef<AudioContext | null>(null);
     const analyserRef = useRef<AnalyserNode | null>(null);
     const analyserSourceConnectedRef = useRef(false);
+    const lastHardwareSpectrumAtRef = useRef(0);
+    const hardwareSpectrumBufRef = useRef<Uint8Array<ArrayBuffer>>(new Uint8Array(new ArrayBuffer(64)));
+    const nativeClockRef = useRef({ baseSec: 0, anchoredAtMs: 0 });
     const companionClockRef = useRef({ baseSec: 0, anchoredAtMs: Date.now(), playing: false });
 
     activeTrackRef.current = activeTrack;
@@ -207,7 +211,12 @@ export const useMobileEngine = (langCode: string) => {
             try { streamPlayerRef.current.stopVideo(); } catch { /* ignore */ }
         }
         if (keepSource !== 'local') {
-            void getMediaLibraryPlugin()?.pauseTrack?.().catch(() => {});
+            const media = getMediaLibraryPlugin();
+            if (keepSource === 'companion') {
+                void media?.stopTrack?.().catch(() => {});
+            } else {
+                void media?.pauseTrack?.().catch(() => {});
+            }
             if (webAudioElRef.current && !webAudioElRef.current.paused) {
                 webAudioElRef.current.pause();
             }
@@ -310,9 +319,10 @@ export const useMobileEngine = (langCode: string) => {
         void loadLyricsForTrack(next);
     }, [currentTime, ensureStreamEmbedMounted, loadLyricsForTrack, setSourceMode, stopOtherTransports, syncMediaSession]);
 
-    const playLocalTrack = useCallback(async (track: LocalMobileTrack) => {
+    const playLocalTrack = useCallback(async (track: LocalMobileTrack | OfflineStudioTrack) => {
         stopOtherTransports('local');
         setEmbedWarning(null);
+        const bundledLrc = 'lrcText' in track ? track.lrcText : undefined;
         const next: MobileActiveTrack = {
             id: track.id,
             source: 'local',
@@ -323,15 +333,38 @@ export const useMobileEngine = (langCode: string) => {
             coverUrl: track.artworkDataUrl || null,
             uri: track.uri,
         };
+        activeTrackRef.current = next;
+        nativeClockRef.current = { baseSec: 0, anchoredAtMs: performance.now() };
         setSourceMode('local');
         setActiveTrack(next);
         setPlaying(true);
         currentTime.set(0);
         syncMediaSession(next);
-        void loadLyricsForTrack(next);
+        if (bundledLrc) {
+            setLyricStatus('loading');
+            setLyrics(null);
+            setCurrentLineIndex(-1);
+            lineIndexRef.current = -1;
+            void parseMobileLrcContent(bundledLrc, bundledLrc, track.durationSec).then(parsed => {
+                if (activeTrackRef.current?.id !== next.id) return;
+                if (parsed?.lines?.length) {
+                    setLyrics(parsed);
+                    setLyricStatus('ready');
+                } else {
+                    void loadLyricsForTrack(next);
+                }
+            }).catch(() => {
+                if (activeTrackRef.current?.id === next.id) {
+                    void loadLyricsForTrack(next);
+                }
+            });
+        } else {
+            void loadLyricsForTrack(next);
+        }
 
         const media = getMediaLibraryPlugin();
-        if (media?.playTrack) {
+        const isBlobUri = track.uri.startsWith('blob:');
+        if (media?.playTrack && !isBlobUri) {
             await media.playTrack({
                 uri: track.uri,
                 title: next.title,
@@ -342,7 +375,7 @@ export const useMobileEngine = (langCode: string) => {
             return;
         }
 
-        // Browser <audio> + real WebAudio AnalyserNode fallback
+        // Browser <audio> + real WebAudio AnalyserNode path (desktop web, browser test, or Android blob: picks)
         if (!webAudioElRef.current) {
             webAudioElRef.current = new Audio();
             webAudioElRef.current.addEventListener('ended', () => stepQueueRef.current(1));
@@ -367,15 +400,26 @@ export const useMobileEngine = (langCode: string) => {
             analyserSourceConnectedRef.current = true;
         }
         await audio.play().catch(() => {});
+        if (activeTrackRef.current?.id === next.id && media?.syncSessionMetadata) {
+            void media.syncSessionMetadata({
+                title: next.title,
+                artist: next.artist,
+                album: next.album,
+                durationSec: next.durationSec,
+                positionSec: 0,
+                playing: true,
+            }).catch(() => {});
+        }
     }, [currentTime, loadLyricsForTrack, setSourceMode, stopOtherTransports, syncMediaSession]);
 
     const stepQueue = useCallback((delta: number) => {
         if (sourceMode === 'companion') return;
         const current = activeTrackRef.current;
-        if (sourceMode === 'local' && localTracks.length > 0) {
-            const idx = current ? localTracks.findIndex(t => t.id === current.id) : -1;
-            const targetIdx = idx < 0 ? 0 : (idx + delta + localTracks.length) % localTracks.length;
-            void playLocalTrack(localTracks[targetIdx]);
+        const localPool = localTracks.length > 0 ? localTracks : OFFLINE_STUDIO_TRACKS;
+        if (sourceMode === 'local' && localPool.length > 0) {
+            const idx = current ? localPool.findIndex(t => t.id === current.id) : -1;
+            const targetIdx = idx < 0 ? 0 : (idx + delta + localPool.length) % localPool.length;
+            void playLocalTrack(localPool[targetIdx]);
             return;
         }
         if (streamTracks.length > 0) {
@@ -393,9 +437,15 @@ export const useMobileEngine = (langCode: string) => {
         const nextPlaying = !playingRef.current;
         if (current.source === 'local') {
             const media = getMediaLibraryPlugin();
-            if (media) {
-                if (nextPlaying) void media.resumeTrack?.();
-                else void media.pauseTrack?.();
+            const isNative = Boolean(media?.playTrack && !current.uri?.startsWith('blob:'));
+            if (isNative && media) {
+                if (nextPlaying) {
+                    nativeClockRef.current.anchoredAtMs = performance.now();
+                    void media.resumeTrack?.();
+                } else {
+                    nativeClockRef.current.baseSec = currentTime.get();
+                    void media.pauseTrack?.();
+                }
             } else if (webAudioElRef.current) {
                 if (nextPlaying) void webAudioElRef.current.play().catch(() => {});
                 else webAudioElRef.current.pause();
@@ -405,15 +455,17 @@ export const useMobileEngine = (langCode: string) => {
             else streamPlayerRef.current.pauseVideo();
         }
         setPlaying(nextPlaying);
-    }, []);
+    }, [currentTime]);
 
     const seekTo = useCallback((sec: number) => {
         const clamped = Math.max(0, sec);
         const current = activeTrackRef.current;
         currentTime.set(clamped);
+        nativeClockRef.current = { baseSec: clamped, anchoredAtMs: performance.now() };
         if (current?.source === 'local') {
             const media = getMediaLibraryPlugin();
-            if (media?.seekTo) void media.seekTo({ positionMs: Math.round(clamped * 1000) });
+            const isNative = Boolean(media?.seekTo && !current.uri?.startsWith('blob:'));
+            if (isNative && media?.seekTo) void media.seekTo({ positionMs: Math.round(clamped * 1000) });
             else if (webAudioElRef.current) webAudioElRef.current.currentTime = clamped;
         } else if (current?.source === 'stream' && streamPlayerRef.current) {
             streamPlayerRef.current.seekTo(clamped, true);
@@ -522,21 +574,31 @@ export const useMobileEngine = (langCode: string) => {
         }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
         void media.addListener('spectrum', payload => {
             if (disposed || !payload || typeof payload !== 'object') return;
-            const p = payload as { power?: number; bass?: number; mid?: number; treble?: number };
+            const p = payload as { power?: number; bass?: number; mid?: number; treble?: number; bins?: number[] };
+            lastHardwareSpectrumAtRef.current = performance.now();
             if (typeof p.power === 'number') audioPower.set(p.power);
             if (typeof p.bass === 'number') bass.set(p.bass);
             if (typeof p.mid === 'number') { lowMid.set(p.mid); mid.set(p.mid); vocal.set(p.mid); }
             if (typeof p.treble === 'number') treble.set(p.treble);
+            if (Array.isArray(p.bins) && p.bins.length > 0) {
+                const buf = hardwareSpectrumBufRef.current;
+                const binLen = p.bins.length;
+                for (let i = 0; i < 64; i += 1) {
+                    const srcIdx = Math.min(binLen - 1, Math.floor((i / 64) * binLen));
+                    buf[i] = Math.max(0, Math.min(255, Math.round(p.bins[srcIdx] * 255)));
+                }
+                spectrum.set(buf);
+            }
         }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
         return () => {
             disposed = true;
             handles.forEach(h => { void h.remove(); });
         };
-    }, [audioPower, bass, lowMid, mid, treble, vocal]);
+    }, [audioPower, bass, lowMid, mid, spectrum, treble, vocal]);
 
-    // Continuous 60fps animation clock driving currentTime, lyric line index, and WebAudio FFT / envelope when active
+    // Animation clock driving currentTime, lyric line index, and WebAudio FFT / envelope only while active & playing
     useEffect(() => {
-        if (!playing && !activeTrack) return;
+        if (!playing || !activeTrack) return;
         let rafId = 0;
         const binBuffer = new Uint8Array(new ArrayBuffer(64));
 
@@ -547,6 +609,10 @@ export const useMobileEngine = (langCode: string) => {
             if (current?.source === 'local') {
                 if (webAudioElRef.current && !webAudioElRef.current.paused) {
                     timeSec = webAudioElRef.current.currentTime;
+                } else if (playingRef.current) {
+                    const snap = nativeClockRef.current;
+                    const interpolated = snap.baseSec + Math.max(0, (nowMs - snap.anchoredAtMs) * 0.001);
+                    timeSec = current.durationSec > 0 ? Math.min(current.durationSec, interpolated) : interpolated;
                 }
             } else if (current?.source === 'stream' && streamPlayerRef.current && playingRef.current) {
                 try { timeSec = streamPlayerRef.current.getCurrentTime() || timeSec; } catch { /* ignore */ }
@@ -583,7 +649,7 @@ export const useMobileEngine = (langCode: string) => {
                 vocal.set(mSum / 20);
                 treble.set(tSum / 36);
                 spectrum.set(binBuffer);
-            } else if (playingRef.current) {
+            } else if (playingRef.current && nowMs - lastHardwareSpectrumAtRef.current > 220) {
                 const t = nowMs * 0.001;
                 const b = 0.36 + 0.28 * Math.sin(t * 2.7);
                 const m = 0.28 + 0.22 * Math.sin(t * 4.3 + 0.9);
@@ -594,6 +660,12 @@ export const useMobileEngine = (langCode: string) => {
                 vocal.set(m);
                 treble.set(tr);
                 audioPower.set((b + m + tr) / 3);
+                for (let i = 0; i < 64; i += 1) {
+                    const weight = i < 12 ? b : i < 36 ? m : tr;
+                    const wave = 0.5 + 0.5 * Math.sin(t * 4.4 + i * 0.38);
+                    binBuffer[i] = Math.round(Math.max(0, Math.min(1, weight * (0.65 + 0.35 * wave))) * 255);
+                }
+                spectrum.set(binBuffer);
             }
 
             rafId = requestAnimationFrame(tick);
@@ -634,20 +706,24 @@ export const useMobileEngine = (langCode: string) => {
         }).catch(() => {});
     }, [activeTrack, currentTime, playing]);
 
-    // Periodic poll for native Android MediaLibrary position
+    // Periodic sync for native Android MediaLibrary position (60fps clock interpolates between polls)
     useEffect(() => {
-        if (!playing || activeTrack?.source !== 'local') return;
+        if (!playing || activeTrack?.source !== 'local' || activeTrack.uri?.startsWith('blob:')) return;
         const media = getMediaLibraryPlugin();
         if (!media?.getPosition) return;
         const timer = window.setInterval(() => {
             void media.getPosition?.().then(pos => {
                 if (typeof pos?.positionMs === 'number') {
-                    currentTime.set(pos.positionMs / 1000);
+                    const sec = pos.positionMs / 1000;
+                    const predicted = nativeClockRef.current.baseSec + (performance.now() - nativeClockRef.current.anchoredAtMs) * 0.001;
+                    if (Math.abs(sec - predicted) > 0.08 || !playingRef.current) {
+                        nativeClockRef.current = { baseSec: sec, anchoredAtMs: performance.now() };
+                    }
                 }
             }).catch(() => {});
         }, 250);
         return () => window.clearInterval(timer);
-    }, [activeTrack?.source, currentTime, playing]);
+    }, [activeTrack?.source, activeTrack?.uri, playing]);
 
     useEffect(() => {
         if (hasNativeHttpBridge()) {

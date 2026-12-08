@@ -30,6 +30,9 @@
   "exclude": [
     "node_modules",
     "dist",
+    "dist-mobile",
+    "dist-visualizer",
+    "android",
     "release",
     "sync-server",
     "original"

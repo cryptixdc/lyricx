@@ -270,6 +270,7 @@ exports[`command palette registry contract > keeps the registered command order 
   "visualizer-hanabi",
   "visualizer-machi",
   "visualizer-crt",
+  "visualizer-fisheye",
   "visualizer-nebbia",
   "visualizer-metaphor",
   "visualizer-classic",

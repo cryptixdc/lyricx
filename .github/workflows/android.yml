@@ -61,7 +61,7 @@ jobs:
           elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v1.2.0-android"
+            TAG="v1.3.0"
           fi
           VERSION="${TAG#v}"
           VERSION="${VERSION%-visualizer}"
@@ -71,6 +71,6 @@ jobs:
           cp android/app/build/outputs/apk/ytm/debug/app-ytm-debug.apk "${APK_MAIN}"
           cp android/app/build/outputs/apk/visualizer/debug/app-visualizer-debug.apk "${APK_VIS}"
           if ! gh release view "${TAG}" --repo cryptixdc/lyricx >/dev/null 2>&1; then
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LYRICX Android ${TAG}" --notes "LYRICX ${TAG} unified Android release (All 19 Visualizers, Lockscreen MediaSession & OLED AOD)."
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LYRICX ${TAG}" --notes "LYRICX ${TAG} unified release (All 20 Visualizers inc. Fisheye TV, Media3 ExoPlayer, Zero Black Screen & OLED AOD)."
           fi
           gh release upload "${TAG}" "${APK_MAIN}" "${APK_VIS}" --repo cryptixdc/lyricx --clobber

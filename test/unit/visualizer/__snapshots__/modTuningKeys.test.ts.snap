@@ -199,6 +199,43 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "type": "number",
     },
   },
+  "fisheye": {
+    "chromaticSplit": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "lensStrength": {
+      "max": 1.6,
+      "min": 0,
+      "type": "number",
+    },
+    "motionBounce": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "palette": {
+      "options": [
+        "broadcast",
+        "vapor",
+        "emerald",
+        "theme",
+      ],
+      "type": "choice",
+    },
+    "scanlineDepth": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "showChannelHud": {
+      "type": "boolean",
+    },
+    "tvFrame": {
+      "type": "boolean",
+    },
+  },
   "fume": {
     "backgroundObjectOpacity": {
       "max": 1,

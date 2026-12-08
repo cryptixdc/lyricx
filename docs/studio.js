@@ -5,10 +5,10 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var DEFAULT_LRC = [
-    '[00:00.00]Neon signal wakes the phosphor glass',
-    '[00:03.20]Every syllable locks on the transient beat',
-    '[00:06.50]Nineteen visual engines synced in real time',
-    '[00:09.80]Retro CRT · Nebbia · Classic · OLED AOD',
+    '[00:00.00]Fisheye signal bends the neon glass',
+    '[00:03.20]Every syllable snaps on the transient beat',
+    '[00:06.50]Twenty visual engines synced in real time',
+    '[00:09.80]Fisheye TV · Retro CRT · Nebbia · OLED AOD',
     '[00:13.20]Built for Desktop Hi-Fi & Android Pocket Displays',
     '[00:16.80]Drop your own track and LRC in Live Studio'
   ].join('\n');
@@ -221,7 +221,42 @@
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      if (mode === 'nebbia') {
+      if (mode === 'fisheye') {
+        var fCx = W / 2;
+        var fCy = H / 2;
+        var rad = Math.min(W, H) * 0.44;
+        var glow = ctx.createRadialGradient(fCx, fCy, 12, fCx, fCy, rad * 1.18);
+        glow.addColorStop(0, 'rgba(56, 189, 248, ' + (0.22 + bass * 0.25).toFixed(2) + ')');
+        glow.addColorStop(0.65, 'rgba(255, 60, 172, ' + (0.08 + energy * 0.14).toFixed(2) + ')');
+        glow.addColorStop(1, 'rgba(4, 6, 14, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Convex reticle rings + rotating optic ticks
+        ctx.save();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+        ctx.lineWidth = 1.2;
+        for (var ring = 1; ring <= 3; ring++) {
+          ctx.beginPath();
+          ctx.arc(fCx, fCy, rad * (0.34 + ring * 0.24), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        // Curved stereo VU equalizer bars along lower lens horizon
+        for (var fb = 0; fb < 32; fb++) {
+          var theta = Math.PI * (0.16 + (fb / 31) * 0.68);
+          var fMag = freqData[fb % freqData.length] / 255;
+          var rIn = rad * 0.84;
+          var rOut = rIn + 6 + fMag * rad * 0.28;
+          ctx.strokeStyle = fb % 2 === 0 ? pal.accent : pal.trail;
+          ctx.globalAlpha = 0.65;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(fCx + Math.cos(theta) * rIn, fCy + Math.sin(theta) * rIn * 0.72);
+          ctx.lineTo(fCx + Math.cos(theta) * rOut, fCy + Math.sin(theta) * rOut * 0.72);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (mode === 'nebbia') {
         var g1 = ctx.createRadialGradient(W * 0.3 + Math.sin(songTime) * 40, H * 0.4, 20, W * 0.4, H * 0.5, W * 0.65);
         g1.addColorStop(0, 'rgba(157, 78, 221, ' + (0.28 + bass * 0.35).toFixed(2) + ')');
         g1.addColorStop(1, 'rgba(5, 8, 20, 0)');
@@ -278,6 +313,20 @@
       });
       totalWidth += Math.max(0, words.length - 1) * spaceW;
 
+      var fitScale = totalWidth > W - 48 && totalWidth > 0 ? Math.max(0.45, (W - 48) / totalWidth) : 1;
+      if (fitScale < 1) {
+        fontSize = Math.max(12, Math.floor(fontSize * fitScale));
+        ctx.font = '800 ' + fontSize + 'px Orbitron, sans-serif';
+        spaceW = ctx.measureText(' ').width;
+        totalWidth = 0;
+        wordWidths = words.map(function (w) {
+          var width = ctx.measureText(w).width;
+          totalWidth += width;
+          return width;
+        });
+        totalWidth += Math.max(0, words.length - 1) * spaceW;
+      }
+
       var xCursor = Math.max(24, (W - totalWidth) / 2);
       var yMid = H * 0.48;
       var activeWordIdx = Math.floor(lineProgress * Math.max(1, words.length));
@@ -285,18 +334,21 @@
       words.forEach(function (w, idx) {
         var isCurrent = idx === activeWordIdx;
         var isDone = idx < activeWordIdx;
-        if (isCurrent && mode === 'crt') {
+        var dxCenter = (xCursor + wordWidths[idx] * 0.5 - W * 0.5) / Math.max(1, W * 0.5);
+        var curveOffset = mode === 'fisheye' ? dxCenter * dxCenter * 18 : 0;
+        var yWord = yMid + curveOffset + (isCurrent && mode === 'fisheye' ? Math.sin(songTime * 11) * (2 + bass * 4) : 0);
+        if (isCurrent && (mode === 'crt' || mode === 'fisheye')) {
           ctx.fillStyle = pal.trail;
           ctx.globalAlpha = 0.72;
-          ctx.fillText(w, xCursor - 2, yMid);
+          ctx.fillText(w, xCursor - (mode === 'fisheye' ? 3.5 : 2), yWord);
           ctx.fillStyle = pal.accent;
-          ctx.fillText(w, xCursor + 2, yMid);
+          ctx.fillText(w, xCursor + (mode === 'fisheye' ? 3.5 : 2), yWord);
         }
         ctx.globalAlpha = isCurrent ? 1 : (isDone ? 0.85 : 0.34);
         ctx.fillStyle = isCurrent ? pal.accent : pal.fg;
         ctx.shadowColor = isCurrent ? pal.accent : 'transparent';
         ctx.shadowBlur = isCurrent ? 16 : 0;
-        ctx.fillText(w, xCursor, yMid);
+        ctx.fillText(w, xCursor, yWord);
         xCursor += wordWidths[idx] + spaceW;
       });
       ctx.shadowBlur = 0;
@@ -310,8 +362,8 @@
         ctx.textAlign = 'left';
       }
 
-      // Retro CRT scanlines & vignette + Broadcast HUD
-      if (mode === 'crt') {
+      // Retro CRT / Fisheye TV scanlines & Broadcast HUD
+      if (mode === 'crt' || mode === 'fisheye') {
         ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
         for (var sy = 0; sy < H; sy += 4) {
           ctx.fillRect(0, sy, W, 1);
@@ -320,10 +372,10 @@
         var ss = String(Math.floor(songTime % 60)).padStart(2, '0');
         var ff = String(Math.floor((songTime * 30) % 30)).padStart(2, '0');
         ctx.font = '700 11px Orbitron, monospace';
-        ctx.fillStyle = '#ff3cac';
+        ctx.fillStyle = mode === 'fisheye' ? pal.trail : '#ff3cac';
         ctx.fillRect(16, 16, 7, 7);
         ctx.fillStyle = pal.accent;
-        ctx.fillText('REC  CH-04  ' + mm + ':' + ss + ':' + ff, 30, 20);
+        ctx.fillText((mode === 'fisheye' ? 'LIVE  CH-07  OPTIC  ' : 'REC  CH-04  ') + mm + ':' + ss + ':' + ff, 30, 20);
         var dbVal = Math.round(-46 + Math.max(0.05, energy) * 44);
         ctx.textAlign = 'right';
         ctx.fillText((externalLoaded ? 'LOCAL AUDIO' : (synthPlaying ? 'WEBAUDIO SYNTH' : 'PREVIEW')) + ' · ' + dbVal + ' dB', W - 16, 20);
@@ -359,7 +411,7 @@
   }
 
   /* Mount Hero Live Stage */
-  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'crt', defaultPalette: 'rgb' });
+  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'fisheye', defaultPalette: 'rgb' });
   if (heroStage) {
     $$('[data-hero-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -380,7 +432,7 @@
   }
 
   /* Mount Full Studio Page (music.html) */
-  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'crt', defaultPalette: 'rgb' });
+  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'fisheye', defaultPalette: 'rgb' });
   if (studioStage) {
     $$('[data-studio-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {

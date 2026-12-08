@@ -94,30 +94,13 @@ const AodStage: React.FC<AodStageProps> = ({
         };
     }, []);
 
+    useEffect(() => {
+        if (!open || !screenVisible) return;
+        const nextIdx = lines.length ? findLatestActiveLineIndex(lines, currentTime.get() + 0.12) : -1;
+        setActiveLineIdx(nextIdx);
+    }, [currentTime, lines, open, screenVisible]);
+
     if (!open) return null;
-
-    if (!screenVisible) {
-        return (
-            <div
-                className="fixed inset-0 z-[90] bg-black flex flex-col items-center justify-center p-6 select-none"
-                aria-label="OLED pocket blackout active"
-            >
-                <EyeOff className="w-6 h-6 text-zinc-800 mb-2" />
-                <p className="text-[11px] font-mono tracking-widest text-zinc-800 uppercase">
-                    {config.pocketShield && isProximityNear ? 'Pocket Shield Active' : 'Low Battery Protection'}
-                </p>
-            </div>
-        );
-    }
-
-    const offset = computeLissajousOrbit(orbitStep);
-    const activeLine = activeLineIdx >= 0 ? lines[activeLineIdx] : null;
-    const nextLine = activeLineIdx >= 0 && lines[activeLineIdx + 1] ? lines[activeLineIdx + 1] : null;
-    const faceAccent = config.face === 'crt'
-        ? '#4dff91'
-        : config.face === 'orbit'
-            ? '#00f5d4'
-            : '#f4f7ff';
 
     const handleSurfaceTap = () => {
         const now = Date.now();
@@ -139,6 +122,33 @@ const AodStage: React.FC<AodStageProps> = ({
             unlockTimerRef.current = null;
         }, 1600);
     };
+
+    if (!screenVisible) {
+        return (
+            <div
+                onClick={handleSurfaceTap}
+                className="fixed inset-0 z-[90] bg-black flex flex-col items-center justify-center p-6 select-none touch-none"
+                aria-label="OLED pocket blackout active — double-tap to unlock"
+            >
+                <EyeOff className="w-6 h-6 text-zinc-800 mb-2" />
+                <p className="text-[11px] font-mono tracking-widest text-zinc-800 uppercase">
+                    {config.pocketShield && isProximityNear ? 'Pocket Shield Active' : 'Low Battery Protection'}
+                </p>
+                <p className="mt-2 text-[10px] font-mono tracking-wider text-zinc-900">
+                    {unlockArmed ? 'Tap once more to exit AOD' : 'Double-tap to exit'}
+                </p>
+            </div>
+        );
+    }
+
+    const offset = computeLissajousOrbit(orbitStep);
+    const activeLine = activeLineIdx >= 0 ? lines[activeLineIdx] : null;
+    const nextLine = activeLineIdx >= 0 && lines[activeLineIdx + 1] ? lines[activeLineIdx + 1] : null;
+    const faceAccent = config.face === 'crt'
+        ? '#4dff91'
+        : config.face === 'orbit'
+            ? '#00f5d4'
+            : '#f4f7ff';
 
     return (
         <div

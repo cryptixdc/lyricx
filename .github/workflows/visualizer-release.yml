@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag for the Visualizer edition'
         required: true
-        default: 'v1.1.0-visualizer'
+        default: 'v1.3.0-visualizer'
         type: string
 
 permissions:
@@ -56,7 +56,7 @@ jobs:
 
           <br>
 
-          > **"Where Spotify background playback meets 19 full-screen lyric visualizers, including the new Retro CRT monitor mode."**
+          > **"Where Spotify background playback meets 20 full-screen lyric visualizers, including the new Fisheye TV and zero-lag Retro CRT shaders."**
 
           <br>
 
@@ -66,7 +66,7 @@ jobs:
 
           ---
 
-          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **19 lyric visualizer styles** (including the new WebGL2 **Retro CRT** monitor visualizer) and **6 animated backgrounds**.
+          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **20 lyric visualizer styles** (including the new motion-graphic WebGL2 **Fisheye TV** and zero-lag **Retro CRT** visualizers) and **6 animated backgrounds**.
 
           ## Installers
 
