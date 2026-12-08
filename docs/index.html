@@ -3,194 +3,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LYRICX v1.3.0 — Fisheye TV Motion Stage, 20 Visualizers & Android OLED AOD</title>
-<meta name="description" content="LYRICX v1.3.0 Fisheye Update: spherical convex motion graphics, 20 GPU-synced lyric visualizers, zero black-screen Android boot with Media3 audio & OLED Always-On Display.">
-<meta property="og:title" content="LYRICX v1.3.0 — Spherical Optics & Live Music Stage">
-<meta property="og:description" content="20 GPU visualizers, Fisheye TV motion optics, Spotify/SMTC Companion & Android v1.3.0 Media3 + OLED AOD.">
+<title>LYRICX v1.3.0 — Retro Broadcast Music Visualizer & Android AOD</title>
+<meta name="description" content="LYRICX v1.3.0 Fisheye Update: 20 GPU-accelerated lyric stages led by Fisheye TV and Retro CRT, Spotify/SMTC Companion, and Android Media3 with pure black OLED AOD.">
+<meta property="og:title" content="LYRICX v1.3.0 — Retro Broadcast Music Engine">
+<meta property="og:description" content="20 GPU visualizers, Fisheye TV + Retro CRT motion shaders, Android v1.3.0 Media3 + OLED AOD.">
 <meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://lyricxy.github.io/">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="/styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="ambient-aura" aria-hidden="true"></div>
+<canvas id="retroBg" aria-hidden="true"></canvas>
+<div class="crt-grid-bg" aria-hidden="true"></div>
+<div class="crt-scanlines" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="/index.html">
+    <a class="hud-brand" href="index.html">
       <span class="brand-mark" aria-hidden="true">LX</span>
-      <span>LYRICX</span>
+      <span>LYRICX // CRT</span>
     </a>
     <div class="hud-links" id="hudLinks">
-      <a href="/index.html" class="active">HOME</a>
-      <a href="/music.html">STUDIO</a>
-      <a href="/about.html">VISUALIZERS</a>
-      <a href="/download.html">DOWNLOAD</a>
+      <a href="index.html" class="active">HOME</a>
+      <a href="music.html">TAPE DECK</a>
+      <a href="about.html">20 ENGINES</a>
+      <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle ambient synth" title="Ambient optic pad">
+      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle analog synth pad" title="Analog synth pad">
         <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
       </button>
-      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle retro paper and CRT dark theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="/download.html" class="btn btn-primary btn-sm hud-cta-desktop">GET v1.3.0</a>
+      <a href="download.html" class="btn btn-primary btn-sm hud-cta-desktop">GET v1.3.0</a>
       <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="/index.html">Home — Overview</a>
-    <a href="/music.html">Live Web Studio</a>
-    <a href="/about.html">20 Visualizers &amp; Tech</a>
-    <a href="/download.html">Download v1.3.0 Installers &amp; APKs</a>
+    <a href="index.html">HOME // OVERVIEW</a>
+    <a href="music.html">TAPE DECK // LIVE STUDIO</a>
+    <a href="about.html">20 ENGINES &amp; TECH</a>
+    <a href="download.html">DOWNLOAD v1.3.0 BUILDS</a>
   </div>
 </header>
 
+<div class="ticker-bar" aria-hidden="true">
+  <div class="ticker-track">
+    <span>◆ ON AIR: LYRICX v1.3.0 FISHEYE UPDATE</span>
+    <span>◆ CH-07 FISHEYE TV MOTION SHADER</span>
+    <span>◆ CH-04 RETRO CRT PHOSPHOR</span>
+    <span>◆ ANDROID v1.3.0 BUILD 6 (MEDIA3 + OLED AOD)</span>
+    <span>◆ SPOTIFY SMTC / MPRIS COMPANION</span>
+    <span>◆ 20 SYNCED LYRIC VISUALIZERS</span>
+    <span>◆ ON AIR: LYRICX v1.3.0 FISHEYE UPDATE</span>
+    <span>◆ CH-07 FISHEYE TV MOTION SHADER</span>
+    <span>◆ CH-04 RETRO CRT PHOSPHOR</span>
+    <span>◆ ANDROID v1.3.0 BUILD 6 (MEDIA3 + OLED AOD)</span>
+    <span>◆ SPOTIFY SMTC / MPRIS COMPANION</span>
+    <span>◆ 20 SYNCED LYRIC VISUALIZERS</span>
+  </div>
+</div>
+
 <main id="top">
-  <!-- HERO -->
+  <!-- HERO WORKSTATION -->
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap hero-deck">
       <div>
-        <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> v1.3.0 · Fisheye Update Live</span>
-        <h1 class="hero-title">SPHERICAL <span class="grad-text">OPTICS.</span><br>LIVE MUSIC STAGE.</h1>
-        <p class="hero-sub">Twenty GPU-accelerated lyric stages engineered around the new hardware-convex <strong>Fisheye TV</strong> shader, synced effortlessly across Windows, macOS, Linux, and Android v1.3.0 Media3.</p>
+        <div class="hero-tc-bar">
+          <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> ON AIR · v1.3.0</span>
+          <span class="tc-readout" id="tcClock">TC 00:00:00:00</span>
+        </div>
+
+        <h1 class="hero-title">ANALOG SOUL.<br><span class="chroma-text">20 LIVE ENGINES.</span></h1>
+        <p class="hero-sub">Hardware-inspired broadcast music workstation built for beat-locked karaoke typography, starring our new convex <strong>Fisheye TV</strong> &amp; phosphor <strong>Retro CRT</strong> stages across Desktop, Web, and Android Media3.</p>
+
         <div class="hero-ctas">
           <a id="heroOsBtn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-Setup-1.3.0.exe" class="btn btn-primary">
-            <span id="heroOsLabel">DOWNLOAD WINDOWS v1.3.0 (.EXE)</span>
+            <span id="heroOsLabel">GET WINDOWS v1.3.0 (.EXE)</span>
           </a>
-          <a href="/music.html" class="btn">OPEN LIVE STUDIO ▶</a>
-          <a href="/download.html" class="btn">ALL 12 BUILDS</a>
+          <a href="music.html" class="btn">OPEN TAPE DECK ▶</a>
+          <a href="download.html" class="btn">ALL 12 DOWNLOADS</a>
         </div>
-        <div class="hero-metrics">
-          <div class="metric-box"><span class="metric-val">20</span><span class="metric-lbl">Visualizers</span></div>
-          <div class="metric-box"><span class="metric-val">60 FPS</span><span class="metric-lbl">WebGL2 Optics</span></div>
-          <div class="metric-box"><span class="metric-val">v1.3.0</span><span class="metric-lbl">Android Media3</span></div>
-          <div class="metric-box"><span class="metric-val">AOD</span><span class="metric-lbl">Burn-In Orbit</span></div>
+
+        <div class="vu-rack">
+          <div class="vu-header">
+            <span>2D PHOSPHOR SPECTRUM // 60 FPS</span>
+            <span>CH-L / CH-R HI-FI</span>
+          </div>
+          <div class="vu-canvas-wrap">
+            <canvas id="vuCanvas" aria-label="Animated retro VU equalizer spectrum"></canvas>
+          </div>
         </div>
       </div>
 
-      <div class="hero-optical-card">
-        <div class="stage-toolbar">
-          <div class="stage-tabs" role="tablist" aria-label="Hero stage view">
-            <button type="button" class="stage-tab active" data-stage-view="video">MOTION REEL</button>
-            <button type="button" class="stage-tab" data-stage-view="canvas">LIVE CANVAS</button>
-            <button type="button" class="stage-tab" data-stage-view="photo">HARDWARE</button>
+      <!-- RIGHT CONSOLE: RETRO TV CHANNEL SWITCHER -->
+      <div class="crt-console">
+        <div class="crt-top-strip">
+          <span class="crt-channel-badge" id="crtChTag">CH-07 // FISHEYE REEL</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-emerald btn-sm" id="heroPlayBtn">▶ SYNTH AUDIO</button>
           </div>
-          <button type="button" class="mini-pill" id="heroPlayBtn">▶ PLAY SYNTH</button>
         </div>
 
-        <div class="stage-viewport">
-          <div class="stage-layer active" data-layer="video">
-            <video autoplay muted loop playsinline preload="metadata" poster="/assets/fisheye-preview.png">
-              <source src="/assets/media/fisheye-reel.mp4" type="video/mp4">
-              <source src="/assets/media/fisheye-reel.webm" type="video/webm">
+        <div class="crt-bezel">
+          <div class="crt-static-wipe" id="crtWipe"></div>
+          <span class="crt-bezel-osd" id="crtOsdLabel">SP · STEREO HI-FI</span>
+
+          <div class="stage-layer active" data-layer="fisheye">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/fisheye-preview.png">
+              <source src="assets/media/fisheye-reel.mp4" type="video/mp4">
+              <source src="assets/media/fisheye-reel.webm" type="video/webm">
             </video>
           </div>
-          <div class="stage-layer" data-layer="canvas">
-            <canvas id="heroVisCanvas" aria-label="Interactive LYRICX Live Canvas Visualizer"></canvas>
+
+          <div class="stage-layer" data-layer="crt">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/crt-preview.png">
+              <source src="assets/media/crt-reel.mp4" type="video/mp4">
+              <source src="assets/media/crt-reel.webm" type="video/webm">
+            </video>
           </div>
-          <div class="stage-layer" data-layer="photo">
-            <img src="/assets/hero-fisheye-art.jpg" alt="LYRICX anodized curved convex studio monitor concept">
+
+          <div class="stage-layer" data-layer="android">
+            <img src="assets/mobile-stage.png" alt="Android v1.3.0 mobile stage screenshot">
+          </div>
+
+          <div class="stage-layer" data-layer="canvas">
+            <canvas id="heroVisCanvas" aria-label="Interactive 2D Canvas Visualizer"></canvas>
+          </div>
+
+          <div class="stage-layer" data-layer="hardware">
+            <img src="assets/hero-fisheye-art.jpg" alt="LYRICX curved broadcast CRT studio artwork">
           </div>
         </div>
 
-        <div class="stage-caption">
-          <div class="hero-vis-pills">
-            <button type="button" class="mini-pill active" data-hero-mode="fisheye">Fisheye</button>
-            <button type="button" class="mini-pill" data-hero-mode="crt">Retro CRT</button>
-            <button type="button" class="mini-pill" data-hero-mode="nebbia">Nebbia</button>
-            <button type="button" class="mini-pill" data-hero-mode="classic">Classic</button>
-            <button type="button" class="mini-pill" data-hero-mode="ring">Ring</button>
-          </div>
-          <span>CH-07 · BARREL OPTICS</span>
+        <div class="crt-button-bank" role="tablist" aria-label="Broadcast monitor channels">
+          <button type="button" class="ch-btn active" data-ch-view="fisheye" data-osd="FISHEYE · CH-07" data-ch-code="CH-07 // FISHEYE REEL">CH-07 FISHEYE</button>
+          <button type="button" class="ch-btn" data-ch-view="crt" data-osd="TRINITRON · CH-04" data-ch-code="CH-04 // RETRO CRT">CH-04 CRT</button>
+          <button type="button" class="ch-btn" data-ch-view="android" data-osd="ANDROID · BUILD 6" data-ch-code="CH-12 // ANDROID APK">CH-12 ANDROID</button>
+          <button type="button" class="ch-btn" data-ch-view="canvas" data-osd="LIVE 2D DECK" data-ch-code="CH-02 // LIVE SYNTH">CH-02 2D CANVAS</button>
+          <button type="button" class="ch-btn" data-ch-view="hardware" data-osd="STUDIO CONSOLE" data-ch-code="CH-99 // HARDWARE">CH-99 STUDIO</button>
+        </div>
+
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--amber);margin-right:4px;">2D PRESETS:</span>
+          <button type="button" class="ch-btn" data-hero-mode="fisheye">Fisheye</button>
+          <button type="button" class="ch-btn" data-hero-mode="crt">CRT</button>
+          <button type="button" class="ch-btn" data-hero-mode="nebbia">Nebbia</button>
+          <button type="button" class="ch-btn" data-hero-mode="classic">Classic</button>
+          <button type="button" class="ch-btn" data-hero-mode="ring">Ring</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- REAL CAPTURED MOTION REELS -->
+  <!-- TAPE DECK MONITOR WALL -->
   <section id="reels">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Recorded Directly From Engine v1.3.0</span>
-        <h2>See Every Pixel <span class="grad-text">Move in Real Time.</span></h2>
-        <p>Unretouched WebGL2 captures of our flagship Fisheye TV optic stage, updated Retro CRT phosphor monitor, and zero-lag Android v1.3.0 mobile stage.</p>
+      <div class="sec-head reveal">
+        <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> TAPE ARCHIVE // LIVE RECORDINGS</span>
+        <h2>TRIPLE BROADCAST <span class="chroma-text">TAPE WALL.</span></h2>
+        <p>Unretouched WebGL2 captures running directly inside authentic analog monitor cassettes — press play anywhere on your desktop or phone.</p>
       </div>
 
-      <div class="reel-grid">
-        <article class="reel-card">
-          <div class="reel-media">
-            <span class="reel-badge">CH-07 · FISHEYE TV</span>
-            <video autoplay muted loop playsinline preload="metadata" poster="/assets/fisheye-preview.png">
-              <source src="/assets/media/fisheye-reel.mp4" type="video/mp4">
-              <source src="/assets/media/fisheye-reel.webm" type="video/webm">
+      <div class="deck-grid">
+        <article class="tape-card reveal">
+          <div class="tape-head">
+            <span>TAPE-A // FISHEYE TV CH-07</span>
+            <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
+          </div>
+          <div class="tape-screen">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/fisheye-preview.png">
+              <source src="assets/media/fisheye-reel.mp4" type="video/mp4">
+              <source src="assets/media/fisheye-reel.webm" type="video/webm">
             </video>
           </div>
-          <div class="reel-body">
-            <h3>Spherical Fisheye Motion Optics</h3>
-            <p>Barrel-warped TV lens distortion, beat-driven kinetic camera bounce, curved stereo VU meters, and inset beveled OSD frame telemetry.</p>
+          <div class="tape-body">
+            <h3>Fisheye Convex Motion</h3>
+            <p>Barrel-warped TV glass distortion, beat-driven kinetic camera bounce, curved bottom VU equalizer bars &amp; beveled OSD telemetry.</p>
           </div>
         </article>
 
-        <article class="reel-card">
-          <div class="reel-media">
-            <span class="reel-badge">CH-04 · RETRO CRT</span>
-            <video autoplay muted loop playsinline preload="metadata" poster="/assets/crt-preview.png">
-              <source src="/assets/media/crt-reel.mp4" type="video/mp4">
-              <source src="/assets/media/crt-reel.webm" type="video/webm">
+        <article class="tape-card reveal">
+          <div class="tape-head">
+            <span>TAPE-B // RETRO CRT CH-04</span>
+            <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
+          </div>
+          <div class="tape-screen">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/crt-preview.png">
+              <source src="assets/media/crt-reel.mp4" type="video/mp4">
+              <source src="assets/media/crt-reel.webm" type="video/webm">
             </video>
           </div>
-          <div class="reel-body">
-            <h3>Trinitron Phosphor Aperture</h3>
-            <p>Authentic RGB triad subpixel mask, scanline beam cadence, and chroma bleed framing every syllable on beat.</p>
+          <div class="tape-body">
+            <h3>Trinitron Phosphor Beam</h3>
+            <p>Aperture-grille triad RGB subpixels, active scanlines, chroma edge bleed, and word-level chorus underlines synced on transient peaks.</p>
           </div>
         </article>
 
-        <article class="reel-card">
-          <div class="reel-media portrait-fit">
-            <span class="reel-badge">ANDROID v1.3.0</span>
-            <video autoplay muted loop playsinline preload="metadata" poster="/assets/mobile-stage.png">
-              <source src="/assets/media/android-demo.mp4" type="video/mp4">
-              <source src="/assets/media/android-demo.webm" type="video/webm">
+        <article class="tape-card reveal">
+          <div class="tape-head">
+            <span>TAPE-C // ANDROID MEDIA3 v1.3</span>
+            <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
+          </div>
+          <div class="tape-screen portrait">
+            <video autoplay muted loop playsinline preload="metadata" poster="assets/mobile-stage.png">
+              <source src="assets/media/android-demo.mp4" type="video/mp4">
+              <source src="assets/media/android-demo.webm" type="video/webm">
             </video>
           </div>
-          <div class="reel-body">
-            <h3>Android Native Stage &amp; AOD</h3>
-            <p>Hardened Capacitor bridge, instant MediaStore boot with bundled lossless WAV studio tracks, lockscreen Media3 controls &amp; OLED AOD.</p>
+          <div class="tape-body">
+            <h3>Mobile Stage &amp; OLED AOD</h3>
+            <p>Build 6 fixes all Capacitor bridge listener crashes, boots straight into offline lossless WAV studio tracks, lockscreen controls &amp; OLED AOD.</p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- HARDWARE STUDIO SPLIT -->
+  <!-- HARDWARE BLUEPRINT -->
   <section id="hardware">
     <div class="wrap">
-      <div class="showcase-split">
-        <div class="showcase-photo">
-          <img src="/assets/hero-fisheye-art.jpg" alt="LYRICX convex broadcast hardware studio model">
+      <div class="hardware-rack reveal">
+        <div class="hardware-frame">
+          <img src="assets/hero-fisheye-art.jpg" alt="LYRICX curved broadcast CRT studio console">
+          <div class="beam-line" aria-hidden="true"></div>
         </div>
         <div>
-          <span class="card-kicker">Architecture &amp; Craft</span>
-          <h3 style="margin:0 0 12px;font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.15rem);line-height:1.15;">Broadcast Chassis Meets Modern WebGL2</h3>
-          <p style="margin:0 0 18px;color:var(--muted);font-size:15.5px;">Built from scratch for smooth frame-paced rendering: a shared dual-channel audio clock interpolates timestamps between ticks so lyrics never stutter even under heavy mobile power throttling.</p>
+          <span class="card-tag">01 // ENGINE ARCHITECTURE</span>
+          <h3 style="margin:0 0 12px;font-family:var(--display);font-size:clamp(1.6rem,2.7vw,2.2rem);text-transform:uppercase;line-height:1.08;">Built Like Hardware. Paced at 60 FPS.</h3>
+          <p style="margin:0 0 16px;color:var(--muted);font-size:15px;">A unified dual-channel audio clock interpolates playback frames smoothly between native Media3 or Electron ticks—so lyrics, VU bars, and shaders never hitch.</p>
           <ul class="check-list">
-            <li>Barrel lens curvature shader + real-time VU waveform halo</li>
-            <li>Zero black-screen Android boot with safe sync/async bridge</li>
-            <li>20 visualizers shared across Desktop, Companion &amp; Android</li>
-            <li>6 procedural WebGL2 atmospheres including Monet &amp; Fluid Ink</li>
+            <li>20 GPU Lyric Visualizers + 6 Dynamic Shaders</li>
+            <li>Zero Black-Screen Boot + Hardened Capacitor Bridge</li>
+            <li>Spotify SMTC / AppleScript / MPRIS Zero-Login Sync</li>
+            <li>True #000000 OLED Always-On Display With Pixel Orbit</li>
           </ul>
-          <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;">
-            <a href="/about.html" class="btn">Browse All 20 Visualizers</a>
-            <a href="/music.html" class="btn btn-primary">Try in Browser ▶</a>
+          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="about.html" class="btn btn-primary btn-sm">INSPECT ALL 20 ENGINES</a>
+            <a href="music.html" class="btn btn-sm">TEST IN BROWSER</a>
           </div>
         </div>
       </div>
@@ -200,100 +257,105 @@
   <!-- THREE EDITIONS -->
   <section id="editions">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">One Core · Three Form Factors</span>
-        <h2>Choose Your <span class="grad-text">Sonic Workspace.</span></h2>
-        <p>Full catalog streaming or standalone visualizer companion for Spotify, Apple Music, or your own FLAC/MP3 library.</p>
+      <div class="sec-head reveal">
+        <span class="osd-pill">SELECT YOUR HARDWARE DECK</span>
+        <h2>THREE VERSIONS. <span class="chroma-text">ONE CORE.</span></h2>
       </div>
 
       <div class="grid-3">
-        <article class="glass-card">
-          <span class="card-kicker">Flagship Desktop · v1.3.0</span>
-          <h3>LYRICX Core (YTM Engine)</h3>
-          <p>Complete Electron music client with catalog search, queue, lossless EQ, and all 20 GPU lyric visualizers.</p>
-          <ul class="check-list">
-            <li>Windows, macOS arm64/x64, Linux AppImage &amp; .deb</li>
-            <li>Smart word-level LRC &amp; syllable timing sync</li>
-            <li>Built-in Fisheye TV &amp; Retro CRT hardware modes</li>
-          </ul>
-          <div style="margin-top:20px">
-            <a href="/download.html#core" class="btn btn-primary btn-sm">Download Core Desktop</a>
+        <article class="retro-card reveal">
+          <div>
+            <span class="card-tag">DECK 01 // DESKTOP FLAGSHIP v1.3.0</span>
+            <h3>LYRICX Core Suite</h3>
+            <p>Full Electron desktop client with online catalog streaming, EQ, offline library cache, and all 20 GPU shaders.</p>
+            <ul class="check-list">
+              <li>Windows .exe, macOS arm64/x64 .dmg</li>
+              <li>Linux AppImage &amp; .deb native packages</li>
+              <li>Includes Fisheye TV &amp; Retro CRT</li>
+            </ul>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="download.html#core" class="btn btn-primary btn-sm">DOWNLOAD DESKTOP</a>
           </div>
         </article>
 
-        <article class="glass-card">
-          <span class="card-kicker">Companion Desktop · v1.3.0-visualizer</span>
-          <h3>LYRICX Visualizer</h3>
-          <p>Zero-login companion edition attaching directly to Spotify, YouTube Music, or any active desktop audio session.</p>
-          <ul class="check-list">
-            <li>Native Windows SMTC, macOS AppleScript &amp; Linux MPRIS</li>
-            <li>Compact light runtime (~107 MB installer)</li>
-            <li>All 20 visualizers + multi-monitor fullscreen mode</li>
-          </ul>
-          <div style="margin-top:20px">
-            <a href="/download.html#visualizer" class="btn btn-emerald btn-sm">Download Visualizer</a>
+        <article class="retro-card reveal">
+          <div>
+            <span class="card-tag">DECK 02 // COMPANION v1.3.0-visualizer</span>
+            <h3>Spotify Visualizer</h3>
+            <p>Zero-login companion hooking directly into Spotify, Apple Music, or system audio playback across Windows, macOS, Linux.</p>
+            <ul class="check-list">
+              <li>SMTC, AppleScript &amp; MPRIS native listeners</li>
+              <li>Compact 107 MB lightweight runtime</li>
+              <li>All 20 GPU lyric visualizers included</li>
+            </ul>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="download.html#visualizer" class="btn btn-emerald btn-sm">DOWNLOAD COMPANION</a>
           </div>
         </article>
 
-        <article class="glass-card">
-          <span class="card-kicker">Mobile · Android 10–15 · v1.3.0</span>
-          <h3>Android Core + Companion APKs</h3>
-          <p>Built on Android Media3 MediaSession with bundled WAV demos, Spotify notification sync &amp; true `#000000` OLED AOD.</p>
-          <ul class="check-list">
-            <li>Hardened Capacitor listener bridge (zero black screen)</li>
-            <li>Lockscreen visualization &amp; proximity pocket sensor</li>
-            <li>Lissajous anti-burn-in pixel drift scheduler</li>
-          </ul>
-          <div style="margin-top:20px">
-            <a href="/download.html#android" class="btn btn-sm">Download Android APKs</a>
+        <article class="retro-card reveal">
+          <div>
+            <span class="card-tag">DECK 03 // ANDROID APK v1.3.0 (BUILD 6)</span>
+            <h3>Pocket Media3 + AOD</h3>
+            <p>Android 10–15 builds for both Full &amp; Companion editions with MediaSession lockscreen controls and burn-in safe AOD.</p>
+            <ul class="check-list">
+              <li>Fixed sync Capacitor listener bridge</li>
+              <li>Bundled uncompressed WAV studio tracks</li>
+              <li>Charging dock + pocket proximity dim</li>
+            </ul>
+          </div>
+          <div style="margin-top:20px;">
+            <a href="download.html#android" class="btn btn-sm">DOWNLOAD APKs</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE ANDROID AOD SHOWCASE -->
+  <!-- INTERACTIVE ANDROID POCKET AOD DECK -->
   <section id="aod">
     <div class="wrap aod-showcase">
-      <div class="aod-phone-stage">
+      <div class="aod-phone-stage reveal">
         <div class="aod-phone-sim" id="aodSimPhone" data-aod-face="oled">
           <div class="aod-screen" id="aodOrbitBox">
             <div class="aod-pill-island"></div>
             <div>
               <div class="aod-clock" id="aodClock">22:45</div>
-              <div class="aod-date">OLED AOD · ANTI BURN-IN</div>
+              <div class="aod-date">OLED AOD // POCKET UNIT</div>
             </div>
             <div class="aod-lyric-box">
               <div class="aod-lyric-line" id="aodSimLyric">Every syllable locks on the transient beat</div>
               <div class="aod-lyric-sub" id="aodOrbitStatus">ORBIT DRIFT (+0px, +0px)</div>
             </div>
             <div class="aod-footer">
-              <span>MEDIA3 ACTIVE</span>
+              <span>MEDIA3 SYNC</span>
               <span>BAT 92%</span>
             </div>
           </div>
         </div>
-        <figure class="real-phone-frame" style="margin:0">
-          <img src="/assets/mobile-aod.png" alt="Real LYRICX Android OLED Always-On Display screenshot">
+        <figure class="real-phone-frame" style="margin:0;">
+          <img src="assets/mobile-aod.png" alt="Real captured Android OLED AOD screenshot">
         </figure>
       </div>
 
-      <div>
-        <span class="eyebrow">Android v1.3.0 Hardware Suite</span>
-        <h2 style="margin:14px 0 12px;font-family:var(--display);font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.1;">True #000000 <span class="grad-text">OLED Always-On.</span></h2>
-        <p style="margin:0;color:var(--muted);font-size:16px;">Engineered for overnight charging stands and AM/PM pocket duty. Under 10% pixel duty cycle with automatic Lissajous spatial orbit and pocket proximity dim.</p>
+      <div class="reveal">
+        <span class="osd-pill">ANDROID HARDWARE // BURN-IN SAFE</span>
+        <h2 style="margin:14px 0 12px;font-family:var(--display);font-size:clamp(1.8rem,3.2vw,2.6rem);text-transform:uppercase;line-height:1.05;">True #000000 <span class="chroma-text">OLED Always-On.</span></h2>
+        <p style="margin:0;color:var(--muted);font-size:15.5px;">Built for nightstand charging stands with under 10% active OLED pixel area, scheduled Lissajous pixel shifting, and automatic pocket proximity shutoff.</p>
 
         <div class="aod-mode-switch" role="group" aria-label="AOD face preview">
-          <button type="button" class="mini-pill active" data-aod-face="oled">OLED Pure Black</button>
-          <button type="button" class="mini-pill" data-aod-face="crt">CRT Phosphor</button>
-          <button type="button" class="mini-pill" data-aod-face="orbit">Minimal Orbit</button>
-          <button type="button" class="mini-pill" id="aodProxToggle">TEST POCKET SENSOR DIM</button>
+          <button type="button" class="ch-btn active" data-aod-face="oled">OLED CYAN</button>
+          <button type="button" class="ch-btn" data-aod-face="crt">CRT MAGENTA</button>
+          <button type="button" class="ch-btn" data-aod-face="orbit">MINT ORBIT</button>
+          <button type="button" class="btn btn-sm" id="aodProxToggle">TEST POCKET SENSOR DIM</button>
         </div>
 
         <ul class="check-list">
-          <li><strong>Media3 Lockscreen Controls:</strong> Scrub, play/pause, and artwork synced directly to SystemUI</li>
-          <li><strong>App Sync Notification Listener:</strong> Automatically pulls Spotify or Apple Music playback onto the stage</li>
-          <li><strong>Bundled Hi-Fi WAV Demos:</strong> Test Fisheye TV &amp; Retro CRT offline immediately after install</li>
+          <li><strong>Lockscreen Controls:</strong> Scrub bar, artwork &amp; play/pause via Media3 MediaSession</li>
+          <li><strong>App Sync Listener:</strong> Pulls Spotify or Apple Music playback straight onto Android Visualizer</li>
+          <li><strong>Zero Recovery Crash:</strong> Safe sync/async Capacitor listener bridge verified on Build 6</li>
         </ul>
       </div>
     </div>
@@ -303,40 +365,37 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <div class="hud-brand">
-        <span class="brand-mark" aria-hidden="true">LX</span>
-        <span>LYRICX</span>
-      </div>
-      <h2>“THE EXPERIENCE ENDS.<br><span class="grad-text">THE MUSIC DOESN'T.”</span></h2>
+      <div class="hud-brand"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX // CRT</span></div>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="chroma-text">THE MUSIC DOESN'T.”</span></h2>
     </div>
     <div class="footer-grid">
       <div>
-        <h4>NAVIGATION</h4>
-        <a href="/index.html">Home Overview</a>
-        <a href="/music.html">Live Web Studio</a>
-        <a href="/about.html">20 Visualizers &amp; Specs</a>
-        <a href="/download.html">Download v1.3.0</a>
+        <h4>BROADCAST DECKS</h4>
+        <a href="index.html">HOME // WORKSTATION</a>
+        <a href="music.html">TAPE DECK // STUDIO</a>
+        <a href="about.html">20 ENGINES CATALOG</a>
+        <a href="download.html">DOWNLOAD v1.3.0</a>
       </div>
       <div>
-        <h4>PROJECT &amp; RELEASES</h4>
-        <a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GitHub Repository ↗</a>
-        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">Release v1.3.0 ↗</a>
-        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">Release v1.3.0-visualizer ↗</a>
-        <a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">Support &amp; Issues ↗</a>
+        <h4>GITHUB &amp; RELEASES</h4>
+        <a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a>
+        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">RELEASE v1.3.0 ↗</a>
+        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">RELEASE v1.3.0-visualizer ↗</a>
+        <a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> LYRICX — OPEN SOURCE AUDIO ENGINE</span>
-    <span>DEVELOPED BY AARON · v1.3.0 FISHEYE UPDATE</span>
+    <span>DEVELOPED BY AARON · v1.3.0 RETRO BROADCAST</span>
     <button type="button" class="back-top" id="backTop">▲ TOP</button>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/cursor.js?v=20"></script>
-<script src="/scene3d.js?v=20"></script>
-<script src="/studio.js?v=20"></script>
-<script src="/app.js?v=20"></script>
+<script src="cursor.js?v=21"></script>
+<script src="retroMotion.js?v=21"></script>
+<script src="studio.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

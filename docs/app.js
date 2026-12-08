@@ -1,4 +1,4 @@
-/* LYRICX v1.3.0 — UI Interactions, Theme, Ambient Audio & OS Installer Router */
+/* LYRICX v1.3.0 — Retro Broadcast Controls, Channel Switcher & Scroll Choreography */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -9,10 +9,10 @@
     toast.textContent = msg;
     toast.classList.add('show');
     clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+    toast._t = setTimeout(function () { toast.classList.remove('show'); }, 2400);
   }
 
-  /* Theme Switcher */
+  /* Theme Switcher (Dark CRT Tube vs Retro Manual Paper) */
   var root = document.documentElement;
   var themeBtn = $('#themeBtn');
   try {
@@ -27,7 +27,7 @@
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('lyricx-site-theme', next); } catch (e) {}
-      showToast(next === 'light' ? 'Optic Light Studio active' : 'Obsidian Dark Studio active');
+      showToast(next === 'light' ? 'RETRO MANUAL PAPER THEME' : 'CRT PHOSPHOR DARK THEME');
     });
   }
 
@@ -57,6 +57,18 @@
     }, { passive: true });
   }
 
+  /* Live Ticking VHS Timecode Clock (TC HH:MM:SS:FF) */
+  var tcEl = $('#tcClock');
+  if (tcEl) {
+    var ff = 0;
+    setInterval(function () {
+      ff = (ff + 1) % 30;
+      var d = new Date();
+      var pad = function (n) { return String(n).padStart(2, '0'); };
+      tcEl.textContent = 'TC ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ':' + pad(ff);
+    }, 66);
+  }
+
   /* Footer Year & Back to Top */
   var yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -68,26 +80,63 @@
     });
   }
 
-  /* Hero Optical Stage View Switcher (Reel / Live Canvas / Hardware Studio) */
-  var stageTabs = $$('[data-stage-view]');
-  function switchHeroLayer(view) {
-    stageTabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-stage-view') === view); });
+  /* Hero Retro Monitor Channel Switcher + CRT Static Flash Wipe */
+  var chBtns = $$('[data-ch-view]');
+  var wipeEl = $('#crtWipe');
+  var osdLabelEl = $('#crtOsdLabel');
+  var chTagEl = $('#crtChTag');
+
+  function activateChannel(view, badgeText, chCode) {
+    if (wipeEl) {
+      wipeEl.classList.remove('flash');
+      void wipeEl.offsetWidth;
+      wipeEl.classList.add('flash');
+    }
+    chBtns.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-ch-view') === view);
+    });
     $$('.stage-layer').forEach(function (layer) {
       layer.classList.toggle('active', layer.getAttribute('data-layer') === view);
     });
+    if (osdLabelEl && badgeText) osdLabelEl.textContent = badgeText;
+    if (chTagEl && chCode) chTagEl.textContent = chCode;
   }
-  if (stageTabs.length) {
-    stageTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        switchHeroLayer(tab.getAttribute('data-stage-view'));
+
+  if (chBtns.length) {
+    chBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activateChannel(
+          btn.getAttribute('data-ch-view'),
+          btn.getAttribute('data-osd'),
+          btn.getAttribute('data-ch-code')
+        );
       });
     });
   }
+
   $$('[data-hero-mode], #heroPlayBtn').forEach(function (el) {
     el.addEventListener('click', function () {
-      switchHeroLayer('canvas');
+      activateChannel('canvas', 'LIVE 2D DECK', 'CH-04 // INTERACTIVE');
     });
   });
+
+  /* Scroll Reveal Choreography (Pure 2D translateY) */
+  var reveals = $$('.reveal');
+  if (reveals.length) {
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      reveals.forEach(function (el) { obs.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
 
   /* OS Auto-Detection for Direct v1.3.0 Release Download */
   var osBtn = $('#heroOsBtn');
@@ -97,20 +146,20 @@
     var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/';
     if (ua.indexOf('android') !== -1) {
       osBtn.href = releaseBase + 'LYRICX-1.3.0-android.apk';
-      osLabel.textContent = 'DOWNLOAD ANDROID v1.3.0 APK';
+      osLabel.textContent = 'GET ANDROID v1.3.0 APK';
     } else if (ua.indexOf('mac') !== -1) {
       osBtn.href = releaseBase + 'LYRICX-1.3.0-arm64.dmg';
-      osLabel.textContent = 'DOWNLOAD macOS v1.3.0 (.DMG)';
+      osLabel.textContent = 'GET macOS v1.3.0 (.DMG)';
     } else if (ua.indexOf('linux') !== -1) {
       osBtn.href = releaseBase + 'LYRICX-1.3.0-linux-x86_64.AppImage';
-      osLabel.textContent = 'DOWNLOAD LINUX AppImage';
+      osLabel.textContent = 'GET LINUX AppImage';
     } else {
       osBtn.href = releaseBase + 'LYRICX-Setup-1.3.0.exe';
-      osLabel.textContent = 'DOWNLOAD WINDOWS v1.3.0 (.EXE)';
+      osLabel.textContent = 'GET WINDOWS v1.3.0 (.EXE)';
     }
   }
 
-  /* Subtle Warm Ambient Optical Pad (Optional Sound Toggle) */
+  /* Subtle Analog Synth Drone Toggle */
   var soundBtn = $('#soundBtn');
   var padCtx = null;
   var padGain = null;
@@ -125,12 +174,12 @@
         padGain.gain.value = 0.0;
         var filter = padCtx.createBiquadFilter();
         filter.type = 'lowpass';
-        filter.frequency.value = 420;
+        filter.frequency.value = 390;
         padGain.connect(filter);
         filter.connect(padCtx.destination);
-        [110, 164.81, 220, 277.18].forEach(function (freq) {
+        [110, 164.81, 220].forEach(function (freq) {
           var osc = padCtx.createOscillator();
-          osc.type = 'sine';
+          osc.type = 'triangle';
           osc.frequency.value = freq;
           osc.connect(padGain);
           osc.start();
@@ -138,9 +187,9 @@
       }
       if (padCtx.state === 'suspended') padCtx.resume();
       padPlaying = !padPlaying;
-      padGain.gain.setTargetAtTime(padPlaying ? 0.03 : 0.0, padCtx.currentTime, 0.25);
+      padGain.gain.setTargetAtTime(padPlaying ? 0.032 : 0.0, padCtx.currentTime, 0.22);
       soundBtn.classList.toggle('active', padPlaying);
-      showToast(padPlaying ? 'Ambient optic drone enabled' : 'Ambient drone muted');
+      showToast(padPlaying ? 'ANALOG SYNTH DRONE ON' : 'ANALOG SYNTH MUTED');
     });
   }
 
