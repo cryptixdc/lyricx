@@ -448,7 +448,7 @@
 
   /* ---------- hero OS CTA + download page OS recommendation ---------- */
   var ua = navigator.userAgent || '';
-  var detectedOs = /Android/i.test(ua) ? { id: 'android', label: 'ANDROID v1.2.0 APK', href: 'download.html#android' }
+  var detectedOs = /Android/i.test(ua) ? { id: 'android', label: 'ANDROID v1.3.0 APK', href: 'download.html#android' }
     : /Windows/i.test(ua) ? { id: 'windows', label: 'WINDOWS', href: 'download.html#app' }
     : /Mac OS X|Macintosh/i.test(ua) ? { id: 'macos', label: 'macOS', href: 'download.html#app' }
     : /Linux|X11/i.test(ua) ? { id: 'linux', label: 'LINUX', href: 'download.html#app' } : null;
