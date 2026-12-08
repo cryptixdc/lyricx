@@ -1,5 +1,5 @@
 // LYRICX Visualizer desktop host — follows Spotify/system media in the background and fetches lyrics.
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, shell, Tray } = require('electron');
 const { execFile, spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,9 +7,16 @@ const path = require('node:path');
 const WS_URL = process.env.LYRICX_VIS_WS_URL || 'ws://localhost:9863/api/ws/lyric';
 const RECONNECT_MS = 2500;
 const MAC_LINUX_POLL_MS = 850;
-const LYRICS_USER_AGENT = 'LYRICX-Visualizer/1.0.0 (https://github.com/cryptixdc/lyricx)';
+const RELEASES_API_URL = 'https://api.github.com/repos/cryptixdc/lyricx/releases/latest';
+const RELEASES_PAGE_URL = 'https://github.com/cryptixdc/lyricx/releases/latest';
+
+function getLyricsUserAgent() {
+    const version = typeof app?.getVersion === 'function' ? app.getVersion() : '1.1.0';
+    return `LYRICX-Visualizer/${version} (https://github.com/cryptixdc/lyricx)`;
+}
 
 let window = null;
+let tray = null;
 let socket = null;
 let reconnectTimer = null;
 let nativePollTimer = null;
@@ -22,6 +29,7 @@ let wsLyrics = null;
 let nativeStatus = 'waiting';
 let nativeTrack = { title: '', artist: '', album: '', coverUrl: null, durationMs: 0, progressMs: 0, playing: false };
 let lastPublishedKey = '';
+let lastTraySignature = '';
 
 function log(...parts) {
     console.log('[Visualizer]', ...parts);
@@ -33,8 +41,19 @@ function send(channel, payload) {
     }
 }
 
+function sendWindowState() {
+    if (!window || window.isDestroyed()) return;
+    send('vis:window-state', {
+        alwaysOnTop: window.isAlwaysOnTop(),
+        fullScreen: window.isFullScreen(),
+    });
+}
+
 function isTrustedVisualizerSender(event) {
-    return Boolean(window && !window.isDestroyed() && event && event.sender === window.webContents);
+    if (!window || window.isDestroyed() || !event || event.sender !== window.webContents) {
+        return false;
+    }
+    return !event.senderFrame || event.senderFrame === window.webContents.mainFrame;
 }
 
 function trackKeyOf(track) {
@@ -92,6 +111,7 @@ function publishTrackUpdate(force = false) {
     lastPublishedKey = signature;
     send('vis:track', effective);
     send('vis:status', effective.status);
+    refreshVisualizerTray();
 }
 
 function normalizeDuration(value) {
@@ -410,7 +430,7 @@ function cleanArtistName(artist) {
 
 async function fetchJsonWithTimeout(url) {
     const response = await fetch(url, {
-        headers: { 'User-Agent': LYRICS_USER_AGENT, Accept: 'application/json' },
+        headers: { 'User-Agent': getLyricsUserAgent(), Accept: 'application/json' },
         signal: AbortSignal.timeout(12000),
     });
     if (!response.ok) return { ok: false, status: response.status, body: null };
@@ -592,12 +612,14 @@ function registerIpc() {
         if (!isTrustedVisualizerSender(event)) return false;
         const next = Boolean(enabled);
         window.setAlwaysOnTop(next);
+        refreshVisualizerTray();
         return window.isAlwaysOnTop();
     });
     ipcMain.handle('vis:toggle-fullscreen', (event) => {
         if (!isTrustedVisualizerSender(event)) return false;
         const next = !window.isFullScreen();
         window.setFullScreen(next);
+        refreshVisualizerTray();
         return next;
     });
     ipcMain.handle('vis:get-window-state', (event) => {
@@ -609,7 +631,186 @@ function registerIpc() {
     });
 }
 
+function resolveVisualizerAsset(...segments) {
+    const candidates = [
+        path.join(__dirname, '..', '..', ...segments),
+        path.join(process.resourcesPath || '', ...segments),
+    ];
+    return candidates.find(candidate => candidate && fs.existsSync(candidate)) || null;
+}
+
+function focusVisualizerWindow() {
+    if (!window || window.isDestroyed()) return;
+    if (window.isMinimized()) window.restore();
+    window.show();
+    window.focus();
+    refreshVisualizerTray();
+}
+
+function compareSemver(a, b) {
+    const parse = (value) => String(value || '').replace(/^v/i, '').split('.').map(part => parseInt(part, 10) || 0);
+    const pa = parse(a);
+    const pb = parse(b);
+    for (let i = 0; i < 3; i += 1) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff;
+    }
+    return 0;
+}
+
+async function checkVisualizerUpdates() {
+    const current = app.getVersion();
+    try {
+        const response = await fetch(RELEASES_API_URL, {
+            headers: { 'User-Agent': getLyricsUserAgent(), Accept: 'application/vnd.github+json' },
+            signal: AbortSignal.timeout(10000),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const release = await response.json();
+        const latestTag = String(release?.tag_name || '').trim();
+        if (latestTag && compareSemver(latestTag, current) > 0) {
+            const { response: choice } = await dialog.showMessageBox(window || undefined, {
+                type: 'info',
+                title: 'LYRICX Visualizer Update',
+                message: `Update available: ${latestTag}`,
+                detail: `You are running v${current}. Open GitHub Releases to download ${latestTag}?`,
+                buttons: ['Download Release', 'Later'],
+                defaultId: 0,
+                cancelId: 1,
+            });
+            if (choice === 0) {
+                const candidateUrl = typeof release?.html_url === 'string' && /^https:\/\//i.test(release.html_url)
+                    ? release.html_url
+                    : RELEASES_PAGE_URL;
+                await shell.openExternal(candidateUrl);
+            }
+            return;
+        }
+        await dialog.showMessageBox(window || undefined, {
+            type: 'info',
+            title: 'LYRICX Visualizer',
+            message: `You are up to date (v${current}).`,
+        });
+    } catch (error) {
+        log('Update check failed:', error?.message || error);
+        await dialog.showMessageBox(window || undefined, {
+            type: 'warning',
+            title: 'Update Check Failed',
+            message: 'Could not reach GitHub Releases right now.',
+        });
+    }
+}
+
+function refreshVisualizerTray() {
+    if (!tray) return;
+    const effective = getEffectiveState();
+    const trackLabel = hasTrackInfo(effective)
+        ? `${effective.title}${effective.artist ? ` — ${effective.artist}` : ''}`
+        : 'Waiting for desktop playback…';
+    const isVisible = Boolean(window && !window.isDestroyed() && window.isVisible());
+    const alwaysOnTop = Boolean(window && !window.isDestroyed() && window.isAlwaysOnTop());
+    const fullScreen = Boolean(window && !window.isDestroyed() && window.isFullScreen());
+    const nextTraySignature = JSON.stringify([trackLabel, isVisible, alwaysOnTop, fullScreen]);
+    if (nextTraySignature === lastTraySignature) return;
+    lastTraySignature = nextTraySignature;
+
+    tray.setToolTip(`LYRICX Visualizer · ${trackLabel}`);
+    tray.setContextMenu(Menu.buildFromTemplate([
+        { label: trackLabel.slice(0, 64), enabled: false },
+        { type: 'separator' },
+        {
+            label: isVisible ? 'Hide Window' : 'Show Window',
+            click: () => {
+                if (!window || window.isDestroyed()) return;
+                if (window.isVisible()) {
+                    window.hide();
+                } else {
+                    focusVisualizerWindow();
+                }
+                refreshVisualizerTray();
+            },
+        },
+        {
+            label: 'Previous Style',
+            click: () => send('vis:cycle-style', -1),
+        },
+        {
+            label: 'Next Style',
+            click: () => send('vis:cycle-style', 1),
+        },
+        { type: 'separator' },
+        {
+            label: 'Always on Top',
+            type: 'checkbox',
+            checked: alwaysOnTop,
+            click: (menuItem) => {
+                if (!window || window.isDestroyed()) return;
+                window.setAlwaysOnTop(Boolean(menuItem.checked));
+                sendWindowState();
+                refreshVisualizerTray();
+            },
+        },
+        {
+            label: 'Fullscreen',
+            type: 'checkbox',
+            checked: fullScreen,
+            click: () => {
+                if (!window || window.isDestroyed()) return;
+                window.setFullScreen(!window.isFullScreen());
+                sendWindowState();
+                refreshVisualizerTray();
+            },
+        },
+        { type: 'separator' },
+        {
+            label: 'Check for Updates…',
+            click: () => { void checkVisualizerUpdates(); },
+        },
+        {
+            label: 'Quit',
+            click: () => app.quit(),
+        },
+    ]));
+}
+
+function ensureVisualizerTray() {
+    if (tray) {
+        refreshVisualizerTray();
+        return;
+    }
+    lastTraySignature = '';
+    const iconFile = process.platform === 'darwin'
+        ? resolveVisualizerAsset('build', 'trayTemplate.png')
+        : (resolveVisualizerAsset('build', 'icon.png') || resolveVisualizerAsset('build', 'icon-color.png'));
+    let image = iconFile ? nativeImage.createFromPath(iconFile) : nativeImage.createEmpty();
+    if (!image.isEmpty() && process.platform !== 'darwin') {
+        image = image.resize({ width: 18, height: 18 });
+    }
+    try {
+        tray = new Tray(image);
+    } catch (error) {
+        log('Failed to create tray:', error?.message || error);
+        return;
+    }
+    tray.on('click', focusVisualizerWindow);
+    tray.on('double-click', focusVisualizerWindow);
+    refreshVisualizerTray();
+}
+
+function isAllowedNavigation(targetUrl, devUrl) {
+    try {
+        const parsed = new URL(targetUrl);
+        if (devUrl) {
+            return parsed.origin === new URL(devUrl).origin;
+        }
+        return parsed.protocol === 'file:';
+    } catch {
+        return false;
+    }
+}
+
 function createWindow() {
+    const windowIcon = resolveVisualizerAsset('build', 'icon.png') || resolveVisualizerAsset('build', 'icon-color.png');
     window = new BrowserWindow({
         width: 1200,
         height: 820,
@@ -617,6 +818,7 @@ function createWindow() {
         minHeight: 540,
         backgroundColor: '#07060d',
         title: 'LYRICX Visualizer',
+        ...(windowIcon ? { icon: windowIcon } : {}),
         webPreferences: {
             contextIsolation: true,
             nodeIntegration: false,
@@ -627,6 +829,11 @@ function createWindow() {
     window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
 
     const devUrl = process.env.LYRICX_VIS_DEV_URL;
+    window.webContents.on('will-navigate', (event, targetUrl) => {
+        if (!isAllowedNavigation(targetUrl, devUrl)) {
+            event.preventDefault();
+        }
+    });
     if (devUrl) {
         void window.loadURL(devUrl);
     } else {
@@ -638,11 +845,24 @@ function createWindow() {
         }
     }
 
-    window.on('closed', () => { window = null; });
+    window.on('show', refreshVisualizerTray);
+    window.on('hide', refreshVisualizerTray);
+    window.on('enter-full-screen', () => { sendWindowState(); refreshVisualizerTray(); });
+    window.on('leave-full-screen', () => { sendWindowState(); refreshVisualizerTray(); });
+    window.on('always-on-top-changed', () => { sendWindowState(); refreshVisualizerTray(); });
+    window.on('closed', () => {
+        window = null;
+        refreshVisualizerTray();
+    });
 }
 
 function cleanup() {
     stopped = true;
+    lastTraySignature = '';
+    if (tray) {
+        tray.destroy();
+        tray = null;
+    }
     if (socket) {
         try { socket.close(); } catch { /* ignore */ }
         socket = null;
@@ -667,12 +887,14 @@ app.whenReady().then(() => {
     }
     registerIpc();
     createWindow();
+    ensureVisualizerTray();
     connectNowPlayingWs();
     startNativeMediaWatcher();
     app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) {
             stopped = false;
             createWindow();
+            ensureVisualizerTray();
             connectNowPlayingWs();
             startNativeMediaWatcher();
         }
@@ -681,6 +903,8 @@ app.whenReady().then(() => {
 
 app.on('before-quit', cleanup);
 app.on('window-all-closed', () => {
-    cleanup();
-    if (process.platform !== 'darwin') app.quit();
+    if (process.platform !== 'darwin') {
+        cleanup();
+        app.quit();
+    }
 });

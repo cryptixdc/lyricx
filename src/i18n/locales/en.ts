@@ -4293,6 +4293,29 @@ export default {
         "description": "When signed in, your own private playlists now load their songs, with real paging. Self-hosted backends must run qq-music-api 3.1.2 or later; older backends fall back automatically, and a playlist that cannot be read now says it is not public instead of silently showing as empty."
       }
     },
+    "v1_1_0": {
+      "intro": "Welcome to 1.1.0, the Phosphor Update—featuring the Retro CRT lyric visualizer, Spotify Visualizer Edition, YouTube Music mobile upgrades, bundled Malayalam fonts, and a dark Windows installer.",
+      "retroCrt": {
+        "title": "New lyric style: Retro CRT",
+        "description": "Curved phosphor monitor glass with scanlines, chromatic aberration, broadcast REC timecodes, kinetic word lock-in snap, and audio-reactive horizontal tear accents."
+      },
+      "visualizerEdition": {
+        "title": "Spotify Visualizer Edition",
+        "description": "Standalone borderless lyric visualizer window for Spotify desktop playback with system tray controls, full style tuning, and real-time audio reactivity."
+      },
+      "mobileQueue": {
+        "title": "Android queue & media controls",
+        "description": "Automatic next-track advancement, hardware back navigation, lock-screen media session controls, and a Retro CRT synced-lyrics mode on mobile."
+      },
+      "malayalamFonts": {
+        "title": "Bundled Malayalam typography",
+        "description": "Noto Sans Malayalam, Noto Serif Malayalam, Manjari, and Baloo Chettan 2 come built right into the font picker for offline and canvas rendering."
+      },
+      "installerDark": {
+        "title": "Obsidian Glass Windows installer",
+        "description": "All-dark custom NSIS setup screens with neon phosphor accents across welcome, mode selection, directory picker, and progress views."
+      }
+    },
     "v0_7_29": {
       "intro": "Welcome to 1.0.0, the LYRICX Update—a major update. Personal FM gets its own radio wall, there is a new lyric style called Metaphor, and a performance check tells you how much visual quality this computer can handle.",
       "radioWall": {
@@ -6993,6 +7016,8 @@ export default {
     "lyricStyles": "Lyric styles",
     "backgrounds": "Animated backgrounds",
     "styleOptions": "Style options",
+    "advancedSettings": "Full style settings",
+    "resetStyleDefaults": "Reset defaults",
     "backgroundOptions": "Background options",
     "textSize": "Lyric size",
     "language": "Language",

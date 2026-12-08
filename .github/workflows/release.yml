@@ -5,6 +5,7 @@ on:
     tags:
       - 'v*'
       - '!v*-visualizer'
+      - '!v*-android'
   workflow_dispatch:
     inputs:
       tag:

@@ -4,4 +4,6 @@
     <string name="title_activity_main">LYRICX</string>
     <string name="package_name">top.izuna.lyricx</string>
     <string name="custom_url_scheme">top.izuna.lyricx</string>
+    <string name="vis_listener_label">LYRICX Companion Lyric Sync</string>
+    <string name="lyric_dream_label">LYRICX Ambient Lyrics (OLED)</string>
 </resources>

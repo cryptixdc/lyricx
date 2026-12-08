@@ -20,6 +20,7 @@
     "dev:probe": "vite --open /dev-probe.html",
     "build": "npm run build:vercel-api && vite build",
     "build:visualizer": "cross-env ELECTRON=true VITE_VISUALIZER_EDITION=true vite build",
+    "build:mobile": "cross-env VITE_MOBILE_EDITION=true vite build",
     "dev:visualizer": "cross-env ELECTRON_DEV=true VITE_VISUALIZER_EDITION=true LYRICX_VIS_DEV_URL=http://localhost:3000/visualizer-edition.html concurrently -k \"vite\" \"wait-on tcp:3000 && electron electron/visualizer/main.cjs\"",
     "build:vercel-api": "tsc -p api-ts/tsconfig.json",
     "preview": "vite preview",
@@ -286,6 +287,7 @@
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
     "@capacitor/cli": "8.6.2",
     "@capacitor/core": "8.6.2",
     "@google/genai": "^2.24.0",

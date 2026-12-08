@@ -74,7 +74,14 @@
       pos.y = target.y;
       visible = true;
     }
-    var hit = e.target && e.target.closest && e.target.closest('.orb-node, a, button, [data-tilt], .song-card, .app-card, .dim-card, .pc-thumb');
+    var overInteractive = e.target && e.target.closest && e.target.closest('input, select, textarea, .studio-stage, .aod-phone-sim, #heroLiveStage canvas');
+    if (overInteractive) {
+      lightEl.style.opacity = '0';
+      visible = false;
+      hotGoal = 0;
+      return;
+    }
+    var hit = e.target && e.target.closest && e.target.closest('.orb-node, a, button, [data-tilt], .app-card');
     hotGoal = hit ? 1 : 0;
     lightEl.classList.toggle('hot', Boolean(hit));
   }, { passive: true });

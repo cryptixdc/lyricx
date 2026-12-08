@@ -4293,6 +4293,29 @@ export default {
         "description": "Sau khi đăng nhập, danh sách phát riêng tư của bạn nay có thể tải bài hát với phân trang thực tế. Máy chủ tự lưu trữ cần chạy qq-music-api 3.1.2 trở lên; phiên bản cũ hơn sẽ tự động quay về cơ chế dự phòng, và danh sách phát không đọc được sẽ báo rõ là danh sách không công khai thay vì hiển thị trống."
       }
     },
+    "v1_1_0": {
+      "intro": "Chào mừng đến với 1.1.0, Phosphor Update—mang đến kiểu lời bài hát Retro CRT, Spotify Visualizer Edition, nâng cấp hàng đợi YouTube Music di động, bộ phông Malayalam tích hợp và trình cài đặt Windows nền tối.",
+      "retroCrt": {
+        "title": "Kiểu lời mới: Retro CRT",
+        "description": "Màn hình lân quang cong với đường quét, quang sai màu RGB, mã thời gian REC phát sóng, khóa từ động học và hiệu ứng nhiễu ngang theo âm thanh."
+      },
+      "visualizerEdition": {
+        "title": "Spotify Visualizer Edition",
+        "description": "Cửa sổ hiển thị lời bài hát độc lập không viền cho Spotify máy tính với điều khiển khay hệ thống và bảng tùy chỉnh đầy đủ."
+      },
+      "mobileQueue": {
+        "title": "Hàng đợi Android & điều khiển phương tiện",
+        "description": "Tự động chuyển bài tiếp theo, hỗ trợ nút quay lại, điều khiển màn hình khóa Media Session và chế độ lời Retro CRT trên di động."
+      },
+      "malayalamFonts": {
+        "title": "Phông chữ Malayalam tích hợp",
+        "description": "Noto Sans Malayalam, Noto Serif Malayalam, Manjari và Baloo Chettan 2 có sẵn ngay trong trình chọn phông cho render canvas."
+      },
+      "installerDark": {
+        "title": "Trình cài đặt Windows Obsidian Glass",
+        "description": "Toàn bộ màn hình cài đặt NSIS nền tối đồng bộ với điểm nhấn neon từ màn hình chào mừng, chọn thư mục đến tiến trình."
+      }
+    },
     "v0_7_29": {
       "intro": "Chào mừng bạn đến với 1.0.0, LYRICX Update—một bản cập nhật lớn. FM cá nhân có tường radio riêng, có kiểu lời bài hát mới tên Metaphor, và tính năng kiểm tra hiệu năng cho biết máy tính này chạy được chất lượng hình ảnh đến mức nào.",
       "radioWall": {
@@ -5677,6 +5700,8 @@ export default {
   },
   "ponder": {
     "openPage": "Khám phá trang này",
+    "languageSwitchToEn": "Chuyển hướng dẫn sang tiếng Anh",
+    "languageSwitchToMl": "Chuyển hướng dẫn sang tiếng Malayalam",
     "componentsOnPage": "Thành phần có Khám phá riêng",
     "navigation": {
       "title": "Khám phá · Tất cả hướng dẫn",
@@ -6991,6 +7016,8 @@ export default {
     "lyricStyles": "Kiểu lời bài hát",
     "backgrounds": "Nền động",
     "styleOptions": "Tùy chọn kiểu",
+    "advancedSettings": "Cài đặt kiểu đầy đủ",
+    "resetStyleDefaults": "Đặt lại mặc định",
     "backgroundOptions": "Tùy chọn nền",
     "textSize": "Cỡ chữ lời",
     "language": "Ngôn ngữ",

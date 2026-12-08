@@ -45,6 +45,8 @@ export interface VisualizerBridgeApi {
     getWindowState?: () => Promise<VisualizerWindowState | null>;
     onTrack: (callback: (track: VisualizerBridgeTrack) => void) => () => void;
     onStatus: (callback: (status: VisualizerBridgeStatus) => void) => () => void;
+    onCycleStyle?: (callback: (delta: number) => void) => () => void;
+    onWindowState?: (callback: (state: VisualizerWindowState) => void) => () => void;
 }
 
 export const getVisualizerBridge = (): VisualizerBridgeApi | null => {

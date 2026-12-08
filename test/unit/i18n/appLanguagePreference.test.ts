@@ -32,7 +32,7 @@ beforeEach(() => {
     vi.stubGlobal('localStorage', localStorage);
     vi.stubGlobal('window', { localStorage, electron: { setAppLocale } });
     vi.stubGlobal('document', { documentElement: { lang: 'en' } });
-    systemLanguage('zh-CN');
+    systemLanguage('ml-IN');
 });
 
 afterEach(() => {
@@ -43,19 +43,19 @@ afterEach(() => {
 describe('app language preference', () => {
     it.each([undefined, 'system'])('ignores and drops a stale i18nextLng=en at startup with preference %s', async preference => {
         storage.set('i18nextLng', 'en');
-        if (preference) storage.set('folia_app_language', preference);
+        if (preference) storage.set('lyricx_app_language', preference);
         const { default: i18n, readStoredAppLanguagePreference } = await start();
         expect(readStoredAppLanguagePreference()).toBe('system');
-        expect(i18n.resolvedLanguage).toBe('zh-CN');
-        expect(document.documentElement.lang).toBe('zh-CN');
-        expect(setAppLocale).toHaveBeenCalledWith('zh-CN');
+        expect(i18n.resolvedLanguage).toBe('ml');
+        expect(document.documentElement.lang).toBe('ml');
+        expect(setAppLocale).toHaveBeenCalledWith('ml');
         expect(storage.has('i18nextLng')).toBe(false);
         expect(setItem).not.toHaveBeenCalled();
     });
 
-    it.each(['en', 'zh-CN', 'zh-TW', 'in', 'vi'] as const)('keeps an explicit %s over the system language', async preference => {
-        storage.set('folia_app_language', preference);
-        storage.set('i18nextLng', 'zh-TW');
+    it.each(['en', 'ml', 'in', 'vi'] as const)('keeps an explicit %s over the system language', async preference => {
+        storage.set('lyricx_app_language', preference);
+        storage.set('i18nextLng', 'ml');
         const { default: i18n, readStoredAppLanguagePreference } = await start();
         expect(readStoredAppLanguagePreference()).toBe(preference);
         expect(i18n.resolvedLanguage).toBe(preference);
@@ -63,8 +63,8 @@ describe('app language preference', () => {
     });
 
     it.each([
-        ['zh-HK', 'zh-TW'],
-        ['zh-Hant-TW', 'zh-TW'],
+        ['ml-IN', 'ml'],
+        ['ml', 'ml'],
         ['id-ID', 'in'],
         ['vi-VN', 'vi'],
         ['fr-FR', 'en'],
@@ -80,20 +80,20 @@ describe('app language preference', () => {
         const { default: i18n, applyAppLanguagePreference } = await start();
         await applyAppLanguagePreference('en');
         expect(i18n.resolvedLanguage).toBe('en');
-        expect(storage.get('folia_app_language')).toBe('en');
-        systemLanguage('zh-TW');
-        await expect(applyAppLanguagePreference('system')).resolves.toBe('zh-TW');
-        expect(i18n.resolvedLanguage).toBe('zh-TW');
-        expect(storage.get('folia_app_language')).toBe('system');
-        expect(setAppLocale).toHaveBeenLastCalledWith('zh-TW');
-        expect(setItem.mock.calls.map(([key]) => key)).toEqual(['folia_app_language', 'folia_app_language']);
+        expect(storage.get('lyricx_app_language')).toBe('en');
+        systemLanguage('vi-VN');
+        await expect(applyAppLanguagePreference('system')).resolves.toBe('vi');
+        expect(i18n.resolvedLanguage).toBe('vi');
+        expect(storage.get('lyricx_app_language')).toBe('system');
+        expect(setAppLocale).toHaveBeenLastCalledWith('vi');
+        expect(setItem.mock.calls.map(([key]) => key)).toEqual(['lyricx_app_language', 'lyricx_app_language']);
     });
 
     it('follows a changed system language on the next launch', async () => {
-        storage.set('folia_app_language', 'system');
-        expect((await start()).default.resolvedLanguage).toBe('zh-CN');
-        systemLanguage('zh-TW');
-        expect((await start()).default.resolvedLanguage).toBe('zh-TW');
+        storage.set('lyricx_app_language', 'system');
+        expect((await start()).default.resolvedLanguage).toBe('ml');
+        systemLanguage('vi-VN');
+        expect((await start()).default.resolvedLanguage).toBe('vi');
         expect(setItem).not.toHaveBeenCalled();
     });
 });

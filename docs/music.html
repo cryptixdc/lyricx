@@ -3,29 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Music — LYRICX</title>
-<meta name="description" content="Explore twelve curated English music collectibles in the LYRICX spatial 3D universe with official album artwork.">
+<title>Live Web Studio — LYRICX</title>
+<meta name="description" content="Test LYRICX's real-time WebAudio visualizer and synchronized LRC lyric engine directly in your browser. Drop your own local MP3/WAV and LRC files.">
 <meta name="application-name" content="LYRICX">
 <meta name="apple-mobile-web-app-title" content="LYRICX">
 <meta property="og:site_name" content="LYRICX">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Music — LYRICX">
-<meta property="og:description" content="Curated English music collectibles with official album artwork.">
+<meta property="og:title" content="Live Web Studio — LYRICX">
+<meta property="og:description" content="Try Retro CRT, Nebbia, Classic, and Orbital lyric visualizers live in your browser with local audio and LRC drop support.">
 <meta property="og:url" content="https://lyricxy.github.io/music.html">
-<meta property="og:image" content="https://lyricxy.github.io/favicon.png">
+<meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <link rel="canonical" href="https://lyricxy.github.io/music.html">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.png" type="image/png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "LYRICX",
-  "url": "https://lyricxy.github.io/"
-}
-</script>
-<script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=17">
+<script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -40,19 +32,16 @@
     <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html">HOME</a>
-      <a href="music.html" class="active" aria-current="page">MUSIC</a>
-      <a href="about.html">ABOUT</a>
+      <a href="music.html" class="active" aria-current="page">STUDIO</a>
+      <a href="about.html">VISUALIZERS</a>
       <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn" id="soundBtn" aria-label="Turn ambient sound on" title="Turn ambient sound on" aria-pressed="false">
-        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-      </button>
       <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-hairline primary btn-sm">GET APP ▶</a>
+      <a href="download.html" class="btn-hairline primary btn-sm">DOWNLOAD ▶</a>
       <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -60,49 +49,66 @@
 
 <main id="top">
   <section class="page-hero">
-    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Sector 01 · Archival Music Collection</p>
-    <h1>CURATED <span class="accent-gold">COLLECTIBLES.</span></h1>
-    <p class="page-sub">Twelve iconic English tracks presented in quiet hairline frames with official album artwork and direct YouTube Music destinations.</p>
-    <div class="page-meta"><span>12 TRACKS</span><span>ENGLISH ONLY</span><span>OFFICIAL ARTWORK</span></div>
+    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Interactive Sandbox // WebAudio AnalyserNode</p>
+    <h1>LIVE LYRIC <span class="accent-gold">STUDIO.</span></h1>
+    <p class="page-sub">Test LYRICX's real-time beat reactivity and LRC synchronization in the browser. Play the built-in synth stem or load your own audio &amp; <code>.lrc</code> files locally (zero uploads).</p>
+    <div class="page-meta"><span>100% CLIENT-SIDE</span><span>REAL FFT SPECTRUM</span><span>EDIT LRC LIVE</span></div>
   </section>
 
   <section class="section">
-    <div class="inventory" id="inventory"></div>
-    <div class="info-strip reveal">
-      <p><span class="prompt">&gt;</span> CLICK ANY COLLECTIBLE TO INSPECT IN THE FROSTED ARCHIVE MODAL OR OPEN ON YOUTUBE MUSIC.</p>
-      <p><span class="prompt">&gt;</span> CURATED ENGLISH CATALOG · AUTHENTIC COVER ARTWORK · ZERO CLUTTER.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="cta-band reveal" data-tilt data-tilt-strength="4">
-      <div>
-        <p class="eyebrow">Full Experience</p>
-        <h2>PLAY IT IN YOUR <span class="accent-gold">DIMENSION.</span></h2>
-        <p class="about-text">Download LYRICX v1.1.0 for Windows, macOS, Linux and Android, or try the desktop Spotify Visualizer edition.</p>
+    <div class="studio-stage">
+      <div class="studio-toolbar">
+        <div class="crt-palette-group" role="group" aria-label="Studio visualizer mode">
+          <button type="button" class="crt-chip active" data-studio-mode="crt">RETRO CRT</button>
+          <button type="button" class="crt-chip" data-studio-mode="nebbia">NEBBIA MIST</button>
+          <button type="button" class="crt-chip" data-studio-mode="classic">CLASSIC</button>
+          <button type="button" class="crt-chip" data-studio-mode="ring">ORBITAL</button>
+        </div>
+        <div class="crt-palette-group" role="group" aria-label="Studio phosphor palette">
+          <button type="button" class="crt-chip active" data-studio-pal="rgb">RGB</button>
+          <button type="button" class="crt-chip" data-studio-pal="green">P31 GREEN</button>
+          <button type="button" class="crt-chip" data-studio-pal="amber">AMBER</button>
+        </div>
+        <button type="button" class="btn-hairline primary btn-sm" id="studioPlayBtn">▶ PLAY LIVE DEMO SYNTH</button>
       </div>
-      <a href="download.html" class="btn-hairline primary">CHOOSE YOUR DIMENSION ▶</a>
+
+      <div class="crt-bezel">
+        <canvas id="studioCanvas" class="studio-canvas" aria-label="LYRICX Live Web Studio Visualizer Canvas"></canvas>
+      </div>
+
+      <div class="studio-io-grid">
+        <div class="studio-box">
+          <h3>LOCAL AUDIO &amp; LRC DROP</h3>
+          <p class="studio-hint" id="studioTrackLabel">Using built-in WebAudio demo synth (click Play above or load local files below).</p>
+          <div class="studio-file-row">
+            <label class="btn-hairline btn-sm">LOAD AUDIO (.MP3/.WAV/.FLAC)<input type="file" id="studioAudioInput" accept="audio/*" hidden></label>
+            <label class="btn-hairline cyan btn-sm">LOAD LYRICS (.LRC)<input type="file" id="studioLrcInput" accept=".lrc,.txt" hidden></label>
+          </div>
+        </div>
+        <div class="studio-box">
+          <h3>LIVE LRC TIMELINE EDITOR</h3>
+          <textarea id="studioLrcEditor" class="studio-textarea" rows="5" aria-label="Live LRC timeline editor"></textarea>
+        </div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <div>
-      <div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div>
-      <h2>“THE EXPERIENCE ENDS.<br><span class="accent-gold">THE MUSIC DOESN'T.”</span></h2>
-    </div>
+    <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“MUSIC IN MOTION.<br><span class="accent-gold">OPEN SOURCE BY DESIGN.”</span></h2></div>
     <div class="footer-grid">
-      <div><h4>NAVIGATION</h4><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="about.html">ABOUT</a><a href="download.html">DOWNLOAD</a></div>
-      <div><h4>PORTALS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
+      <div><h4>SOFTWARE</h4><a href="index.html">HOME</a><a href="music.html">STUDIO</a><a href="about.html">VISUALIZERS</a><a href="download.html">DOWNLOAD</a></div>
+      <div><h4>PROJECT</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — ALL RIGHTS RESERVED.</span><span>DEVELOPED BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — AGPL-3.0 OPEN SOURCE.</span><span>BUILT BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=17"></script>
-<script src="scene3d.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="cursor.js?v=18"></script>
+<script src="scene3d.js?v=18"></script>
+<script src="app.js?v=18"></script>
+<script src="studio.js?v=18"></script>
 </body>
 </html>

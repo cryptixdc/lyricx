@@ -4286,6 +4286,29 @@ export default {
         "description": "登录后，自己创建的不公开歌单也能读取歌曲，并支持真正的分页加载。自建后端需要升级到 qq-music-api 3.1.2 或更新版本；旧后端会自动回退，读不到时会明确提示「不是公开歌单」，不再静默显示为空。"
       }
     },
+    "v1_1_0": {
+      "intro": "欢迎来到 1.1.0「Phosphor Update」：新增 Retro CRT 复古显像管歌词样式、Spotify Visualizer Edition 独立视效版、Android 队列与锁屏控制、内置马拉雅拉姆字体以及暗黑风格 Windows 安装程序。",
+      "retroCrt": {
+        "title": "新歌词样式：Retro CRT",
+        "description": "曲面荧光屏、动态扫描线、RGB 色差、广播录制时间码、逐字锁定吸附以及随音频瞬态触发的故障撕裂效果。"
+      },
+      "visualizerEdition": {
+        "title": "Spotify 视效独立版",
+        "description": "为 Spotify 桌面播放打造的独立无边框歌词视效窗口，配备系统托盘控制、完整样式参数调节与实时音频响应。"
+      },
+      "mobileQueue": {
+        "title": "Android 队列与媒体控制",
+        "description": "新增播放完成自动切歌、硬件返回键处理、锁屏媒体控制以及移动端 Retro CRT 同步歌词视图。"
+      },
+      "malayalamFonts": {
+        "title": "内置马拉雅拉姆字体",
+        "description": "字体选择器内置 Noto Sans Malayalam、Noto Serif Malayalam、Manjari 与 Baloo Chettan 2，支持离线与画布渲染。"
+      },
+      "installerDark": {
+        "title": "暗夜霓虹 Windows 安装程序",
+        "description": "欢迎页、安装模式、目录选择与进度页全部采用深色暗夜配色与荧光青点缀。"
+      }
+    },
     "v0_7_29": {
       "intro": "欢迎来到 1.0.0「LYRICX Update」：这是一次重大更新。私人 FM 有了自己的电台墙，新增歌词样式「隐喻」，还能一键检测这台电脑跑得动多高的画质。",
       "radioWall": {
@@ -5670,6 +5693,8 @@ export default {
   },
   "ponder": {
     "openPage": "思索当前页面",
+    "languageSwitchToEn": "将教程切换为英文",
+    "languageSwitchToMl": "将教程切换为马拉雅拉姆语",
     "componentsOnPage": "本页可单独思索的组件",
     "navigation": {
       "title": "思索 · 全部教程",
@@ -6984,6 +7009,8 @@ export default {
     "lyricStyles": "歌词样式",
     "backgrounds": "动态背景",
     "styleOptions": "样式选项",
+    "advancedSettings": "完整样式参数",
+    "resetStyleDefaults": "恢复默认",
     "backgroundOptions": "背景选项",
     "textSize": "歌词字号",
     "language": "语言",

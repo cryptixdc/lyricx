@@ -204,9 +204,10 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
     .slice(0, 12)}`;
 
   const isVisualizerEdition = process.env.VITE_VISUALIZER_EDITION === 'true';
+  const isMobileEdition = process.env.VITE_MOBILE_EDITION === 'true';
 
   return {
-    base: process.env.ELECTRON === 'true' ? './' : '/',
+    base: process.env.ELECTRON === 'true' || isMobileEdition ? './' : '/',
     worker: {
       format: 'es'
     },
@@ -220,11 +221,14 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
       include: ['music-metadata'],
     },
     build: {
-      outDir: isVisualizerEdition ? 'dist-visualizer' : 'dist',
+      outDir: isVisualizerEdition ? 'dist-visualizer' : isMobileEdition ? 'dist-mobile' : 'dist',
+      emptyOutDir: isMobileEdition ? true : undefined,
       rollupOptions: {
         input: isVisualizerEdition
           ? { visualizer: 'visualizer-edition.html' }
-          : {
+          : isMobileEdition
+            ? { index: 'mobile-edition.html' }
+            : {
               main: 'index.html',
               stageClient: 'stage-client.html',
               modExport: 'mod-export.html',
@@ -283,7 +287,19 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
       icuFoliaDataPlugin(),
       nebbiaStrokesPlugin(),
       react(),
-      ...(isVisualizerEdition
+      ...(isMobileEdition
+        ? [{
+            name: 'lyricx-mobile-index-rename',
+            closeBundle() {
+              const emitted = path.resolve(__dirname, 'dist-mobile/mobile-edition.html');
+              const target = path.resolve(__dirname, 'dist-mobile/index.html');
+              if (fs.existsSync(emitted)) {
+                fs.renameSync(emitted, target);
+              }
+            },
+          }]
+        : []),
+      ...(isVisualizerEdition || isMobileEdition
         ? []
         : [VitePWA({
         registerType: 'autoUpdate',

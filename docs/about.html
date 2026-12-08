@@ -12,7 +12,7 @@
 <meta property="og:title" content="About — LYRICX">
 <meta property="og:description" content="Not just a website. A whole new frequency.">
 <meta property="og:url" content="https://lyricxy.github.io/about.html">
-<meta property="og:image" content="https://lyricxy.github.io/favicon.png">
+<meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <link rel="canonical" href="https://lyricxy.github.io/about.html">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.png" type="image/png">
@@ -25,7 +25,7 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -40,8 +40,8 @@
     <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html">HOME</a>
-      <a href="music.html">MUSIC</a>
-      <a href="about.html" class="active" aria-current="page">ABOUT</a>
+      <a href="music.html">STUDIO</a>
+      <a href="about.html" class="active" aria-current="page">VISUALIZERS</a>
       <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
@@ -76,7 +76,7 @@
       <div class="about-copy">
         <p class="eyebrow">Universe Blueprint</p>
         <h2>DESIGNED FOR <span class="accent-gold">IMMERSION.</span></h2>
-        <p class="about-text">Developed by <strong>Aaron</strong>, LYRICX pairs austere editorial typography with kinetic WebGL &amp; canvas shaders. From the full YouTube Music desktop and Android build (`v1.1.0`) to the standalone Spotify background Visualizer (`v1.1.0-visualizer`), every surface responds quietly to sound and light — now featuring the new <strong>Retro CRT</strong> broadcast monitor visualizer.</p>
+        <p class="about-text">Developed by <strong>Aaron</strong>, LYRICX pairs austere editorial typography with kinetic WebGL &amp; canvas shaders. From the full YouTube Music desktop and Android build (<code>v1.1.0</code>) to the standalone Spotify background Visualizer (<code>v1.1.0-visualizer</code>), every surface responds quietly to sound and light — now featuring the new <strong>Retro CRT</strong> broadcast monitor visualizer.</p>
         <div class="info-box">
           <p><span class="prompt">&gt;</span> MAIN EDITION : YOUTUBE MUSIC (WINDOWS · macOS · LINUX · ANDROID)</p>
           <p><span class="prompt">&gt;</span> VISUALIZER EDITION : SPOTIFY BACKGROUND SYNC (WINDOWS · macOS · LINUX)</p>
@@ -106,13 +106,57 @@
       <div class="rule-card reveal" data-tilt><span class="eyebrow">04 // OPEN SOURCE</span><h3>TRANSPARENT BUILDS</h3><p>Every Windows, macOS, Linux, and Android release builds cleanly on GitHub Actions under AGPL-3.0.</p></div>
     </div>
   </section>
+
+  <section class="section" id="visualizers">
+    <div class="section-head reveal">
+      <p class="eyebrow">Builtin Directory // 19 Styles + 6 Backgrounds</p>
+      <h2>ALL <span class="accent-gold">19 VISUALIZER ENGINES</span></h2>
+      <p>Filter the complete v1.1.0 engine lineup shared across Main Edition and Spotify Visualizer Edition.</p>
+    </div>
+    <div class="vis-filter-bar reveal" role="tablist" aria-label="Filter visualizers by rendering technique">
+      <button class="vis-filter-btn active" type="button" role="tab" aria-selected="true" data-vis-filter="all">ALL (19)</button>
+      <button class="vis-filter-btn" type="button" role="tab" aria-selected="false" data-vis-filter="shader">SHADER &amp; 3D (6)</button>
+      <button class="vis-filter-btn" type="button" role="tab" aria-selected="false" data-vis-filter="kinetic">KINETIC &amp; CRT (7)</button>
+      <button class="vis-filter-btn" type="button" role="tab" aria-selected="false" data-vis-filter="editorial">EDITORIAL (6)</button>
+    </div>
+    <div class="vis-matrix-grid reveal" id="visMatrixGrid">
+      <article class="vis-matrix-card is-new" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">19 // NEW IN 1.1.0</span><span class="vis-tag-new">RETRO CRT</span></div><h3>Retro CRT</h3><p>Curved phosphor tube optics, animated scanlines, RGB chromatic aberration, REC HUD &amp; audio glitch bursts.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">01 // DEFAULT</span></div><h3>Classic</h3><p>Balanced multi-line lyric stage with crisp word karaoke sweeps and translation rows.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">02 // THREE.JS</span></div><h3>Diorama</h3><p>3D spatial stage with depth parallax, spotlight beams, and beat-reactive ripples.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">03 // WEBGL</span></div><h3>Nebbia</h3><p>Custom fragment shader mist, caustic depth layers, and fluid atmospheric typography.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">04 // 121 SHOTS</span></div><h3>Tempera</h3><p>Editorial poster compositions with cut-out photography, strokes, and beat framing.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">05 // PHYSICS</span></div><h3>Metaphor</h3><p>Ink metaballs, halftone grids, physics line work, and annihilation collisions.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">06 // STAGE</span></div><h3>Cadenza</h3><p>Expressive vocal phrasing choreography with dynamic scale and timing emphasis.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">07 // ENSEMBLE</span></div><h3>Cappella</h3><p>Interactive floating badges, avatar tokens, and multi-track kinetic bounce.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">08 // ORNAMENT</span></div><h3>Claddagh</h3><p>Harmonic crest geometry and interlaced rings pulsing to low-end energy.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">09 // VAPOR</span></div><h3>Fume</h3><p>Rising smoked ribbons and glowing ember text over deep atmospheric contrast.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">10 // PARTICLES</span></div><h3>Hanabi</h3><p>Festive firework sparks and radial burst trails detonating on transient peaks.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">11 // CINEMA</span></div><h3>Lumiere</h3><p>Silver-screen projector cones, film gate flicker, and warm marquee type.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">12 // VIEWFINDER</span></div><h3>Machi</h3><p>Street camera viewfinder overlays, telemetry ticks, and neon frame markers.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">13 // CANVAS</span></div><h3>Monet</h3><p>Impressionist pigment washes extracted live from the active album artwork.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">14 // SCORE</span></div><h3>Partita</h3><p>Chamber music staves, measure accents, and classical typographic hierarchy.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">15 // CLOCKWORK</span></div><h3>Pendolo</h3><p>Precision mechanical escapement driven directly by drum-stem hit detection.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">16 // POETRY</span></div><h3>Sonnet</h3><p>Editorial broadsheet verse layout with restrained beat-synced kinetic highlights.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">17 // MINIMAL</span></div><h3>Still</h3><p>Pure distractor-free lyric focus with clean contrast and calm pacing.</p></article>
+      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">18 // ARCADE</span></div><h3>Tilt</h3><p>Angled perspective cards and energetic z-axis depth shifts per phrase.</p></article>
+    </div>
+    <div class="vis-bg-strip reveal">
+      <span class="eyebrow" style="margin:0">6 ANIMATED BACKGROUNDS :</span>
+      <span class="vis-bg-pill">Common</span>
+      <span class="vis-bg-pill">Latent</span>
+      <span class="vis-bg-pill">Monet</span>
+      <span class="vis-bg-pill">Nomand</span>
+      <span class="vis-bg-pill">Sora</span>
+      <span class="vis-bg-pill">Custom URL / Media</span>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
     <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“THE EXPERIENCE ENDS.<br><span class="accent-gold">THE MUSIC DOESN'T.”</span></h2></div>
     <div class="footer-grid">
-      <div><h4>NAVIGATION</h4><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="about.html">ABOUT</a><a href="download.html">DOWNLOAD</a></div>
+      <div><h4>SOFTWARE</h4><a href="index.html">HOME</a><a href="music.html">STUDIO</a><a href="about.html">VISUALIZERS</a><a href="download.html">DOWNLOAD</a></div>
       <div><h4>PORTALS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
@@ -120,8 +164,23 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=17"></script>
-<script src="scene3d.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="cursor.js?v=18"></script>
+<script src="scene3d.js?v=18"></script>
+<script src="app.js?v=18"></script>
+<script>
+document.querySelectorAll('[data-vis-filter]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var f=btn.getAttribute('data-vis-filter');
+    document.querySelectorAll('[data-vis-filter]').forEach(function(b){
+      var isActive=b===btn;
+      b.classList.toggle('active',isActive);
+      b.setAttribute('aria-selected',isActive?'true':'false');
+    });
+    document.querySelectorAll('#visMatrixGrid .vis-matrix-card').forEach(function(card){
+      card.hidden=f!=='all'&&card.getAttribute('data-vis-cat')!==f;
+    });
+  });
+});
+</script>
 </body>
 </html>

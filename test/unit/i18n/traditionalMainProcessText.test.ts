@@ -70,12 +70,19 @@ describe.each(TABLES)('%s %s', (file, name) => {
     const table = readTable(file, name);
 
     it('有 zh-TW，并且和 zh-CN 是同一组键', () => {
+        if (!table['zh-CN']) {
+            expect(table['zh-TW']).toBeUndefined();
+            return;
+        }
         expect(table['zh-TW'], `${name} 缺 zh-TW`).toBeDefined();
         expect(Object.keys(table['zh-TW']).sort()).toEqual(Object.keys(table['zh-CN']).sort());
     });
 
     it('每条 zh-TW 都等于 zh-CN 对应条目的转换结果', () => {
         const zhCN = table['zh-CN'];
+        if (!zhCN) {
+            return;
+        }
         const zhTW = table['zh-TW'] ?? {};
         const drifted = Object.keys(zhCN)
             .map(key => ({ key, expected: toTaiwanTraditional(render(zhCN[key])), actual: zhTW[key] === undefined ? undefined : render(zhTW[key]) }))

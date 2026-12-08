@@ -4293,6 +4293,29 @@ export default {
         "description": "Setelah masuk, playlist pribadi buatan Anda kini dapat memuat lagu dengan paging sungguhan. Backend yang di-host sendiri harus memakai qq-music-api 3.1.2 atau lebih baru; backend lama beralih otomatis, dan playlist yang tidak dapat dibaca kini menjelaskan bahwa playlist itu tidak publik, alih-alih tampil kosong tanpa keterangan."
       }
     },
+    "v1_1_0": {
+      "intro": "Selamat datang di 1.1.0, Phosphor Update—menghadirkan gaya lirik Retro CRT, Spotify Visualizer Edition, peningkatan antrean seluler YouTube Music, font Malayalam bawaan, dan penginstal Windows gelap.",
+      "retroCrt": {
+        "title": "Gaya lirik baru: Retro CRT",
+        "description": "Kaca monitor fosfor melengkung dengan scanline, aberasi kromatik, kode waktu REC siaran, snap kata kinetik, dan efek glitch reaktif audio."
+      },
+      "visualizerEdition": {
+        "title": "Spotify Visualizer Edition",
+        "description": "Jendela visualisator lirik mandiri tanpa bingkai untuk Spotify desktop dengan kontrol baki sistem dan pengaturan gaya lengkap."
+      },
+      "mobileQueue": {
+        "title": "Antrean Android & kontrol media",
+        "description": "Lanjut otomatis ke lagu berikutnya, navigasi tombol kembali, kontrol layar kunci media session, dan tampilan lirik Retro CRT di ponsel."
+      },
+      "malayalamFonts": {
+        "title": "Tipografi Malayalam bawaan",
+        "description": "Noto Sans Malayalam, Noto Serif Malayalam, Manjari, dan Baloo Chettan 2 tersedia langsung di pemilih font untuk rendering kanvas."
+      },
+      "installerDark": {
+        "title": "Penginstal Windows Obsidian Glass",
+        "description": "Seluruh halaman pengaturan NSIS bertema gelap dengan aksen fosfor neon pada layar sambutan, mode, direktori, dan progres."
+      }
+    },
     "v0_7_29": {
       "intro": "Selamat datang di 1.0.0, LYRICX Update—sebuah pembaruan besar. FM Pribadi kini punya dinding radio sendiri, ada gaya lirik baru bernama Metaphor, dan pemeriksaan performa memberi tahu seberapa tinggi kualitas visual yang sanggup dijalankan komputer ini.",
       "radioWall": {
@@ -5677,6 +5700,8 @@ export default {
   },
   "ponder": {
     "openPage": "Ponder halaman ini",
+    "languageSwitchToEn": "Beralih ke panduan Bahasa Inggris",
+    "languageSwitchToMl": "Beralih ke panduan Malayalam",
     "componentsOnPage": "Komponen dengan Ponder sendiri",
     "navigation": {
       "title": "Ponder \u00b7 Semua tutorial",
@@ -6991,6 +7016,8 @@ export default {
     "lyricStyles": "Gaya lirik",
     "backgrounds": "Latar animasi",
     "styleOptions": "Opsi gaya",
+    "advancedSettings": "Pengaturan gaya lengkap",
+    "resetStyleDefaults": "Atur ulang bawaan",
     "backgroundOptions": "Opsi latar",
     "textSize": "Ukuran lirik",
     "language": "Bahasa",

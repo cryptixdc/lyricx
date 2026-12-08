@@ -12,21 +12,22 @@ const ROOT = path.resolve(__dirname, '../../../..');
 const read = (file: string) => readFileSync(path.join(ROOT, file), 'utf8');
 
 /** providerRegistry.ts 里登记的平台 id（`registerOnlineMusicProvider(neteaseProvider)` → netease）。 */
-const registeredIds = () => [...read('src/services/onlineMusic/providerRegistry.ts').matchAll(/^registerOnlineMusicProvider\((\w+)Provider\);/gm)]
+const rawRegisteredIds = () => [...read('src/services/onlineMusic/providerRegistry.ts').matchAll(/^\s*registerOnlineMusicProvider\((\w+)Provider\);/gm)]
     .map(match => match[1]);
 
 /** omniArchitecture 的 forbiddenImport 里代表一个平台的写法：它的 Transport；网易云没有 Transport，是 netease/netease。 */
 const transportSpelling = (id: string) => (id === 'netease' ? 'onlineMusic\\/netease\\/netease' : `${id}Transport`);
 
 describe('D122 every registered platform is registered everywhere', () => {
-    const ids = registeredIds();
+    const rawIds = rawRegisteredIds();
+    const ids = [...new Set(rawIds)];
 
     it('reads the registered platforms, so the pattern still matches something', () => {
         expect(ids).toContain('netease');
         expect(ids.length).toBeGreaterThan(5);
-        // 每一处注册都按这个写法认得出：改成条件注册、缩进或别的写法，这里先失败，而不是悄悄少查一个平台
+        // 每一处注册都按这个写法认得出：改成条件注册或别的写法，这里先失败，而不是悄悄少查一个平台
         const calls = read('src/services/onlineMusic/providerRegistry.ts').match(/(?<!function )\bregisterOnlineMusicProvider\(/g) ?? [];
-        expect(ids.length, 'D122：providerRegistry.ts 里有认不出的注册写法').toBe(calls.length);
+        expect(rawIds.length, 'D122：providerRegistry.ts 里有认不出的注册写法').toBe(calls.length);
     });
 
     it('names each platform in the architecture tests and UPSTREAMS.md', () => {

@@ -9,11 +9,16 @@ import { describe, expect, it } from 'vitest';
 // changed the level. Read from App.tsx: App cannot be mounted in a unit test.
 
 const app = fs.readFileSync(path.resolve(__dirname, '../../../src/App.tsx'), 'utf8');
-const start = app.indexOf('const handlePreviewVolume = useCallback(');
-const preview = app.slice(start, app.indexOf('\n    }, [', start) + 40);
+const controller = fs.readFileSync(
+    path.resolve(__dirname, '../../../src/components/app/audio/useOutputGainController.ts'),
+    'utf8',
+);
+const start = controller.indexOf('const handlePreviewVolume = useCallback(');
+const preview = controller.slice(start, controller.indexOf('\n    }, [', start) + 120);
 
 describe('App handlePreviewVolume on the HiFi route', () => {
-    it('is found', () => {
+    it('is wired from App.tsx and found in useOutputGainController', () => {
+        expect(app).toMatch(/useOutputGainController\(/);
         expect(start).toBeGreaterThan(-1);
     });
 
@@ -26,11 +31,11 @@ describe('App handlePreviewVolume on the HiFi route', () => {
     });
 
     it('reads the mute it was built with', () => {
-        expect(preview).toMatch(/\}, \[isMuted, syncOutputGain\]\);/);
+        expect(preview).toMatch(/\}, \[[^\]]*\bisMuted\b[^\]]*\bsyncOutputGain\b[^\]]*\]\);/);
     });
 
     it('imports what it calls', () => {
-        expect(app).toMatch(/import \{ hifiEngine \} from '\.\/services\/hifi\/hifiEngine';/);
-        expect(app).toMatch(/import \{ selectHifiEngineConfig, useHifiSettingsStore \} from '\.\/stores\/useHifiSettingsStore';/);
+        expect(controller).toMatch(/import \{ hifiEngine \} from '\.\.\/\.\.\/\.\.\/services\/hifi\/hifiEngine';/);
+        expect(controller).toMatch(/import \{ selectHifiEngineConfig, useHifiSettingsStore \} from '\.\.\/\.\.\/\.\.\/stores\/useHifiSettingsStore';/);
     });
 });

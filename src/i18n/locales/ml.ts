@@ -1470,6 +1470,8 @@ export default {
         "lyricStyles": "വരികളുടെ ശൈലികൾ",
         "backgrounds": "ആനിമേറ്റഡ് പശ്ചാത്തലങ്ങൾ",
         "styleOptions": "ശൈലി ക്രമീകരണങ്ങൾ",
+        "advancedSettings": "പൂർണ്ണ ശൈലി ക്രമീകരണങ്ങൾ",
+        "resetStyleDefaults": "സ്ഥിരസ്ഥിതി പുനഃസജ്ജമാക്കുക",
         "backgroundOptions": "പശ്ചാത്തല ക്രമീകരണങ്ങൾ",
         "textSize": "വരിയുടെ വലിപ്പം",
         "language": "ഭാഷ",
@@ -1493,5 +1495,31 @@ export default {
         "lyricsLookupError": "വരികൾ തിരയുന്നതിൽ പിശക്",
         "loopbackMode": "ലൂപ്പ്ബാക്ക് ഓഡിയോ",
         "timingMode": "പ്ലേബാക്ക് സിങ്ക്"
+    },
+    "releaseNotes": {
+        ...en.releaseNotes,
+        "v1_1_0": {
+            "intro": "1.1.0 'Phosphor Update'-ലേക്ക് സ്വാഗതം—Retro CRT വരികൾ, Spotify Visualizer Edition, YouTube Music മൊബൈൽ മെച്ചപ്പെടുത്തലുകൾ, മലയാളം ഫോണ്ടുകൾ, ഡാർക്ക് Windows ഇൻസ്റ്റാളർ എന്നിവ.",
+            "retroCrt": {
+                "title": "പുതിയ വരി ശൈലി: Retro CRT",
+                "description": "കേർവ്ഡ് ഫോസ്ഫർ ഗ്ലാസ്, സ്കാൻലൈനുകൾ, RGB ക്രോമാറ്റിക് അബെറേഷൻ, REC ടൈംകോഡ്, ഓഡിയോ-റിയാക്ടീവ് ഗ്ലിച്ച് ഇഫക്റ്റുകൾ."
+            },
+            "visualizerEdition": {
+                "title": "Spotify Visualizer Edition",
+                "description": "Spotify ഡെസ്ക്ടോപ്പിനായി പ്രത്യേക ബോർഡർലെസ്സ് വിഷ്വലൈസർ വിൻഡോ, സിസ്റ്റം ട്രേ നിയന്ത്രണങ്ങൾ, മുഴുവൻ ശൈലി ക്രമീകരണങ്ങൾ."
+            },
+            "mobileQueue": {
+                "title": "Android ക്യൂ & മീഡിയ നിയന്ത്രണങ്ങൾ",
+                "description": "അടുത്ത ഗാനം സ്വയമേവ പ്ലേ ചെയ്യൽ, ബാക്ക് ബട്ടൺ പിന്തുണ, ലോക്ക്-സ്ക്രീൻ മീഡിയ നിയന്ത്രണങ്ങൾ, Retro CRT വരികൾ."
+            },
+            "malayalamFonts": {
+                "title": "മലയാളം ഫോണ്ടുകൾ",
+                "description": "Noto Sans Malayalam, Noto Serif Malayalam, Manjari, Baloo Chettan 2 എന്നിവ ഫോണ്ട് പിക്കറിൽ ഉൾപ്പെടുത്തി."
+            },
+            "installerDark": {
+                "title": "Obsidian Glass Windows ഇൻസ്റ്റാളർ",
+                "description": "ഇരുണ്ട തീമും നിയോൺ ആക്‌സന്റുകളും ഉള്ള NSIS സെറ്റപ്പ് പേജുകൾ."
+            }
+        }
     }
 };

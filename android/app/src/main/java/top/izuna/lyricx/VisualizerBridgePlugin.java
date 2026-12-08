@@ -23,23 +23,26 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
-/** Native bridge for the Spotify-driven visualizer edition: now-playing state and online lyrics. */
+/** Native bridge for active external media sessions, package sync filter, and LRCLIB lookup. */
 @CapacitorPlugin(name = "VisualizerBridge")
 public class VisualizerBridgePlugin extends Plugin {
     private static final String PREFS = "lyricx_visualizer";
     private static final String LAST_TRACK = "last_track";
+    private static final String SYNC_FILTER = "sync_filter";
     private static WeakReference<VisualizerBridgePlugin> instance = new WeakReference<>(null);
 
-    /** Called by the notification listener whenever Spotify's media session changes. */
-    static void publishTrack(JSObject track) {
+    /** Called by the notification listener whenever an external music session updates. */
+    static void publishTrack(Context context, JSObject track) {
         VisualizerBridgePlugin plugin = instance.get();
+        Context prefsCtx = context != null ? context.getApplicationContext() : (plugin != null ? plugin.getContext() : null);
+        if (prefsCtx != null) {
+            prefsCtx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString(LAST_TRACK, track.toString())
+                    .apply();
+        }
         if (plugin == null) return;
-        // Capacitor's listener maps live on the bridge thread; hop there before touching them.
-        plugin.execute(() -> {
-            SharedPreferences prefs = plugin.getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            prefs.edit().putString(LAST_TRACK, track.toString()).apply();
-            plugin.notifyListeners("nowPlaying", track, true);
-        });
+        plugin.execute(() -> plugin.notifyListeners("nowPlaying", track, true));
     }
 
     @Override
@@ -49,10 +52,19 @@ public class VisualizerBridgePlugin extends Plugin {
     }
 
     @PluginMethod
+    public void setAllowedPackages(PluginCall call) {
+        String packagesCsv = call.getString("packagesCsv", "all");
+        getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putString(SYNC_FILTER, packagesCsv)
+                .apply();
+        call.resolve();
+    }
+
+    @PluginMethod
     public void getNowPlaying(PluginCall call) {
         JSObject empty = new JSObject();
-        Context context = getContext();
-        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String raw = prefs.getString(LAST_TRACK, empty.toString());
         try {
             call.resolve(new JSObject(raw));
@@ -76,7 +88,6 @@ public class VisualizerBridgePlugin extends Plugin {
         call.resolve();
     }
 
-    /** LRCLIB lookup on every track change — this edition has no offline lyrics cache. */
     @PluginMethod
     public void fetchLyrics(final PluginCall call) {
         final String artist = call.getString("artist", "");
@@ -100,7 +111,7 @@ public class VisualizerBridgePlugin extends Plugin {
                 connection.setConnectTimeout(15000);
                 connection.setReadTimeout(15000);
                 connection.setRequestProperty("Accept", "application/json");
-                connection.setRequestProperty("User-Agent", "LYRICX-Visualizer/1.0.0");
+                connection.setRequestProperty("User-Agent", "LYRICX-Android/1.2.0");
                 int status = connection.getResponseCode();
                 InputStream stream = status >= 200 && status < 300 ? connection.getInputStream() : connection.getErrorStream();
                 StringBuilder text = new StringBuilder();
@@ -119,8 +130,6 @@ public class VisualizerBridgePlugin extends Plugin {
                 JSObject result = new JSObject();
                 result.put("syncedLyrics", body.optString("syncedLyrics", ""));
                 result.put("plainLyrics", body.optString("plainLyrics", ""));
-                result.put("title", body.optString("trackName", title));
-                result.put("artist", body.optString("artistName", artist));
                 call.resolve(result);
             } catch (Exception error) {
                 call.reject("lyrics lookup failed: " + error.getMessage());

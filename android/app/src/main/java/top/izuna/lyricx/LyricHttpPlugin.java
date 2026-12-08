@@ -36,6 +36,11 @@ public class LyricHttpPlugin extends Plugin {
             HttpURLConnection connection = null;
             try {
                 URL parsed = new URL(url);
+                String scheme = parsed.getProtocol();
+                if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                    call.reject("unsupported scheme");
+                    return;
+                }
                 connection = (HttpURLConnection) parsed.openConnection();
                 connection.setRequestMethod(method);
                 connection.setConnectTimeout(15000);
@@ -103,7 +108,13 @@ public class LyricHttpPlugin extends Plugin {
             return;
         }
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            Uri parsedUri = Uri.parse(url);
+            String scheme = parsedUri.getScheme();
+            if (!"https".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                call.reject("unsupported external url scheme");
+                return;
+            }
+            Intent intent = new Intent(Intent.ACTION_VIEW, parsedUri);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             getContext().startActivity(intent);
             call.resolve();

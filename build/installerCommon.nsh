@@ -23,7 +23,8 @@ LangString foliaInstallerInsideInstDir 1066 "Trình cài đặt đang nằm tron
   !define MUI_CUSTOMFUNCTION_GUIINIT foliaGuiInit
 
   !macro foliaStyleOuterFrame
-    ; Style the wizard header banner bar in synthwave obsidian & electric cyan
+    ; Style the wizard parent window & header banner bar in synthwave obsidian & electric cyan
+    SetCtlColors $HWNDPARENT "F3F7FF" "070416"
     GetDlgItem $R9 $HWNDPARENT 1034
     ${If} $R9 != 0
       SetCtlColors $R9 "070416" "070416"
@@ -36,6 +37,14 @@ LangString foliaInstallerInsideInstDir 1066 "Trình cài đặt đang nằm tron
     ${If} $R9 != 0
       SetCtlColors $R9 "CBD5E1" "transparent"
     ${EndIf}
+  !macroend
+
+  !macro customInstallMode
+    !define MUI_PAGE_CUSTOMFUNCTION_SHOW foliaInstallModeShow
+  !macroend
+
+  !macro customPageAfterChangeDir
+    !define MUI_PAGE_CUSTOMFUNCTION_SHOW foliaInstFilesShow
   !macroend
 
   !macro customWelcomePage
@@ -74,6 +83,33 @@ LangString foliaInstallerInsideInstDir 1066 "Trình cài đặt đang nằm tron
       SetCtlColors $mui.WelcomePage "F3F7FF" "070416"
       SetCtlColors $mui.WelcomePage.Title "00F5D4" "070416"
       SetCtlColors $mui.WelcomePage.Text "DCE6F7" "070416"
+    FunctionEnd
+
+    Function foliaInstallModeShow
+      !insertmacro foliaStyleOuterFrame
+      SetCtlColors $MultiUser.InstallModePage "F3F7FF" "070416"
+      SetCtlColors $MultiUser.InstallModePage.Text "DCE6F7" "070416"
+      SetCtlColors $RadioButtonLabel1 "CBD5E1" "070416"
+      System::Call 'uxtheme::SetWindowTheme(p $MultiUser.InstallModePage.AllUsers, w "", w "")'
+      SetCtlColors $MultiUser.InstallModePage.AllUsers "00F5D4" "070416"
+      System::Call 'uxtheme::SetWindowTheme(p $MultiUser.InstallModePage.CurrentUser, w "", w "")'
+      SetCtlColors $MultiUser.InstallModePage.CurrentUser "F3F7FF" "070416"
+    FunctionEnd
+
+    Function foliaInstFilesShow
+      !insertmacro foliaStyleOuterFrame
+      FindWindow $R8 "#32770" "" $HWNDPARENT
+      ${If} $R8 != 0
+        SetCtlColors $R8 "F3F7FF" "070416"
+        GetDlgItem $R9 $R8 1006
+        ${If} $R9 != 0
+          SetCtlColors $R9 "00F5D4" "070416"
+        ${EndIf}
+        GetDlgItem $R9 $R8 1027
+        ${If} $R9 != 0
+          SetCtlColors $R9 "F3F7FF" "070416"
+        ${EndIf}
+      ${EndIf}
     FunctionEnd
 
     Function foliaFinishShow

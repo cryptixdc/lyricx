@@ -1,4 +1,4 @@
-import { Atom, Gauge, Radio, Shuffle, Sparkles } from 'lucide-react';
+import { Disc3, Languages, Monitor, ShieldCheck, Smartphone } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 // src/components/modal/newFeaturesRelease.ts
@@ -18,13 +18,13 @@ type NewFeaturesRelease = {
 
 // Defines the current release's cards; their localized text lives under i18nKey in every locale.
 export const NEW_FEATURES_RELEASE: NewFeaturesRelease = {
-    i18nKey: 'releaseNotes.v0_7_29',
-    majorUpdate: { codename: 'Feynman' },
+    i18nKey: 'releaseNotes.v1_1_0',
+    majorUpdate: { codename: 'Phosphor' },
     features: [
-        { id: 'radioWall', icon: Radio },
-        { id: 'metaphor', icon: Atom },
-        { id: 'perfCheck', icon: Gauge },
-        { id: 'shuffleSearch', icon: Shuffle },
-        { id: 'moreDetails', icon: Sparkles },
+        { id: 'retroCrt', icon: Monitor },
+        { id: 'visualizerEdition', icon: Disc3 },
+        { id: 'mobileQueue', icon: Smartphone },
+        { id: 'malayalamFonts', icon: Languages },
+        { id: 'installerDark', icon: ShieldCheck },
     ],
 };

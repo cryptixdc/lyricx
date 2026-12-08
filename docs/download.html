@@ -12,7 +12,7 @@
 <meta property="og:title" content="Download — LYRICX">
 <meta property="og:description" content="Direct GitHub Release installers for LYRICX and LYRICX Visualizer, plus official OS portals.">
 <meta property="og:url" content="https://lyricxy.github.io/download.html">
-<meta property="og:image" content="https://lyricxy.github.io/favicon.png">
+<meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <link rel="canonical" href="https://lyricxy.github.io/download.html">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="alternate icon" href="favicon.png" type="image/png">
@@ -25,7 +25,7 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=17">
+<link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
 
@@ -40,8 +40,8 @@
     <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
       <a href="index.html">HOME</a>
-      <a href="music.html">MUSIC</a>
-      <a href="about.html">ABOUT</a>
+      <a href="music.html">STUDIO</a>
+      <a href="about.html">VISUALIZERS</a>
       <a href="download.html" class="active" aria-current="page">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
@@ -74,7 +74,7 @@
         <div class="crt-banner-meta">
           <span>RETRO CRT (crt)</span>
           <span>19 VISUALIZERS</span>
-          <span>ANDROID v1.1.0 (versionCode 3)</span>
+          <span>ANDROID v1.2.0 (versionCode 4)</span>
         </div>
       </div>
       <div class="crt-showcase-grid">
@@ -141,11 +141,14 @@
       </div>
 
       <div class="app-card android reveal" data-tilt data-os="android">
-        <div class="app-card-top"><img src="assets/os/android.svg" alt="Official Android logo"><span class="app-badge">v1.1.0</span></div>
+        <div class="app-card-top"><img src="assets/os/android.svg" alt="Official Android logo"><span class="app-badge">v1.2.0</span></div>
         <h3>ANDROID</h3>
-        <p>Android 8.0+ · Rebuilt &amp; fixed</p>
-        <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-android.apk" target="_blank" rel="noopener">DOWNLOAD .APK</a>
-        <span class="app-file">HTTPS bridge + live synced lyrics</span>
+        <p>Android 7.0+ (API 24+) · Lockscreen AOD API 27+</p>
+        <div class="btn-stack">
+          <a class="os-btn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.2.0-android/LYRICX-1.2.0-android.apk" target="_blank" rel="noopener">DOWNLOAD .APK</a>
+          <a class="os-btn alt" href="https://github.com/cryptixdc/lyricx/releases/download/v1.2.0-android/LYRICX-VIS-1.2.0-android.apk" target="_blank" rel="noopener">VISUALIZER .APK</a>
+        </div>
+        <span class="app-file">All 19 Visualizers · MediaSession · OLED AOD</span>
       </div>
     </div>
 
@@ -201,19 +204,26 @@
     </div>
   </section>
 
-  <!-- OFFICIAL OS PORTALS -->
-  <section class="section" id="systems">
+  <!-- EDITION COMPARISON TABLE -->
+  <section class="section" id="compare">
     <div class="section-head reveal">
-      <p class="eyebrow">Official Operating Systems</p>
-      <h2>CHOOSE YOUR <span class="accent-gold">DIMENSION.</span></h2>
-      <p>Every button below links directly to the authentic official operating-system download page.</p>
+      <p class="eyebrow">Feature Matrix</p>
+      <h2>COMPARE <span class="accent-gold">EDITIONS</span></h2>
+      <p>Every platform tailored cleanly without desktop bloat on mobile or missing visuals on desktop.</p>
     </div>
-
-    <div class="os-grid reveal">
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/windows.svg" alt="Windows"></div><h3>WINDOWS</h3><p>Windows 11</p><a class="dim-btn" href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank" rel="noopener">WINDOWS PORTAL ▶</a></div>
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/linux.svg" alt="Linux"></div><h3>LINUX</h3><p>Linux Kernel</p><a class="dim-btn" href="https://www.linux.org/pages/download/" target="_blank" rel="noopener">LINUX PORTAL ▶</a></div>
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/ubuntu.svg" alt="Ubuntu"></div><h3>UBUNTU</h3><p>Ubuntu Desktop</p><a class="dim-btn" href="https://ubuntu.com/download/desktop" target="_blank" rel="noopener">UBUNTU PORTAL ▶</a></div>
-      <div class="dim-card" data-tilt><div class="dim-logo-wrap"><img src="assets/os/apple.svg" alt="macOS"></div><h3>macOS</h3><p>macOS</p><a class="dim-btn" href="https://www.apple.com/macos/" target="_blank" rel="noopener">macOS PORTAL ▶</a></div>
+    <div class="compare-table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Capability</th><th>Desktop Main</th><th>Spotify Visualizer</th><th>Android + OLED AOD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>YouTube Music Playback</td><td>Native Desktop</td><td>Follows Spotify</td><td>Unified Mobile Queue</td></tr>
+          <tr><td>Local FLAC / MP3 Library</td><td>Yes + Hi-Fi / Automix</td><td>N/A (Companion)</td><td>Native MediaStore</td></tr>
+          <tr><td>19 Visualizers (Retro CRT)</td><td>All 19 + 6 Backgrounds</td><td>All 19 + 6 Backgrounds</td><td>Mobile WebGL2 &amp; Canvas</td></tr>
+          <tr><td>External Spotify / App Sync</td><td>Spotify + SMTC/MPRIS</td><td>Windows/macOS/Linux</td><td>Any Android Player</td></tr>
+          <tr><td>OLED Always-On Display</td><td>Live Wallpaper / OBS</td><td>Borderless / Tray</td><td>Pixel-Orbit + Proximity + DreamService</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -221,27 +231,27 @@
   <section class="section" id="android">
     <div class="android-panel reveal" data-tilt data-tilt-strength="3">
       <div class="android-copy">
-        <p class="eyebrow">Android Setup · YouTube Music</p>
-        <h2>LYRICX ON <span class="accent-gold">ANDROID.</span></h2>
-        <p class="about-text">A dedicated phone app, not a wrapped desktop window. It finds tracks on YouTube Music through a native HTTPS bridge, plays through the YouTube player with automatic fallback, shows live synced lyrics from LRCLIB, and supports EN / ML / ID / VI.</p>
+        <p class="eyebrow">Android Rebuild // MediaStore + NotificationSync + Hardware AOD</p>
+        <h2>LYRICX ON <span class="accent-gold">ANDROID &amp; AOD.</span></h2>
+        <p class="about-text">Completely rebuilt around Capacitor + Vite + Native Android hardware plugins: play local Hi-Fi tracks via <code>MediaStore</code> with foreground <code>MediaSession</code> controls, stream YouTube Music, or mirror Spotify/Apple Music/YTM onto a burn-in-safe OLED Always-On Display.</p>
         <ol class="steps">
-          <li><span>01</span><div><strong>DOWNLOAD THE APK</strong><p>Tap the Android download button above and grab the v1.1.0 APK.</p></div></li>
-          <li><span>02</span><div><strong>ALLOW THE INSTALL</strong><p>When Android asks, allow installs from your browser or file manager.</p></div></li>
-          <li><span>03</span><div><strong>OPEN AND PLAY</strong><p>Launch LYRICX, find a track on YouTube Music and follow live lyrics.</p></div></li>
+          <li><span>01</span><div><strong>INSTALL UNIFIED APK</strong><p>Download the v1.2.0+ APK and allow installs from your browser or file manager.</p></div></li>
+          <li><span>02</span><div><strong>OPEN AOD SETUP WIZARD</strong><p>In the app's AOD Setup tab, grant Lockscreen Stay-Awake, Notification Listener (for Spotify/YTM sync), and Proximity Pocket Guard.</p></div></li>
+          <li><span>03</span><div><strong>ENABLE SYSTEM SCREEN SAVER (OPTIONAL)</strong><p>Pick <em>LYRICX Ambient Lyrics</em> under Android Settings → Display → Screen Saver to activate OLED lyrics automatically when docked/charging.</p></div></li>
         </ol>
         <div class="note-warning">
-          <strong>HEADS UP:</strong> the APK is debug-signed, so Android may show “unsafe app blocked”. Tap <em>More details → Install anyway</em>. Android 8.0+ required.
+          <strong>HEADS UP:</strong> debug-signed APKs prompt Android Play Protect once — tap <em>More details → Install anyway</em>. Android 7.0+ (API 24+) required; Android 8.1+ (API 27+) unlocks lockscreen AOD flags.
         </div>
-        <a class="btn-hairline primary" href="https://github.com/cryptixdc/lyricx/releases/download/v1.1.0/LYRICX-1.1.0-android.apk" target="_blank" rel="noopener">DOWNLOAD ANDROID APK ▶</a>
+        <a class="btn-hairline primary" href="https://github.com/cryptixdc/lyricx/releases/download/v1.2.0-android/LYRICX-1.2.0-android.apk" target="_blank" rel="noopener">DOWNLOAD ANDROID APK (v1.2.0) ▶</a>
       </div>
       <div class="phone-frame" aria-hidden="true">
         <div class="phone-notch"></div>
-        <p class="phone-brand">LYRICX</p>
+        <p class="phone-brand">LYRICX AOD</p>
         <div class="phone-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="phone-track">BLINDING LIGHTS</p>
-        <p class="phone-artist">The Weeknd</p>
-        <span class="phone-chip">EN · ML · ID · VI</span>
-        <span class="phone-note">YOUTUBE MUSIC</span>
+        <p class="phone-track">OLED BURN-IN SAFE</p>
+        <p class="phone-artist">Pocket Guard · DreamService</p>
+        <span class="phone-chip">MEDIASTORE · YTM · SYNC</span>
+        <span class="phone-note">FOREGROUND MEDIASESSION</span>
       </div>
     </div>
   </section>
@@ -249,18 +259,18 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“THE EXPERIENCE ENDS.<br><span class="accent-gold">THE MUSIC DOESN'T.”</span></h2></div>
+    <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“MUSIC IN MOTION.<br><span class="accent-gold">OPEN SOURCE BY DESIGN.”</span></h2></div>
     <div class="footer-grid">
-      <div><h4>NAVIGATION</h4><a href="index.html">HOME</a><a href="music.html">MUSIC</a><a href="about.html">ABOUT</a><a href="download.html">DOWNLOAD</a></div>
+      <div><h4>SOFTWARE</h4><a href="index.html">HOME</a><a href="music.html">STUDIO</a><a href="about.html">VISUALIZERS</a><a href="download.html">DOWNLOAD</a></div>
       <div><h4>PORTALS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — ALL RIGHTS RESERVED.</span><span>DEVELOPED BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
+  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — AGPL-3.0 OPEN SOURCE.</span><span>DEVELOPED BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=17"></script>
-<script src="scene3d.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="cursor.js?v=18"></script>
+<script src="scene3d.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

@@ -19,4 +19,14 @@ contextBridge.exposeInMainWorld('visualizerBridge', {
         ipcRenderer.on('vis:status', listener);
         return () => ipcRenderer.removeListener('vis:status', listener);
     },
+    onCycleStyle: (callback) => {
+        const listener = (_event, delta) => callback(Number(delta) || 1);
+        ipcRenderer.on('vis:cycle-style', listener);
+        return () => ipcRenderer.removeListener('vis:cycle-style', listener);
+    },
+    onWindowState: (callback) => {
+        const listener = (_event, payload) => callback(payload);
+        ipcRenderer.on('vis:window-state', listener);
+        return () => ipcRenderer.removeListener('vis:window-state', listener);
+    },
 });

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../src/i18n/locales/en';
 import inLocale from '../../src/i18n/locales/in';
+import ml from '../../src/i18n/locales/ml';
+import vi from '../../src/i18n/locales/vi';
 import zhCN from '../../src/i18n/locales/zh-CN';
 import { NEW_FEATURES_RELEASE } from '../../src/components/modal/newFeaturesRelease';
 import { USER_GUIDE_AUTO_OPEN_VERSION } from '../../src/components/modal/userGuideContent';
@@ -8,7 +10,7 @@ import { USER_GUIDE_AUTO_OPEN_VERSION } from '../../src/components/modal/userGui
 // test/unit/newFeaturesRelease.test.ts
 // The release intro reads every card's text by key at render time; a key missing in one locale shows the raw key there.
 
-const LOCALES = { en, in: inLocale, 'zh-CN': zhCN } as Record<string, unknown>;
+const LOCALES = { en, in: inLocale, ml, vi, 'zh-CN': zhCN } as Record<string, unknown>;
 
 const lookup = (tree: unknown, path: string): unknown => path.split('.').reduce<unknown>(
     (node, segment) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[segment] : undefined),

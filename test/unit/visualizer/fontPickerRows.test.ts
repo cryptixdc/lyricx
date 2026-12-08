@@ -54,8 +54,15 @@ describe('the rows of the font picker', () => {
     it('keep the focus when the window draws again with a new handler, and when the chosen font changes', async () => {
         const first = vi.fn();
         await draw(null, first);
-        expect(rows().map(row => row.textContent)).toEqual(['AlphaAlpha', 'BetaBeta', 'GammaGamma']);
-        const beta = rows()[1];
+        expect(rows().slice(0, 4).map(row => row.textContent)).toEqual([
+            'Noto Sans Malayalamoptions.malayalamHintSans',
+            'Noto Serif Malayalamoptions.malayalamHintSerif',
+            'Manjarioptions.malayalamHintCalligraphic',
+            'Baloo Chettan 2options.malayalamHintRounded',
+        ]);
+        expect(rows().slice(-3).map(row => row.textContent)).toEqual(['AlphaAlpha', 'BetaBeta', 'GammaGamma']);
+        const beta = rows().find(row => row.textContent === 'BetaBeta')!;
+        expect(beta).toBeDefined();
         beta.focus();
         expect(document.activeElement).toBe(beta);
 
