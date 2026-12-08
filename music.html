@@ -3,78 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Web Studio — LYRICX v1.3.0 Interactive Visualizer</title>
-<meta name="description" content="Test the interactive LYRICX v1.3.0 WebAudio & Canvas engine directly in your browser. Upload MP3/WAV + LRC or run the live Fisheye TV demo synth.">
+<title>Tape Deck Studio — LYRICX v1.3.0 Live 2D WebAudio Visualizer</title>
+<meta name="description" content="Test the interactive 2D LYRICX v1.3.0 Retro Broadcast Tape Deck in Chrome or Safari. Upload local MP3/WAV + LRC or run the built-in synth.">
 <meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
-<link rel="canonical" href="https://lyricxy.github.io/music.html">
-<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="/styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="ambient-aura" aria-hidden="true"></div>
+<canvas id="retroBg" aria-hidden="true"></canvas>
+<div class="crt-grid-bg" aria-hidden="true"></div>
+<div class="crt-scanlines" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="/index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></a>
+    <a class="hud-brand" href="index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX // CRT</span></a>
     <div class="hud-links" id="hudLinks">
-      <a href="/index.html">HOME</a>
-      <a href="/music.html" class="active">STUDIO</a>
-      <a href="/about.html">VISUALIZERS</a>
-      <a href="/download.html">DOWNLOAD</a>
+      <a href="index.html">HOME</a>
+      <a href="music.html" class="active">TAPE DECK</a>
+      <a href="about.html">20 ENGINES</a>
+      <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle ambient synth" title="Ambient optic pad">
+      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle analog synth pad" title="Analog synth pad">
         <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
       </button>
-      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="/download.html" class="btn btn-primary btn-sm hud-cta-desktop">GET v1.3.0</a>
+      <a href="download.html" class="btn btn-primary btn-sm hud-cta-desktop">GET v1.3.0</a>
       <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="/index.html">Home — Overview</a>
-    <a href="/music.html">Live Web Studio</a>
-    <a href="/about.html">20 Visualizers &amp; Tech</a>
-    <a href="/download.html">Download v1.3.0 Installers &amp; APKs</a>
+    <a href="index.html">HOME // OVERVIEW</a>
+    <a href="music.html">TAPE DECK // LIVE STUDIO</a>
+    <a href="about.html">20 ENGINES &amp; TECH</a>
+    <a href="download.html">DOWNLOAD v1.3.0 BUILDS</a>
   </div>
 </header>
+
+<div class="ticker-bar" aria-hidden="true">
+  <div class="ticker-track">
+    <span>◆ TAPE DECK STUDIO // REAL WEBAUDIO FFT</span>
+    <span>◆ DROP LOCAL MP3 / WAV / FLAC + LRC</span>
+    <span>◆ ZERO SERVER UPLOADS</span>
+    <span>◆ FISHEYE TV · RETRO CRT · NEBBIA · CLASSIC · RING</span>
+    <span>◆ TAPE DECK STUDIO // REAL WEBAUDIO FFT</span>
+    <span>◆ DROP LOCAL MP3 / WAV / FLAC + LRC</span>
+    <span>◆ ZERO SERVER UPLOADS</span>
+    <span>◆ FISHEYE TV · RETRO CRT · NEBBIA · CLASSIC · RING</span>
+  </div>
+</div>
 
 <main id="top">
   <section class="page-hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Real WebAudio AnalyserNode + LRC Engine</span>
-      <h1>INTERACTIVE <span class="grad-text">WEB STUDIO.</span></h1>
-      <p class="page-sub">Preview our new <strong>Fisheye TV</strong> barrel optics, Retro CRT phosphor beam, Nebbia ink, Classic flow, and Ring spectrum live in Chrome or Safari. Upload any local track and LRC file to test realbeat-synced typography.</p>
+      <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> LIVE 2D WEBAUDIO DECK</span>
+      <h1>INTERACTIVE <span class="chroma-text">TAPE STUDIO.</span></h1>
+      <p class="page-sub">Preview <strong>Fisheye TV</strong>, <strong>Retro CRT</strong>, Nebbia, Classic, and Ring directly on a 2D analog deck. Drop your own audio track and timed LRC file inside Chrome or Safari.</p>
       <div class="page-meta">
-        <span>REAL FFT ANALYSER</span>
-        <span>LOCAL AUDIO + LRC</span>
-        <span>ZERO SERVER UPLOADS</span>
+        <span>REAL ANALYSERNODE FFT</span>
+        <span>LOCAL AUDIO + LRC PARSER</span>
+        <span>100% IN-BROWSER</span>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:12px;">
+  <section style="padding-top:10px;">
     <div class="wrap">
       <div class="studio-shell">
         <div class="studio-topbar">
           <div class="studio-styles" role="group" aria-label="Visualizer preset">
-            <button type="button" class="mini-pill active" data-studio-mode="fisheye">Fisheye TV</button>
-            <button type="button" class="mini-pill" data-studio-mode="crt">Retro CRT</button>
-            <button type="button" class="mini-pill" data-studio-mode="nebbia">Nebbia Ink</button>
-            <button type="button" class="mini-pill" data-studio-mode="classic">Classic Flow</button>
-            <button type="button" class="mini-pill" data-studio-mode="ring">Optic Ring</button>
+            <button type="button" class="ch-btn active" data-studio-mode="fisheye">Fisheye TV</button>
+            <button type="button" class="ch-btn" data-studio-mode="crt">Retro CRT</button>
+            <button type="button" class="ch-btn" data-studio-mode="nebbia">Nebbia Ink</button>
+            <button type="button" class="ch-btn" data-studio-mode="classic">Classic Flow</button>
+            <button type="button" class="ch-btn" data-studio-mode="ring">Optic Ring</button>
           </div>
-          <div class="studio-styles" role="group" aria-label="Optic palette">
-            <button type="button" class="mini-pill active" data-studio-pal="rgb">Prism RGB</button>
-            <button type="button" class="mini-pill" data-studio-pal="amber">Amber Studio</button>
-            <button type="button" class="mini-pill" data-studio-pal="phosphor">Mint Phosphor</button>
+          <div class="studio-styles" role="group" aria-label="Palette preset">
+            <button type="button" class="ch-btn active" data-studio-pal="rgb">Prism RGB</button>
+            <button type="button" class="ch-btn" data-studio-pal="amber">Amber Studio</button>
+            <button type="button" class="ch-btn" data-studio-pal="phosphor">Mint Phosphor</button>
           </div>
         </div>
 
@@ -84,70 +97,53 @@
 
         <div class="studio-controls">
           <button type="button" class="btn btn-primary btn-sm" id="studioPlayBtn">▶ PLAY DEMO SYNTH</button>
-          <div style="font-family:var(--mono);font-size:12px;color:var(--muted)" id="studioTrackLabel">Built-in WebAudio Demo Synth · Ready</div>
-          <a href="/download.html" class="btn btn-sm">Get All 20 Styles on Desktop/Android</a>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--amber)" id="studioTrackLabel">BUILT-IN SYNTH DECK // READY</div>
+          <a href="download.html" class="btn btn-sm">GET ALL 20 ON DESKTOP / ANDROID</a>
         </div>
 
         <div class="studio-upload-bar">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
             <label class="btn btn-sm" style="cursor:pointer;">
-              <span>Load Local Audio (.mp3 / .wav / .flac)</span>
+              <span>LOAD AUDIO (.MP3 / .WAV / .FLAC)</span>
               <input id="studioAudioInput" type="file" accept="audio/*" style="display:none">
             </label>
             <label class="btn btn-sm" style="cursor:pointer;">
-              <span>Load Timed Lyrics (.lrc)</span>
+              <span>LOAD LYRICS (.LRC)</span>
               <input id="studioLrcInput" type="file" accept=".lrc,.txt" style="display:none">
             </label>
           </div>
-          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">Files process 100% locally inside browser memory</span>
+          <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
         </div>
 
         <div style="margin-top:14px;">
-          <label for="studioLrcEditor" style="display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:6px;">LIVE LRC EDITOR (EDIT TIMESTAMPS OR PASTE LYRICS)</label>
-          <textarea id="studioLrcEditor" rows="5" style="width:100%;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid var(--line);padding:12px;color:var(--ink);font-family:var(--mono);font-size:12.5px;resize:vertical;"></textarea>
+          <label for="studioLrcEditor" style="display:block;font-family:var(--mono);font-size:11px;color:var(--amber);margin-bottom:6px;">LIVE LRC EDITOR (EDIT TIMESTAMPS OR PASTE LYRICS)</label>
+          <textarea id="studioLrcEditor" rows="5" style="width:100%;border:2px solid var(--line);background:var(--bg-inset);padding:12px;color:var(--ink);font-family:var(--mono);font-size:12.5px;resize:vertical;"></textarea>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURED FULL CAPTURE STRIP -->
   <section>
     <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Desktop &amp; Mobile Reference Renders</span>
-        <h2>Native Engine <span class="grad-text">Motion Captures.</span></h2>
-        <p>Full WebGL2 shader fidelity in the Windows, macOS, Linux &amp; Android v1.3.0 releases.</p>
+      <div class="sec-head reveal">
+        <span class="osd-pill">REFERENCE MONITOR STILLS</span>
+        <h2>CAPTURED ENGINE <span class="chroma-text">FRAMES.</span></h2>
       </div>
-      <div class="reel-grid">
-        <article class="reel-card">
-          <div class="reel-media">
-            <span class="reel-badge">FISHEYE TV · CH-07</span>
-            <img src="/assets/fisheye-preview.png" alt="Fisheye TV curved convex lyric stage capture">
-          </div>
-          <div class="reel-body">
-            <h3>Fisheye Convex Shader</h3>
-            <p>Full barrel UV warping with chroma edge falloff and perimeter VU spectrum bars.</p>
-          </div>
+      <div class="deck-grid">
+        <article class="tape-card reveal">
+          <div class="tape-head"><span>FISHEYE TV // CH-07</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
+          <div class="tape-screen"><img src="assets/fisheye-preview.png" alt="Fisheye TV curved convex output"></div>
+          <div class="tape-body"><h3>Fisheye Barrel Lens</h3><p>Convex glass curvature with RGB aberration halo and curved spectrum meters.</p></div>
         </article>
-        <article class="reel-card">
-          <div class="reel-media">
-            <span class="reel-badge">RETRO CRT · CH-04</span>
-            <img src="/assets/crt-preview.png" alt="Retro CRT phosphor lyric stage capture">
-          </div>
-          <div class="reel-body">
-            <h3>Trinitron CRT Engine</h3>
-            <p>Scanline halation and phosphor glow synced precisely to kick &amp; vocal onset.</p>
-          </div>
+        <article class="tape-card reveal">
+          <div class="tape-head"><span>RETRO CRT // CH-04</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
+          <div class="tape-screen"><img src="assets/crt-preview.png" alt="Retro CRT output"></div>
+          <div class="tape-body"><h3>Aperture-Grille CRT</h3><p>Authentic RGB triad phosphor lattice synchronized to kick and snare onsets.</p></div>
         </article>
-        <article class="reel-card">
-          <div class="reel-media portrait-fit">
-            <span class="reel-badge">ANDROID v1.3.0 STAGE</span>
-            <img src="/assets/mobile-stage.png" alt="Android mobile stage running Fisheye Midnight">
-          </div>
-          <div class="reel-body">
-            <h3>Android Pocket Stage</h3>
-            <p>Full-screen GPU stage running natively inside Android WebView + Media3 session.</p>
-          </div>
+        <article class="tape-card reveal">
+          <div class="tape-head"><span>ANDROID // BUILD 6</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
+          <div class="tape-screen portrait"><img src="assets/mobile-stage.png" alt="Android pocket stage running Fisheye Midnight"></div>
+          <div class="tape-body"><h3>Android Media3 Stage</h3><p>Full-screen GPU stage running natively inside Android WebView + MediaSession.</p></div>
         </article>
       </div>
     </div>
@@ -157,25 +153,25 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <div class="hud-brand"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></div>
-      <h2>“THE EXPERIENCE ENDS.<br><span class="grad-text">THE MUSIC DOESN'T.”</span></h2>
+      <div class="hud-brand"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX // CRT</span></div>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="chroma-text">THE MUSIC DOESN'T.”</span></h2>
     </div>
     <div class="footer-grid">
-      <div><h4>NAVIGATION</h4><a href="/index.html">Home Overview</a><a href="/music.html">Live Web Studio</a><a href="/about.html">20 Visualizers &amp; Specs</a><a href="/download.html">Download v1.3.0</a></div>
-      <div><h4>PROJECT &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GitHub Repository ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">Release v1.3.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">Release v1.3.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">Support &amp; Issues ↗</a></div>
+      <div><h4>BROADCAST DECKS</h4><a href="index.html">HOME // WORKSTATION</a><a href="music.html">TAPE DECK // STUDIO</a><a href="about.html">20 ENGINES CATALOG</a><a href="download.html">DOWNLOAD v1.3.0</a></div>
+      <div><h4>GITHUB &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">RELEASE v1.3.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">RELEASE v1.3.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> LYRICX — OPEN SOURCE AUDIO ENGINE</span>
-    <span>DEVELOPED BY AARON · v1.3.0 FISHEYE UPDATE</span>
+    <span>DEVELOPED BY AARON · v1.3.0</span>
     <button type="button" class="back-top" id="backTop">▲ TOP</button>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/cursor.js?v=20"></script>
-<script src="/scene3d.js?v=20"></script>
-<script src="/studio.js?v=20"></script>
-<script src="/app.js?v=20"></script>
+<script src="cursor.js?v=21"></script>
+<script src="retroMotion.js?v=21"></script>
+<script src="studio.js?v=21"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
