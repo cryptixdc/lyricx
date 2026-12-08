@@ -3,93 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Web Studio — LYRICX</title>
-<meta name="description" content="Test LYRICX's real-time WebAudio visualizer and synchronized LRC lyric engine directly in your browser. Drop your own local MP3/WAV and LRC files.">
-<meta name="application-name" content="LYRICX">
-<meta name="apple-mobile-web-app-title" content="LYRICX">
-<meta property="og:site_name" content="LYRICX">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Live Web Studio — LYRICX">
-<meta property="og:description" content="Try Fisheye TV, Retro CRT, Nebbia, Classic, and Orbital lyric visualizers live in your browser with local audio and LRC drop support.">
-<meta property="og:url" content="https://lyricxy.github.io/music.html">
+<title>Live Web Studio — LYRICX v1.3.0 Interactive Visualizer</title>
+<meta name="description" content="Test the interactive LYRICX v1.3.0 WebAudio & Canvas engine directly in your browser. Upload MP3/WAV + LRC or run the live Fisheye TV demo synth.">
 <meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <link rel="canonical" href="https://lyricxy.github.io/music.html">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="alternate icon" href="favicon.png" type="image/png">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="/styles.css?v=20">
 </head>
 <body>
 
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain-veil" aria-hidden="true"></div>
-<div class="crt-scan-veil" aria-hidden="true"></div>
-<div class="crt-vignette" aria-hidden="true"></div>
+<div class="ambient-aura" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
+    <a class="hud-brand" href="/index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
-      <a href="index.html">HOME</a>
-      <a href="music.html" class="active" aria-current="page">STUDIO</a>
-      <a href="about.html">VISUALIZERS</a>
-      <a href="download.html">DOWNLOAD</a>
+      <a href="/index.html">HOME</a>
+      <a href="/music.html" class="active">STUDIO</a>
+      <a href="/about.html">VISUALIZERS</a>
+      <a href="/download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle ambient synth" title="Ambient optic pad">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-hairline primary btn-sm">DOWNLOAD ▶</a>
-      <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="/download.html" class="btn btn-primary btn-sm hud-cta-desktop">GET v1.3.0</a>
+      <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="/index.html">Home — Overview</a>
+    <a href="/music.html">Live Web Studio</a>
+    <a href="/about.html">20 Visualizers &amp; Tech</a>
+    <a href="/download.html">Download v1.3.0 Installers &amp; APKs</a>
+  </div>
 </header>
 
 <main id="top">
   <section class="page-hero">
-    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Interactive Sandbox // WebAudio AnalyserNode</p>
-    <h1>LIVE LYRIC <span class="accent-gold">STUDIO.</span></h1>
-    <p class="page-sub">Test LYRICX's real-time beat reactivity and LRC synchronization in the browser. Play the built-in synth stem or load your own audio &amp; <code>.lrc</code> files locally (zero uploads).</p>
-    <div class="page-meta"><span>100% CLIENT-SIDE</span><span>REAL FFT SPECTRUM</span><span>EDIT LRC LIVE</span></div>
+    <div class="wrap">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Real WebAudio AnalyserNode + LRC Engine</span>
+      <h1>INTERACTIVE <span class="grad-text">WEB STUDIO.</span></h1>
+      <p class="page-sub">Preview our new <strong>Fisheye TV</strong> barrel optics, Retro CRT phosphor beam, Nebbia ink, Classic flow, and Ring spectrum live in Chrome or Safari. Upload any local track and LRC file to test realbeat-synced typography.</p>
+      <div class="page-meta">
+        <span>REAL FFT ANALYSER</span>
+        <span>LOCAL AUDIO + LRC</span>
+        <span>ZERO SERVER UPLOADS</span>
+      </div>
+    </div>
   </section>
 
-  <section class="section">
-    <div class="studio-stage">
-      <div class="studio-toolbar">
-        <div class="crt-palette-group" role="group" aria-label="Studio visualizer mode">
-          <button type="button" class="crt-chip active" data-studio-mode="fisheye">FISHEYE TV</button>
-          <button type="button" class="crt-chip" data-studio-mode="crt">RETRO CRT</button>
-          <button type="button" class="crt-chip" data-studio-mode="nebbia">NEBBIA MIST</button>
-          <button type="button" class="crt-chip" data-studio-mode="classic">CLASSIC</button>
-          <button type="button" class="crt-chip" data-studio-mode="ring">ORBITAL</button>
-        </div>
-        <div class="crt-palette-group" role="group" aria-label="Studio phosphor palette">
-          <button type="button" class="crt-chip active" data-studio-pal="rgb">RGB</button>
-          <button type="button" class="crt-chip" data-studio-pal="green">P31 GREEN</button>
-          <button type="button" class="crt-chip" data-studio-pal="amber">AMBER</button>
-        </div>
-        <button type="button" class="btn-hairline primary btn-sm" id="studioPlayBtn">▶ PLAY LIVE DEMO SYNTH</button>
-      </div>
-
-      <div class="crt-bezel">
-        <canvas id="studioCanvas" class="studio-canvas" aria-label="LYRICX Live Web Studio Visualizer Canvas"></canvas>
-      </div>
-
-      <div class="studio-io-grid">
-        <div class="studio-box">
-          <h3>LOCAL AUDIO &amp; LRC DROP</h3>
-          <p class="studio-hint" id="studioTrackLabel">Using built-in WebAudio demo synth (click Play above or load local files below).</p>
-          <div class="studio-file-row">
-            <label class="btn-hairline btn-sm">LOAD AUDIO (.MP3/.WAV/.FLAC)<input type="file" id="studioAudioInput" accept="audio/*" hidden></label>
-            <label class="btn-hairline cyan btn-sm">LOAD LYRICS (.LRC)<input type="file" id="studioLrcInput" accept=".lrc,.txt" hidden></label>
+  <section style="padding-top:12px;">
+    <div class="wrap">
+      <div class="studio-shell">
+        <div class="studio-topbar">
+          <div class="studio-styles" role="group" aria-label="Visualizer preset">
+            <button type="button" class="mini-pill active" data-studio-mode="fisheye">Fisheye TV</button>
+            <button type="button" class="mini-pill" data-studio-mode="crt">Retro CRT</button>
+            <button type="button" class="mini-pill" data-studio-mode="nebbia">Nebbia Ink</button>
+            <button type="button" class="mini-pill" data-studio-mode="classic">Classic Flow</button>
+            <button type="button" class="mini-pill" data-studio-mode="ring">Optic Ring</button>
+          </div>
+          <div class="studio-styles" role="group" aria-label="Optic palette">
+            <button type="button" class="mini-pill active" data-studio-pal="rgb">Prism RGB</button>
+            <button type="button" class="mini-pill" data-studio-pal="amber">Amber Studio</button>
+            <button type="button" class="mini-pill" data-studio-pal="phosphor">Mint Phosphor</button>
           </div>
         </div>
-        <div class="studio-box">
-          <h3>LIVE LRC TIMELINE EDITOR</h3>
-          <textarea id="studioLrcEditor" class="studio-textarea" rows="5" aria-label="Live LRC timeline editor"></textarea>
+
+        <div class="studio-stage">
+          <canvas id="studioCanvas" aria-label="Interactive LYRICX Live Studio Canvas"></canvas>
         </div>
+
+        <div class="studio-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="studioPlayBtn">▶ PLAY DEMO SYNTH</button>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--muted)" id="studioTrackLabel">Built-in WebAudio Demo Synth · Ready</div>
+          <a href="/download.html" class="btn btn-sm">Get All 20 Styles on Desktop/Android</a>
+        </div>
+
+        <div class="studio-upload-bar">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span>Load Local Audio (.mp3 / .wav / .flac)</span>
+              <input id="studioAudioInput" type="file" accept="audio/*" style="display:none">
+            </label>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              <span>Load Timed Lyrics (.lrc)</span>
+              <input id="studioLrcInput" type="file" accept=".lrc,.txt" style="display:none">
+            </label>
+          </div>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">Files process 100% locally inside browser memory</span>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label for="studioLrcEditor" style="display:block;font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:6px;">LIVE LRC EDITOR (EDIT TIMESTAMPS OR PASTE LYRICS)</label>
+          <textarea id="studioLrcEditor" rows="5" style="width:100%;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid var(--line);padding:12px;color:var(--ink);font-family:var(--mono);font-size:12.5px;resize:vertical;"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED FULL CAPTURE STRIP -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Desktop &amp; Mobile Reference Renders</span>
+        <h2>Native Engine <span class="grad-text">Motion Captures.</span></h2>
+        <p>Full WebGL2 shader fidelity in the Windows, macOS, Linux &amp; Android v1.3.0 releases.</p>
+      </div>
+      <div class="reel-grid">
+        <article class="reel-card">
+          <div class="reel-media">
+            <span class="reel-badge">FISHEYE TV · CH-07</span>
+            <img src="/assets/fisheye-preview.png" alt="Fisheye TV curved convex lyric stage capture">
+          </div>
+          <div class="reel-body">
+            <h3>Fisheye Convex Shader</h3>
+            <p>Full barrel UV warping with chroma edge falloff and perimeter VU spectrum bars.</p>
+          </div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media">
+            <span class="reel-badge">RETRO CRT · CH-04</span>
+            <img src="/assets/crt-preview.png" alt="Retro CRT phosphor lyric stage capture">
+          </div>
+          <div class="reel-body">
+            <h3>Trinitron CRT Engine</h3>
+            <p>Scanline halation and phosphor glow synced precisely to kick &amp; vocal onset.</p>
+          </div>
+        </article>
+        <article class="reel-card">
+          <div class="reel-media portrait-fit">
+            <span class="reel-badge">ANDROID v1.3.0 STAGE</span>
+            <img src="/assets/mobile-stage.png" alt="Android mobile stage running Fisheye Midnight">
+          </div>
+          <div class="reel-body">
+            <h3>Android Pocket Stage</h3>
+            <p>Full-screen GPU stage running natively inside Android WebView + Media3 session.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -97,19 +156,26 @@
 
 <footer class="footer">
   <div class="footer-inner">
-    <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“MUSIC IN MOTION.<br><span class="accent-gold">OPEN SOURCE BY DESIGN.”</span></h2></div>
+    <div>
+      <div class="hud-brand"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></div>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="grad-text">THE MUSIC DOESN'T.”</span></h2>
+    </div>
     <div class="footer-grid">
-      <div><h4>SOFTWARE</h4><a href="index.html">HOME</a><a href="music.html">STUDIO</a><a href="about.html">VISUALIZERS</a><a href="download.html">DOWNLOAD</a></div>
-      <div><h4>PROJECT</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
+      <div><h4>NAVIGATION</h4><a href="/index.html">Home Overview</a><a href="/music.html">Live Web Studio</a><a href="/about.html">20 Visualizers &amp; Specs</a><a href="/download.html">Download v1.3.0</a></div>
+      <div><h4>PROJECT &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GitHub Repository ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">Release v1.3.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">Release v1.3.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">Support &amp; Issues ↗</a></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — AGPL-3.0 OPEN SOURCE.</span><span>BUILT BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> LYRICX — OPEN SOURCE AUDIO ENGINE</span>
+    <span>DEVELOPED BY AARON · v1.3.0 FISHEYE UPDATE</span>
+    <button type="button" class="back-top" id="backTop">▲ TOP</button>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=18"></script>
-<script src="scene3d.js?v=18"></script>
-<script src="app.js?v=18"></script>
-<script src="studio.js?v=19"></script>
+<script src="/cursor.js?v=20"></script>
+<script src="/scene3d.js?v=20"></script>
+<script src="/studio.js?v=20"></script>
+<script src="/app.js?v=20"></script>
 </body>
 </html>
