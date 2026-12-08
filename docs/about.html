@@ -3,185 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — LYRICX</title>
-<meta name="description" content="About LYRICX: a spatial digital music universe where iconic English tracks meet architectural 3D visual experiences.">
-<meta name="application-name" content="LYRICX">
-<meta name="apple-mobile-web-app-title" content="LYRICX">
-<meta property="og:site_name" content="LYRICX">
-<meta property="og:type" content="website">
-<meta property="og:title" content="About — LYRICX">
-<meta property="og:description" content="Not just a website. A whole new frequency.">
-<meta property="og:url" content="https://lyricxy.github.io/about.html">
+<title>20 Visualizers & Architecture — LYRICX v1.3.0</title>
+<meta name="description" content="Explore all 20 GPU lyric visualizers and 6 procedural WebGL2 backgrounds in LYRICX v1.3.0 including Fisheye TV and Retro CRT.">
 <meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <link rel="canonical" href="https://lyricxy.github.io/about.html">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="alternate icon" href="favicon.png" type="image/png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "LYRICX",
-  "url": "https://lyricxy.github.io/"
-}
-</script>
-<script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(sessionStorage.getItem('lyricx-booted')==='1')document.documentElement.classList.add('booted');}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css?v=20">
 </head>
 <body>
 
 <canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain-veil" aria-hidden="true"></div>
-<div class="crt-scan-veil" aria-hidden="true"></div>
-<div class="crt-vignette" aria-hidden="true"></div>
+<div class="ambient-aura" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
 
 <header class="hud">
   <nav class="hud-inner" aria-label="Main navigation">
-    <a class="hud-brand" href="index.html"><span class="brand-box" aria-hidden="true">LX</span><span>LYRICX</span></a>
+    <a class="hud-brand" href="/index.html"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></a>
     <div class="hud-links" id="hudLinks">
-      <a href="index.html">HOME</a>
-      <a href="music.html">STUDIO</a>
-      <a href="about.html" class="active" aria-current="page">VISUALIZERS</a>
-      <a href="download.html">DOWNLOAD</a>
+      <a href="/index.html">HOME</a>
+      <a href="/music.html">STUDIO</a>
+      <a href="/about.html" class="active">VISUALIZERS</a>
+      <a href="/download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
-      <button class="icon-btn" id="soundBtn" aria-label="Turn ambient sound on" title="Turn ambient sound on" aria-pressed="false">
-        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <button class="icon-btn sound-btn" id="soundBtn" type="button" aria-label="Toggle ambient synth" title="Ambient optic pad">
+        <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
       </button>
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-hairline primary btn-sm">GET APP ▶</a>
-      <button class="hud-menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="/download.html" class="btn btn-primary btn-sm hud-cta-desktop">GET v1.3.0</a>
+      <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="/index.html">Home — Overview</a>
+    <a href="/music.html">Live Web Studio</a>
+    <a href="/about.html">20 Visualizers &amp; Tech</a>
+    <a href="/download.html">Download v1.3.0 Installers &amp; APKs</a>
+  </div>
 </header>
 
 <main id="top">
   <section class="page-hero">
-    <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Sector 02 · About LYRICX</p>
-    <h1>NOT JUST A WEBSITE.<br><span class="accent-gold">A WHOLE NEW FREQUENCY.</span></h1>
-    <p class="page-sub">“LYRICX is a spatial digital music universe where iconic English tracks meet restrained visual craft and real-time audio reactivity.”</p>
-    <div class="page-meta"><span>EST. 2026</span><span>20 VISUALIZERS</span><span>4 PLATFORMS</span><span>AGPL-3.0</span></div>
+    <div class="wrap">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Complete Engine Catalog · v1.3.0</span>
+      <h1>20 VISUALIZERS. <span class="grad-text">6 BACKGROUNDS.</span></h1>
+      <p class="page-sub">Every single stage shares the interpolated WebGL2 audio clock across Electron Desktop, Spotify Companion, and Android Media3.</p>
+      <div class="page-meta">
+        <span>20 SHADER &amp; TYPOGRAPHIC ENGINES</span>
+        <span>6 PROCEDURAL BACKDROPS</span>
+        <span>ZERO-LAG FRAME PACING</span>
+      </div>
+    </div>
   </section>
 
-  <section class="section">
-    <div class="about-panel reveal" data-tilt data-tilt-strength="4">
-      <div class="about-holo" aria-hidden="true">
-        <div class="orbital-ring"></div>
-        <div class="orbital-ring r2"></div>
-        <div class="holo-sphere">♫</div>
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow">Universe Blueprint</p>
-        <h2>DESIGNED FOR <span class="accent-gold">IMMERSION.</span></h2>
-        <p class="about-text">Developed by <strong>Aaron</strong>, LYRICX pairs austere editorial typography with kinetic WebGL &amp; canvas shaders. From the desktop YouTube Music build (<code>v1.3.0</code>) and standalone Spotify background Visualizer (<code>v1.3.0-visualizer</code>) to the Media3-powered Android app with OLED AOD (<code>v1.3.0</code>), every surface responds smoothly at 60fps — now featuring all 20 visualizers including <strong>Fisheye TV</strong> and <strong>Retro CRT</strong>.</p>
-        <div class="info-box">
-          <p><span class="prompt">&gt;</span> MAIN EDITION : YOUTUBE MUSIC (WINDOWS · macOS · LINUX · ANDROID)</p>
-          <p><span class="prompt">&gt;</span> VISUALIZER EDITION : SPOTIFY BACKGROUND SYNC (WINDOWS · macOS · LINUX)</p>
-          <p><span class="prompt">&gt;</span> VISUAL ENGINES : 20 VISUALIZERS (INC. FISHEYE TV &amp; RETRO CRT) + 6 ANIMATED BACKGROUNDS</p>
-          <p><span class="prompt">&gt;</span> LICENSE : OPEN SOURCE AGPL-3.0</p>
+  <!-- FEATURED VISUALIZER HARDWARE GALLERY -->
+  <section style="padding-top:10px;">
+    <div class="wrap">
+      <div class="showcase-split">
+        <div class="showcase-photo">
+          <img src="/assets/fisheye-preview.png" alt="Fisheye TV shader live output">
+        </div>
+        <div>
+          <span class="card-kicker">Headline Engine · v1.3.0</span>
+          <h3 style="margin:0 0 10px;font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);">Fisheye TV Convex Optics</h3>
+          <p style="margin:0 0 14px;color:var(--muted);">Models spherical glass curvature, subtle motion bounce on bass peaks, curved VU perimeter spectrum bars, and crisp CH-07 OSD edge telemetry.</p>
+          <ul class="check-list">
+            <li>Hardware barrel distortion with radial vignetting</li>
+            <li>Responsive safe-margin HUD across Ultrawide &amp; Phone</li>
+            <li>Pairs seamlessly with Common, Monet, or Sora backdrops</li>
+          </ul>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="about-stats reveal">
-      <div data-tilt><strong data-count="20" data-pad="2">20</strong><span class="eyebrow" style="margin:0">VISUALIZER STYLES</span></div>
-      <div data-tilt><strong data-count="12" data-pad="2">12</strong><span class="eyebrow" style="margin:0">ENGLISH TRACKS</span></div>
-      <div data-tilt><strong>v1.3.0</strong><span class="eyebrow" style="margin:0">UNIFIED RELEASE</span></div>
+  <!-- 20 VISUALIZER MATRIX -->
+  <section id="visualizers">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Filter By Rendering Family</span>
+        <h2>All 20 Shipped <span class="grad-text">Visualizers.</span></h2>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter visualizers">
+        <button type="button" class="mini-pill active" data-viz-filter="all">All 20</button>
+        <button type="button" class="mini-pill" data-viz-filter="optical">Optical &amp; Hardware (2)</button>
+        <button type="button" class="mini-pill" data-viz-filter="fluid">Painterly &amp; Fluid (6)</button>
+        <button type="button" class="mini-pill" data-viz-filter="kinetic">Kinetic &amp; 3D (6)</button>
+        <button type="button" class="mini-pill" data-viz-filter="editorial">Editorial &amp; Classic (6)</button>
+      </div>
+
+      <div class="viz-grid">
+        <article class="viz-tile featured" data-cat="optical"><span class="viz-tag">Optical · New v1.3.0</span><h4>Fisheye TV</h4><p>Barrel-lens broadcast CRT optics, beat bounce, curved VU arc.</p></article>
+        <article class="viz-tile featured" data-cat="optical"><span class="viz-tag">Optical · Display</span><h4>Retro CRT</h4><p>Aperture-grille RGB triad phosphor mask &amp; scanline halation.</p></article>
+
+        <article class="viz-tile" data-cat="fluid"><span class="viz-tag">Fluid · Ink</span><h4>Nebbia</h4><p>Calligraphic ink brush strokes timed per vocal syllable.</p></article>
+        <article class="viz-tile" data-cat="fluid"><span class="viz-tag">Fluid · Paint</span><h4>Monet</h4><p>Impressionist pigment washes blooming to stereo energy.</p></article>
+        <article class="viz-tile" data-cat="fluid"><span class="viz-tag">Fluid · Tempera</span><h4>Tempera</h4><p>Warm pigment texture and painterly lyric reveal transitions.</p></article>
+        <article class="viz-tile" data-cat="fluid"><span class="viz-tag">Fluid · Smoke</span><h4>Fume</h4><p>Curl-noise vapor ribbons reacting to low-end transients.</p></article>
+        <article class="viz-tile" data-cat="fluid"><span class="viz-tag">Fluid · Light</span><h4>Lumière</h4><p>Volumetric spotlight beams sweeping across dark stages.</p></article>
+        <article class="viz-tile" data-cat="fluid"><span class="viz-tag">Fluid · Pyro</span><h4>Hanabi</h4><p>Choreographed particle bursts synchronized with choruses.</p></article>
+
+        <article class="viz-tile" data-cat="kinetic"><span class="viz-tag">Kinetic · Stage</span><h4>Diorama</h4><p>Depth-layered 3D stage cutouts with camera parallax.</p></article>
+        <article class="viz-tile" data-cat="kinetic"><span class="viz-tag">Kinetic · Architectural</span><h4>Machi</h4><p>Nighttime geometric skyline synced to harmonic peaks.</p></article>
+        <article class="viz-tile" data-cat="kinetic"><span class="viz-tag">Kinetic · Motion</span><h4>Pendolo</h4><p>Harmonic pendulum swing driving verse rhythm cadence.</p></article>
+        <article class="viz-tile" data-cat="kinetic"><span class="viz-tag">Kinetic · Typographic</span><h4>Metaphor</h4><p>Expressive kinetic poster layouts with bold rhythm cuts.</p></article>
+        <article class="viz-tile" data-cat="kinetic"><span class="viz-tag">Kinetic · Gyro</span><h4>Tilt</h4><p>Gravity-reactive perspective lyric cards responding to energy.</p></article>
+        <article class="viz-tile" data-cat="kinetic"><span class="viz-tag">Kinetic · Motif</span><h4>Claddagh</h4><p>Symmetric radial ornament framing poetic dual verses.</p></article>
+
+        <article class="viz-tile" data-cat="editorial"><span class="viz-tag">Editorial · Core</span><h4>Classic</h4><p>High-legibility scrollable karaoke sheet with smooth spring physics.</p></article>
+        <article class="viz-tile" data-cat="editorial"><span class="viz-tag">Editorial · Verse</span><h4>Sonnet</h4><p>Literary book-page typography with soft atmospheric haze.</p></article>
+        <article class="viz-tile" data-cat="editorial"><span class="viz-tag">Editorial · Vocal</span><h4>Cappella</h4><p>Minimalist vocal-first stage built for pure voice clarity.</p></article>
+        <article class="viz-tile" data-cat="editorial"><span class="viz-tag">Editorial · Suite</span><h4>Cadenza</h4><p>Chamber music inspired typographic rhythm spacing.</p></article>
+        <article class="viz-tile" data-cat="editorial"><span class="viz-tag">Editorial · Classical</span><h4>Partita</h4><p>Baroque structural composition for instrumental &amp; lyrical tracks.</p></article>
+        <article class="viz-tile" data-cat="editorial"><span class="viz-tag">Editorial · Ambient</span><h4>Still</h4><p>Low-distraction gallery plate for late-night listening sessions.</p></article>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="section-head reveal">
-      <p class="eyebrow">Method &amp; Architecture</p>
-      <h2>THE PILLARS OF <span class="accent-gold">LYRICX</span></h2>
-      <p>Four core principles guide every edition and interface.</p>
-    </div>
-    <div class="rule-grid">
-      <div class="rule-card reveal" data-tilt><span class="eyebrow">01 // CURATED</span><h3>ENGLISH CLASSICS</h3><p>Twelve iconic English tracks presented with authentic official album artwork and zero clutter.</p></div>
-      <div class="rule-card reveal" data-tilt><span class="eyebrow">02 // KINETIC</span><h3>20 VISUAL ENGINES</h3><p>Switch effortlessly across Fisheye TV convex optics, Retro CRT phosphor tubes, 3D dioramas, shaders, ink metaballs, and editorial typography.</p></div>
-      <div class="rule-card reveal" data-tilt><span class="eyebrow">03 // LIVE SYNC</span><h3>BACKGROUND TRACKING</h3><p>Desktop Spotify tracking reads Windows SMTC, macOS AppleScript, and Linux MPRIS media sessions automatically.</p></div>
-      <div class="rule-card reveal" data-tilt><span class="eyebrow">04 // OPEN SOURCE</span><h3>TRANSPARENT BUILDS</h3><p>Every Windows, macOS, Linux, and Android release builds cleanly on GitHub Actions under AGPL-3.0.</p></div>
-    </div>
-  </section>
-
-  <section class="section" id="visualizers">
-    <div class="section-head reveal">
-      <p class="eyebrow">Builtin Directory // 20 Styles + 6 Backgrounds</p>
-      <h2>ALL <span class="accent-gold">20 VISUALIZER ENGINES</span></h2>
-      <p>Filter the complete v1.3.0 engine lineup shared across Main Edition, Spotify Visualizer Edition, and Android.</p>
-    </div>
-    <div class="vis-filter-bar reveal" role="tablist" aria-label="Filter visualizers by rendering technique">
-      <button class="vis-filter-btn active" type="button" role="tab" aria-selected="true" data-vis-filter="all">ALL (20)</button>
-      <button class="vis-filter-btn" type="button" role="tab" aria-selected="false" data-vis-filter="shader">SHADER &amp; 3D (6)</button>
-      <button class="vis-filter-btn" type="button" role="tab" aria-selected="false" data-vis-filter="kinetic">KINETIC &amp; CRT (8)</button>
-      <button class="vis-filter-btn" type="button" role="tab" aria-selected="false" data-vis-filter="editorial">EDITORIAL (6)</button>
-    </div>
-    <div class="vis-matrix-grid reveal" id="visMatrixGrid">
-      <article class="vis-matrix-card is-new" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">20 // NEW IN 1.3.0</span><span class="vis-tag-new">FISHEYE TV</span></div><h3>Fisheye TV</h3><p>Convex spherical fisheye glass lens, RGB edge split, curved 32-band VU bars, kinetic spring motion graphics &amp; CH-07 broadcast HUD.</p></article>
-      <article class="vis-matrix-card is-new" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">19 // RETRO CRT</span><span class="vis-tag-new">60 FPS OPT</span></div><h3>Retro CRT</h3><p>Curved phosphor tube optics, animated scanlines, RGB chromatic aberration, REC HUD &amp; audio glitch bursts (upgraded zero-lag shader).</p></article>
-      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">01 // DEFAULT</span></div><h3>Classic</h3><p>Balanced multi-line lyric stage with crisp word karaoke sweeps and translation rows.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">02 // THREE.JS</span></div><h3>Diorama</h3><p>3D spatial stage with depth parallax, spotlight beams, and beat-reactive ripples.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">03 // WEBGL</span></div><h3>Nebbia</h3><p>Custom fragment shader mist, caustic depth layers, and fluid atmospheric typography.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">04 // 121 SHOTS</span></div><h3>Tempera</h3><p>Editorial poster compositions with cut-out photography, strokes, and beat framing.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">05 // PHYSICS</span></div><h3>Metaphor</h3><p>Ink metaballs, halftone grids, physics line work, and annihilation collisions.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">06 // STAGE</span></div><h3>Cadenza</h3><p>Expressive vocal phrasing choreography with dynamic scale and timing emphasis.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">07 // ENSEMBLE</span></div><h3>Cappella</h3><p>Interactive floating badges, avatar tokens, and multi-track kinetic bounce.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">08 // ORNAMENT</span></div><h3>Claddagh</h3><p>Harmonic crest geometry and interlaced rings pulsing to low-end energy.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">09 // VAPOR</span></div><h3>Fume</h3><p>Rising smoked ribbons and glowing ember text over deep atmospheric contrast.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">10 // PARTICLES</span></div><h3>Hanabi</h3><p>Festive firework sparks and radial burst trails detonating on transient peaks.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">11 // CINEMA</span></div><h3>Lumiere</h3><p>Silver-screen projector cones, film gate flicker, and warm marquee type.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">12 // VIEWFINDER</span></div><h3>Machi</h3><p>Street camera viewfinder overlays, telemetry ticks, and neon frame markers.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="shader"><div class="vis-matrix-top"><span class="eyebrow">13 // CANVAS</span></div><h3>Monet</h3><p>Impressionist pigment washes extracted live from the active album artwork.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">14 // SCORE</span></div><h3>Partita</h3><p>Chamber music staves, measure accents, and classical typographic hierarchy.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">15 // CLOCKWORK</span></div><h3>Pendolo</h3><p>Precision mechanical escapement driven directly by drum-stem hit detection.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">16 // POETRY</span></div><h3>Sonnet</h3><p>Editorial broadsheet verse layout with restrained beat-synced kinetic highlights.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="editorial"><div class="vis-matrix-top"><span class="eyebrow">17 // MINIMAL</span></div><h3>Still</h3><p>Pure distractor-free lyric focus with clean contrast and calm pacing.</p></article>
-      <article class="vis-matrix-card" data-vis-cat="kinetic"><div class="vis-matrix-top"><span class="eyebrow">18 // ARCADE</span></div><h3>Tilt</h3><p>Angled perspective cards and energetic z-axis depth shifts per phrase.</p></article>
-    </div>
-    <div class="vis-bg-strip reveal">
-      <span class="eyebrow" style="margin:0">6 ANIMATED BACKGROUNDS :</span>
-      <span class="vis-bg-pill">Common</span>
-      <span class="vis-bg-pill">Latent</span>
-      <span class="vis-bg-pill">Monet</span>
-      <span class="vis-bg-pill">Nomand</span>
-      <span class="vis-bg-pill">Sora</span>
-      <span class="vis-bg-pill">Custom URL / Media</span>
+  <!-- 6 PROCEDURAL BACKGROUNDS -->
+  <section id="backgrounds">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Modular Canvas Backdrops</span>
+        <h2>6 Dynamic <span class="grad-text">Backgrounds.</span></h2>
+      </div>
+      <div class="grid-3">
+        <div class="glass-card"><span class="card-kicker">01 · Common</span><h3>Album Wash</h3><p>Dominant palette extraction blending artwork tones in real time.</p></div>
+        <div class="glass-card"><span class="card-kicker">02 · Latent</span><h3>Latent Field</h3><p>Slow organic ambient gradient morphing to RMS loudness.</p></div>
+        <div class="glass-card"><span class="card-kicker">03 · Monet</span><h3>Monet Canvas</h3><p>Painterly texture substrate shared across GPU shaders.</p></div>
+        <div class="glass-card"><span class="card-kicker">04 · Nomand</span><h3>Nomand Mist</h3><p>Deep atmospheric gradient haze built for high lyric contrast.</p></div>
+        <div class="glass-card"><span class="card-kicker">05 · Sora</span><h3>Sora Sky</h3><p>Luminous twilight horizon shifting naturally over album length.</p></div>
+        <div class="glass-card"><span class="card-kicker">06 · URL</span><h3>Custom Shader / Media</h3><p>Bind your own video, artwork image, or custom CSS stage backdrop.</p></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <div><div class="footer-brand"><span class="brand-box" aria-hidden="true">LX</span><span style="font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:.08em">LYRICX</span></div><h2>“THE EXPERIENCE ENDS.<br><span class="accent-gold">THE MUSIC DOESN'T.”</span></h2></div>
+    <div>
+      <div class="hud-brand"><span class="brand-mark" aria-hidden="true">LX</span><span>LYRICX</span></div>
+      <h2>“THE EXPERIENCE ENDS.<br><span class="grad-text">THE MUSIC DOESN'T.”</span></h2>
+    </div>
     <div class="footer-grid">
-      <div><h4>SOFTWARE</h4><a href="index.html">HOME</a><a href="music.html">STUDIO</a><a href="about.html">VISUALIZERS</a><a href="download.html">DOWNLOAD</a></div>
-      <div><h4>PORTALS</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases" target="_blank" rel="noopener">ALL RELEASES ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
+      <div><h4>NAVIGATION</h4><a href="/index.html">Home Overview</a><a href="/music.html">Live Web Studio</a><a href="/about.html">20 Visualizers &amp; Specs</a><a href="/download.html">Download v1.3.0</a></div>
+      <div><h4>PROJECT &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GitHub Repository ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0" target="_blank" rel="noopener">Release v1.3.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer" target="_blank" rel="noopener">Release v1.3.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">Support &amp; Issues ↗</a></div>
     </div>
   </div>
-  <div class="footer-bottom"><span>© <span id="year"></span> LYRICX — ALL RIGHTS RESERVED.</span><span>DEVELOPED BY <span class="accent-gold">AARON</span></span><button id="backTop">▲ BACK TO TOP</button></div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> LYRICX — OPEN SOURCE AUDIO ENGINE</span>
+    <span>DEVELOPED BY AARON · v1.3.0 FISHEYE UPDATE</span>
+    <button type="button" class="back-top" id="backTop">▲ TOP</button>
+  </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=18"></script>
-<script src="scene3d.js?v=18"></script>
-<script src="app.js?v=18"></script>
-<script>
-document.querySelectorAll('[data-vis-filter]').forEach(function(btn){
-  btn.addEventListener('click',function(){
-    var f=btn.getAttribute('data-vis-filter');
-    document.querySelectorAll('[data-vis-filter]').forEach(function(b){
-      var isActive=b===btn;
-      b.classList.toggle('active',isActive);
-      b.setAttribute('aria-selected',isActive?'true':'false');
-    });
-    document.querySelectorAll('#visMatrixGrid .vis-matrix-card').forEach(function(card){
-      card.hidden=f!=='all'&&card.getAttribute('data-vis-cat')!==f;
-    });
-  });
-});
-</script>
+<script src="/cursor.js?v=20"></script>
+<script src="/scene3d.js?v=20"></script>
+<script src="/studio.js?v=20"></script>
+<script src="/app.js?v=20"></script>
 </body>
 </html>

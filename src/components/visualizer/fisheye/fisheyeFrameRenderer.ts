@@ -270,8 +270,8 @@ const drawMotionGraphicsAndHud = (input: FisheyeFrameInput) => {
     if (!tuning.showChannelHud) return;
 
     // 2. Curved Bottom Spectrum Bars synced to live audio bands
-    const marginX = Math.max(24, width * 0.07);
-    const marginY = Math.max(22, height * 0.065);
+    const marginX = Math.max(44, width * 0.11);
+    const marginY = Math.max(36, height * 0.09);
     const spectrum = audioBands.spectrum?.get();
     const barCount = width < 480 ? 18 : 28;
     const bandW = Math.min(width * 0.72, 420);

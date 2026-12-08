@@ -56,7 +56,7 @@ interface CapPluginMap {
         seekTo?: (opts: { positionMs: number }) => Promise<void>;
         stopTrack?: () => Promise<void>;
         getPosition?: () => Promise<MobilePlaybackEvent>;
-        addListener?: (event: string, cb: (payload: unknown) => void) => Promise<{ remove: () => Promise<void> }>;
+        addListener?: (event: string, cb: (payload: unknown) => void) => PluginListenerHandle | Promise<PluginListenerHandle>;
     };
     AlwaysOnDisplay?: {
         enterAod?: (opts: { brightness: number; showOverLockscreen: boolean; pocketShield: boolean }) => Promise<void>;
@@ -66,17 +66,17 @@ interface CapPluginMap {
         openDreamSettings?: () => Promise<void>;
         getCapabilities?: () => Promise<Partial<NativeAodCapabilities>>;
         getBatteryState?: () => Promise<AodBatteryState>;
-        addListener?: (event: string, cb: (payload: unknown) => void) => Promise<{ remove: () => Promise<void> }>;
+        addListener?: (event: string, cb: (payload: unknown) => void) => PluginListenerHandle | Promise<PluginListenerHandle>;
     };
     VisualizerBridge?: {
         isListening?: () => Promise<{ value: boolean }>;
         requestPermission?: () => Promise<void>;
         getNowPlaying?: () => Promise<CompanionNowPlaying>;
         setAllowedPackages?: (opts: { packagesCsv: string }) => Promise<void>;
-        addListener?: (event: string, cb: (payload: CompanionNowPlaying) => void) => Promise<{ remove: () => Promise<void> }>;
+        addListener?: (event: string, cb: (payload: CompanionNowPlaying) => void) => PluginListenerHandle | Promise<PluginListenerHandle>;
     };
     App?: {
-        addListener?: (event: string, cb: () => void) => Promise<{ remove: () => Promise<void> }>;
+        addListener?: (event: string, cb: (payload: unknown) => void) => PluginListenerHandle | Promise<PluginListenerHandle>;
         exitApp?: () => Promise<void>;
     };
 }
@@ -130,6 +130,43 @@ export const openExternalUrl = async (url: string): Promise<void> => {
     window.open(url, '_blank', 'noopener,noreferrer');
 };
 
+export interface PluginListenerHandle {
+    remove: () => void | Promise<void>;
+}
+
+interface ListenablePlugin<T = unknown> {
+    addListener?: (event: string, cb: (payload: T) => void) => unknown;
+}
+
+/**
+ * Attaches a listener safely whether the underlying Capacitor bridge returns a Promise
+ * or a synchronous PluginListenerHandle (common on Android Capacitor.Plugins proxies).
+ */
+export const addPluginListener = <T = unknown>(
+    plugin: ListenablePlugin<T> | null | undefined,
+    event: string,
+    cb: (payload: T) => void,
+    onHandle: (handle: PluginListenerHandle) => void,
+    isDisposed?: () => boolean,
+): void => {
+    if (!plugin?.addListener) return;
+    try {
+        const res = plugin.addListener(event, cb);
+        void Promise.resolve(res as PluginListenerHandle | Promise<PluginListenerHandle> | undefined)
+            .then((handle) => {
+                if (!handle || typeof handle.remove !== 'function') return;
+                if (isDisposed?.()) {
+                    try { void handle.remove(); } catch { /* ignore */ }
+                } else {
+                    onHandle(handle);
+                }
+            })
+            .catch(() => {});
+    } catch {
+        // Ignore unavailable native listener bridges.
+    }
+};
+
 export const getMediaLibraryPlugin = () => getPlugins()?.MediaLibrary ?? null;
 export const getAodPlugin = () => getPlugins()?.AlwaysOnDisplay ?? null;
 export const getCompanionPlugin = () => getPlugins()?.VisualizerBridge ?? null;
@@ -140,40 +177,47 @@ export const readNativeCapabilities = async (): Promise<NativeAodCapabilities> =
     const media = getMediaLibraryPlugin();
     const companion = getCompanionPlugin();
     const [aodCaps, audioPerm, listenerPerm] = await Promise.all([
-        aod?.getCapabilities?.().catch(() => ({})) ?? Promise.resolve({}),
-        media?.hasAudioPermission?.().catch(() => ({ granted: false })) ?? Promise.resolve({ granted: false }),
-        companion?.isListening?.().catch(() => ({ value: false })) ?? Promise.resolve({ value: false }),
+        Promise.resolve(aod?.getCapabilities?.()).catch(() => ({})),
+        Promise.resolve(media?.hasAudioPermission?.()).catch(() => ({ granted: false })),
+        Promise.resolve(companion?.isListening?.()).catch(() => ({ value: false })),
     ]);
     return {
         available: Boolean(aod),
         canKeepScreenOn: Boolean(aod || (typeof navigator !== 'undefined' && 'wakeLock' in navigator)),
-        hasProximitySensor: Boolean((aodCaps as Partial<NativeAodCapabilities>).hasProximitySensor),
-        supportsDreamSettings: Boolean((aodCaps as Partial<NativeAodCapabilities>).supportsDreamSettings),
-        hasAudioPermission: Boolean(audioPerm.granted),
-        hasNotificationListener: Boolean(listenerPerm.value),
+        hasProximitySensor: Boolean((aodCaps as Partial<NativeAodCapabilities> | undefined)?.hasProximitySensor),
+        supportsDreamSettings: Boolean((aodCaps as Partial<NativeAodCapabilities> | undefined)?.supportsDreamSettings),
+        hasAudioPermission: Boolean((audioPerm as { granted?: boolean } | undefined)?.granted),
+        hasNotificationListener: Boolean((listenerPerm as { value?: boolean } | undefined)?.value),
     };
 };
 
 export const subscribeBatteryState = (onUpdate: (state: AodBatteryState) => void): (() => void) => {
     let disposed = false;
     const aod = getAodPlugin();
-    let nativeHandle: { remove: () => Promise<void> } | null = null;
+    let nativeHandle: PluginListenerHandle | null = null;
 
     if (aod?.getBatteryState) {
-        void aod.getBatteryState().then(state => {
-            if (!disposed && state) onUpdate(state);
-        }).catch(() => {});
+        try {
+            void Promise.resolve(aod.getBatteryState())
+                .then(state => {
+                    if (!disposed && state) onUpdate(state);
+                })
+                .catch(() => {});
+        } catch {
+            /* ignore */
+        }
     }
-    if (aod?.addListener) {
-        void aod.addListener('batteryChange', payload => {
+    addPluginListener(
+        aod,
+        'batteryChange',
+        (payload) => {
             if (!disposed && payload && typeof payload === 'object') {
                 onUpdate(payload as AodBatteryState);
             }
-        }).then(handle => {
-            if (disposed) void handle.remove();
-            else nativeHandle = handle;
-        }).catch(() => {});
-    }
+        },
+        (handle) => { nativeHandle = handle; },
+        () => disposed,
+    );
 
     // Web Battery Status API fallback when running in Chrome/desktop WebView
     const nav = typeof navigator !== 'undefined' ? (navigator as Navigator & {

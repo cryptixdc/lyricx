@@ -1,175 +1,137 @@
 <div align="center">
 
-<img src=".github/assets/release-ytm-banner.png" width="100%" alt="LYRICX — Digital Music Universe">
+<img src=".github/assets/release-ytm-banner.png" width="100%" alt="LYRICX v1.3.0 — Fisheye Update">
 
-<br><br>
+<br/>
 
-[![Website](https://img.shields.io/badge/Website-lyricxy.github.io-FF3CAC?style=for-the-badge)](https://lyricxy.github.io/) [![Desktop](https://img.shields.io/badge/Desktop-v1.3.0-8B5CF6?style=for-the-badge)](../../releases/tag/v1.3.0) [![Android](https://img.shields.io/badge/Android-v1.3.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)](../../releases/tag/v1.3.0) [![Spotify Visualizer](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](../../releases/tag/v1.3.0-visualizer) [![License](https://img.shields.io/badge/License-AGPL--3.0-5B21B6?style=for-the-badge)](LICENSE)
+[![Website](https://img.shields.io/badge/Website-lyricxy.github.io-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://lyricxy.github.io/)
+[![Release](https://img.shields.io/badge/Flagship%20Release-v1.3.0-FF3CAC?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0)
+[![Visualizer](https://img.shields.io/badge/Companion-v1.3.0--visualizer-4DFF91?style=for-the-badge&logo=spotify&logoColor=03050a)](https://github.com/cryptixdc/lyricx/releases/tag/v1.3.0-visualizer)
+[![Android](https://img.shields.io/badge/Android-v1.3.0%20APK-38BDF8?style=for-the-badge&logo=android&logoColor=white)](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-android.apk)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-94A3B8?style=for-the-badge)](LICENSE)
 
-<br>
+> **Spherical optics meet real-time music visualization.**  
+> 20 GPU-accelerated lyric stages · Hardware-convex **Fisheye TV** motion shader · **Android v1.3.0** Media3 & pure `#000000` OLED Always-On Display.
 
-> **"Where music meets another dimension — a desktop & Android music suite with 20 lyric visualizers (including Fisheye TV & Retro CRT), Media3 ExoPlayer Hi-Fi playback, native lockscreen controls, hardware OLED Always-On Display, and standalone Spotify companion edition."**
-
-<br>
-
-| [<img src="docs/assets/windows.svg" width="32" alt="Windows"><br>**Windows**<br><sub>`.exe` Installer</sub>](../../releases/download/v1.3.0/LYRICX-Setup-1.3.0.exe) | [<img src="docs/assets/apple.svg" width="34" alt="macOS"><br>**macOS**<br><sub>Apple Silicon & Intel `.dmg`</sub>](../../releases/tag/v1.3.0) | [<img src="docs/assets/linux.svg" width="34" alt="Linux"><br>**Linux**<br><sub>`AppImage` & `.deb`</sub>](../../releases/tag/v1.3.0) | [<img src="https://img.shields.io/badge/%20-3DDC84?style=for-the-badge&logo=android&logoColor=white" height="32" alt="Android"><br>**Android `v1.3.0`**<br><sub>`.apk` Download</sub>](../../releases/download/v1.3.0/LYRICX-1.3.0-android.apk) |
-|:---:|:---:|:---:|:---:|
-
-**[Download Desktop & Android (`v1.3.0`) →](../../releases/tag/v1.3.0)** · **[Download Spotify Visualizer (`v1.3.0-visualizer`) →](../../releases/tag/v1.3.0-visualizer)** · **[Visit Official Website →](https://lyricxy.github.io/)**
+[Live Web Studio](https://lyricxy.github.io/music.html) • [All 20 Visualizers](https://lyricxy.github.io/about.html) • [Downloads (Desktop & Android)](https://lyricxy.github.io/download.html)
 
 </div>
 
 ---
 
-## Three Editions, Built for How You Listen
+## Visual Engine Highlights (v1.3.0 — Fisheye Update)
 
-| Edition | Music Source | Supported Platforms | Direct Release |
-|---|---|---|---|
-| **LYRICX Desktop** | YouTube Music + Local FLAC/MP3 Hi-Fi | Windows, macOS, Linux | [Get `v1.3.0` →](../../releases/tag/v1.3.0) |
-| **LYRICX Android + OLED AOD** | Stream · Media3 Hi-Fi · Offline Studio Pack · External Sync | Android 7.0+ (Lockscreen AOD 8.1+) | [Get `v1.3.0` →](../../releases/tag/v1.3.0) |
-| **LYRICX Visualizer** | Spotify playing in the background (SMTC / AppleScript / MPRIS) | Windows, macOS, Linux | [Get `v1.3.0-visualizer` →](../../releases/tag/v1.3.0-visualizer) |
+<table>
+  <tr>
+    <td width="38%" align="center">
+      <img src=".github/assets/release-fisheye-preview.png" alt="Fisheye TV CH-07 WebGL2" />
+      <sub><b>Fisheye TV · CH-07</b><br/>Barrel lens curvature, chroma edge bleed & curved VU ring</sub>
+    </td>
+    <td width="38%" align="center">
+      <img src=".github/assets/release-crt-preview.png" alt="Retro CRT CH-04 WebGL2" />
+      <sub><b>Retro CRT · CH-04</b><br/>Aperture-grille RGB phosphor triad & scanline beat bounce</sub>
+    </td>
+    <td width="24%" align="center">
+      <img src=".github/assets/release-android-mobile.png" alt="Android v1.3.0 Mobile Stage" width="160" />
+      <sub><b>Android v1.3.0</b><br/>Media3 audio + OLED AOD</sub>
+    </td>
+  </tr>
+</table>
 
-<br>
+### What's New in `v1.3.0`
+- **Fisheye TV Visualizer (`fisheye`):** Spherical barrel-distortion WebGL2 monitor with motion-graphic bounce, curved perimeter spectrum arcs, scanline modulation, and safe-margin beveled OSD telemetry (`CH-07 · FISHEYE TV`).
+- **20 Synced Visualizers + 6 Dynamic Backdrops:** Works across Electron Desktop, Spotify Companion, Web Studio, and Android APK (`Fisheye TV`, `Retro CRT`, `Nebbia`, `Monet`, `Tempera`, `Fume`, `Lumière`, `Hanabi`, `Diorama`, `Machi`, `Pendolo`, `Metaphor`, `Tilt`, `Claddagh`, `Classic`, `Sonnet`, `Cappella`, `Cadenza`, `Partita`, `Still`).
+- **Android v1.3.0 (`versionCode 6`) Critical Fixes & Upgrades:**
+  - **Zero `e.addListener(...).then` Crash / Zero Recovery Screen:** Hardened Capacitor native plugin bridge (`addPluginListener` + `Promise.resolve(...)`) so synchronous Android Java plugin proxy returns (`MediaLibrary`, `AlwaysOnDisplay`, `VisualizerBridge`, `App`) initialize cleanly on every phone.
+  - **Zero Black-Screen Boot & Instant Offline Stage:** Bundled uncompressed stereo WAV studio demo tracks paired with Android Media3 (`androidx.media3:media3-exoplayer` + `media3-session`) and lockscreen controls.
+  - **OLED Always-On Display (AOD) Suite:** True `#000000` pixel duty cycle (`<10%`), automatic Lissajous anti-burn-in pixel orbit, charging auto-stand, and proximity pocket dim.
+  - **Interpolated 60 FPS Audio Clock:** Eliminates visualizer jitter and lockstep lag across low-power devices.
+
+---
+
+## Downloads — `v1.3.0` Flagship Desktop & Android
+
+| Platform | Package | Size | Direct Download |
+| :--- | :--- | :--- | :--- |
+| **Android (Full Edition + Offline + AOD)** | `LYRICX-1.3.0-android.apk` | `77.6 MB` | [Download APK](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-android.apk) |
+| **Android (Spotify / System Companion)** | `LYRICX-VIS-1.3.0-android.apk` | `77.6 MB` | [Download Companion APK](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-VIS-1.3.0-android.apk) |
+| **Windows 10 / 11 (x64 Installer)** | `LYRICX-Setup-1.3.0.exe` | `153 MB` | [Download .exe](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-Setup-1.3.0.exe) |
+| **macOS Apple Silicon (M1–M4)** | `LYRICX-1.3.0-arm64.dmg` | `175 MB` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-arm64.dmg) |
+| **macOS Intel (x64)** | `LYRICX-1.3.0-x64.dmg` | `179 MB` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-x64.dmg) |
+| **Linux Universal (AppImage)** | `LYRICX-1.3.0-linux-x86_64.AppImage` | `196 MB` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-linux-x86_64.AppImage) |
+| **Linux Ubuntu / Debian (.deb)** | `LYRICX-1.3.0-linux-amd64.deb` | `151 MB` | [Download .deb](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0/LYRICX-1.3.0-linux-amd64.deb) |
+
+---
+
+## Companion Edition — `v1.3.0-visualizer` (Spotify & System Audio)
 
 <div align="center">
-
-<img src=".github/assets/release-visualizer-banner.png" width="100%" alt="LYRICX Visualizer — Spotify Edition">
-
-<br><br>
-
-<img src=".github/assets/release-visualizer-live.png" width="90%" alt="LYRICX Visualizer Live Preview">
-
-<sub>Live desktop capture of <strong>LYRICX Visualizer</strong> running in <code>Sonnet</code> mode with synced LRCLIB lyrics and album artwork palette extraction.</sub>
-
+<img src=".github/assets/release-visualizer-banner.png" width="100%" alt="LYRICX Visualizer v1.3.0-visualizer">
 </div>
+
+<br/>
+
+Standalone zero-login lyric visualizer that attaches directly to Spotify, Apple Music, or active desktop audio via **Windows SMTC**, **macOS AppleScript**, and **Linux MPRIS D-Bus**—delivering the full suite of 20 GPU stages with a compact footprint.
+
+| Platform | Package | Size | Direct Download |
+| :--- | :--- | :--- | :--- |
+| **Windows 10 / 11 (x64)** | `LYRICX-VIS-Setup-1.3.0.exe` | `107 MB` | [Download .exe](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-Setup-1.3.0.exe) |
+| **macOS Apple Silicon** | `LYRICX-VIS-1.3.0-arm64.dmg` | `124 MB` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-arm64.dmg) |
+| **macOS Intel (x64)** | `LYRICX-VIS-1.3.0-x64.dmg` | `128 MB` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-x64.dmg) |
+| **Linux AppImage** | `LYRICX-VIS-1.3.0-linux-x86_64.AppImage` | `132 MB` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-linux-x86_64.AppImage) |
+| **Linux Ubuntu / Debian** | `LYRICX-VIS-1.3.0-linux-amd64.deb` | `105 MB` | [Download .deb](https://github.com/cryptixdc/lyricx/releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-linux-amd64.deb) |
 
 ---
 
-## Key Highlights
+## Website & Interactive Preview (`docs/`)
 
-- **New in `v1.3.0` — Fisheye TV Motion Visualizer (`fisheye`)** — Convex spherical WebGL2 fisheye optics shader with beveled CRT cabinet bezel, chromatic edge split, curved 32-band stereo VU spectrum arcs, rotating reticle ring, kinetic spring word lock-in trails, `CH-07` broadcast HUD, and 4 palettes (`Broadcast`, `Vaporwave`, `Emerald`, `Theme`).
-- **Zero-Lag Shader Pipeline & Android Black Screen Fix (`v1.3.0`)** — Eliminated per-word CPU `shadowBlur` spikes and per-frame `texImage2D` reallocations (`texSubImage2D` reuse), capped mobile DPR safely, removed costly WebGL backdrop blur layers, compiled mobile assets for Chrome 79+ WebViews + LightningCSS color lowering + inline boot recovery HUD.
-- **Retro CRT Broadcast Visualizer (`crt`)** — WebGL2 curved phosphor monitor shader with vignette bezel, animated scanlines, RGB chromatic aberration, SMPTE timecode & audio dB HUD (`● REC`), kinetic word lock-in snap, and transient glitch bursts.
-- **YouTube Music Native (`v1.3.0`)** — One focused player for searching, streaming, managing playlists, and viewing synced lyrics without clutter.
-- **Background Spotify Visualizer (`v1.3.0-visualizer`)** — Leave Spotify running in the background; LYRICX detects the active song automatically, downloads synced lyrics from LRCLIB, pulls high-res cover artwork, and renders all **20 visualizers**.
-- **20 Lyric Visualizer Styles + 6 Animated Backgrounds** — Instant switching from minimal editorial typography to fluid WebGL/canvas shaders.
-- **Desktop Extras (`v1.3.0`)** — OBS / Chrome lyrics display overlay, live wallpaper mode, and system tray controls.
-- **Flagship Android Build + Media3 ExoPlayer + Hardware OLED AOD (`v1.3.0`, `versionCode 5`)** — Powered by `AndroidX Media3 ExoPlayer` with live PCM spectrum capture, 3 bundled offline lossless studio demo tracks, all **20 lyric visualizers + 6 animated backgrounds**, native Lockscreen `MediaSession` & over-lockscreen stage toggle, local `MediaStore` scanner, YouTube Music streaming, external player notification listener sync, burn-in-safe Lissajous OLED AOD with proximity pocket blackout, and Android System Screen Saver (`DreamService`).
-- **Multilingual & Offline Fonts** — English (`EN`), Malayalam (`ML`), Indonesian (`ID`), and Vietnamese (`VI`) UI with bundled fonts.
+Visit **[lyricxy.github.io](https://lyricxy.github.io/)** for the completely redesigned Obsidian Optical Studio showcase:
+- **Motion Reel Showcase:** Live MP4/WebM captures of Fisheye TV, Retro CRT, and Android v1.3.0 Stage
+- **Live Browser Studio (`/music.html`):** Real WebAudio `AnalyserNode` FFT + local MP3/WAV + LRC parser running directly in the browser
+- **20-Visualizer Matrix (`/about.html`):** Interactive category explorer for every shader & procedural background
+- **Release Portal (`/download.html`):** Auto-detected installer router with verified SHA/file sizes across `v1.3.0` and `v1.3.0-visualizer`
+
+---
+
+## Local Development
+
+```bash
+# Install dependencies
+npm install
+
+# Run typecheck & architectural boundary guard (Dedicatus)
+npm run typecheck
+npm run dedicatus
+
+# Run Vitest unit tests
+npm run test:unit
+
+# Desktop Electron dev server
+npm run dev
+
+# Build Android Mobile Bundle & Sync Capacitor
+npm run build:mobile
+npx cap sync android
+```
 
 <details>
-<summary><strong>Explore all 20 Lyric Styles &amp; 6 Animated Backgrounds</strong></summary>
+<summary>Android APK Build Environment Requirements (JDK 21 + Android SDK)</summary>
 
-<br>
+```powershell
+$env:JAVA_HOME="D:\Java\jdk-21"
+$env:ANDROID_HOME="D:\Android\Sdk"
+cd android
+.\gradlew.bat assembleYtmDebug assembleVisualizerDebug --no-daemon
+```
 
-**20 Lyric Visualizer Styles**
-`Cadenza` · `Cappella` · `Claddagh` · `Classic` · `Diorama` · `Fisheye TV` · `Fume` · `Hanabi` · `Lumiere` · `Machi` · `Metaphor` · `Monet` · `Nebbia` · `Partita` · `Pendolo` · `Retro CRT` · `Sonnet` · `Still` · `Tempera` · `Tilt`
-
-**6 Animated Backgrounds**
-`Common` · `Latent` · `Monet` · `Nomand` · `Sora` · `URL`
+Generated APKs:
+- `android/app/build/outputs/apk/ytm/debug/app-ytm-debug.apk`
+- `android/app/build/outputs/apk/visualizer/debug/app-visualizer-debug.apk`
 
 </details>
 
 ---
 
-## Installation Tutorial
+## License
 
-### 1. Windows (`Windows 10 / 11 · 64-bit`)
-
-1. Download your preferred installer:
-   - **YouTube Music Edition:** [`LYRICX-Setup-1.3.0.exe`](../../releases/download/v1.3.0/LYRICX-Setup-1.3.0.exe)
-   - **Spotify Visualizer Edition:** [`LYRICX-VIS-Setup-1.3.0.exe`](../../releases/download/v1.3.0-visualizer/LYRICX-VIS-Setup-1.3.0.exe)
-2. Double-click the `.exe` installer and follow the setup wizard (you can choose any install folder).
-3. Launch **LYRICX** or **LYRICX Visualizer** from your Start Menu or Desktop shortcut.
-
-> [!TIP]
-> For **LYRICX Visualizer**, start playing any song in **Spotify Desktop** first or while the visualizer is open — synced lyrics and album colors load automatically.
-
----
-
-### 2. macOS (`Apple Silicon M-series` & `Intel`)
-
-1. Download the matching `.dmg` for your Mac:
-   - **Apple Silicon (`arm64`):** [`LYRICX-1.3.0-arm64.dmg`](../../releases/download/v1.3.0/LYRICX-1.3.0-arm64.dmg) · [`LYRICX-VIS-1.3.0-arm64.dmg`](../../releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-arm64.dmg)
-   - **Intel (`x64`):** [`LYRICX-1.3.0-x64.dmg`](../../releases/download/v1.3.0/LYRICX-1.3.0-x64.dmg) · [`LYRICX-VIS-1.3.0-x64.dmg`](../../releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-x64.dmg)
-2. Open the `.dmg` file and drag the app into your **Applications** folder.
-3. On first launch, macOS Gatekeeper may warn that the build is ad-hoc signed:
-   - Open **Finder → Applications**, **right-click** the app → click **Open** → click **Open** again.
-
----
-
-### 3. Linux (`AppImage` or `.deb`)
-
-**Option A — Universal AppImage (any distro):**
-
-1. Download [`LYRICX-1.3.0-linux-x86_64.AppImage`](../../releases/download/v1.3.0/LYRICX-1.3.0-linux-x86_64.AppImage) or [`LYRICX-VIS-1.3.0-linux-x86_64.AppImage`](../../releases/download/v1.3.0-visualizer/LYRICX-VIS-1.3.0-linux-x86_64.AppImage).
-2. Make it executable and run it:
-
-```bash
-chmod +x LYRICX-*.AppImage
-./LYRICX-*.AppImage
-```
-
-**Option B — Debian / Ubuntu (`.deb`):**
-
-```bash
-sudo apt install ./LYRICX-*.deb
-```
-
-*(For background Spotify detection on Linux, ensure `playerctl` / MPRIS is available so Spotify Desktop exposes active track metadata.)*
-
----
-
-### 4. Android (`Unified v1.3.0 · Android 7.0+ / Lockscreen AOD 8.1+`)
-
-1. Download the flagship APK for your edition from [`v1.3.0`](../../releases/tag/v1.3.0):
-   - **Unified Main Edition:** [`LYRICX-1.3.0-android.apk`](../../releases/download/v1.3.0/LYRICX-1.3.0-android.apk)
-   - **Visualizer Companion Edition:** [`LYRICX-VIS-1.3.0-android.apk`](../../releases/download/v1.3.0/LYRICX-VIS-1.3.0-android.apk)
-2. Tap the downloaded APK file and allow **Install unknown apps** for your browser or file manager if prompted.
-3. Because the APK is debug-signed, tap **More details → Install anyway** when Google Play Protect asks.
-4. Open **LYRICX**, tap any track in **Offline Hi-Fi Studio Pack** or **Explore**, switch visualizers & backgrounds in **All 20** (try **Fisheye TV**!), and open **AOD Setup** to grant audio storage (`MediaStore`), Notification Listener (for external Spotify/YTM sync), or System Screen Saver (`LYRICX Ambient Lyrics`).
-
----
-
-## Using the Spotify Visualizer Edition
-
-1. Play any track in **Spotify** on Windows, macOS, or Linux.
-2. Open **LYRICX Visualizer** — it automatically reads system media playback (Windows Media SMTC + Spotify window fallback, macOS AppleScript, or Linux MPRIS).
-3. Hover the bottom HUD (or press arrow keys / **`S`**) to switch between all **20 lyric visualizer styles**, **6 backgrounds**, font size, cover-reactive theme colors, **Always on Top**, and **Fullscreen**.
-
----
-
-## Troubleshooting
-
-- **macOS says the app cannot be opened or is damaged:** Right-click the app in Applications → **Open** → **Open** (first launch only).
-- **Android blocks APK installation:** Enable installs from your browser/file manager, then tap **More details → Install anyway**.
-- **Visualizer is waiting for Spotify on Windows:** Make sure Spotify is actively playing audio (not paused on another browser tab) and restart LYRICX Visualizer if you upgraded from an older build.
-- **Visualizer bars react cleanly without a mic/loopback device:** When a system audio loopback device isn't active, visuals smoothly follow track playback timing. (On macOS, install a virtual audio device like BlackHole for live waveform input.)
-- **No synced lyrics found for a song:** LRCLIB may not have timed lyrics for that exact title/artist, or your network was offline. Tap **Refresh lyrics** to retry.
-
----
-
-## Official Website
-
-Explore curated tracks, visual previews, and downloads at **[https://lyricxy.github.io/](https://lyricxy.github.io/)**:
-
-| Page | Link |
-|---|---|
-| **Home** | https://lyricxy.github.io/ |
-| **Web Studio** | https://lyricxy.github.io/music.html |
-| **Visualizers** | https://lyricxy.github.io/about.html |
-| **Download** | https://lyricxy.github.io/download.html |
-
----
-
-## Credits & License
-
-Developer: **Aaron** · Open-source under **[AGPL-3.0](LICENSE)**.
-
-<div align="center">
-
-<br>
-
-**[Download Desktop `v1.1.0` →](../../releases/tag/v1.1.0)** · **[Download Android `v1.2.0-android` →](../../releases/tag/v1.2.0-android)** · **[Download Visualizer `v1.1.0-visualizer` →](../../releases/tag/v1.1.0-visualizer)** · **[Website →](https://lyricxy.github.io/)**
-
-</div>
+Licensed under the [AGPL-3.0 License](LICENSE). Originally based on Folia (`folia`) and expanded by Aaron for the LYRICX Desktop, Web Studio, and Android Media3 editions.

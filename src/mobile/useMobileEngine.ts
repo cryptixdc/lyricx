@@ -15,12 +15,14 @@ import { NO_LYRIC_LINES } from '../utils/lyrics/noLyricLines';
 import { fetchMobileLyrics, parseMobileLrcContent } from './mobileLyrics';
 import { OFFLINE_STUDIO_TRACKS, type OfflineStudioTrack } from './offlineStudioTracks';
 import {
+    addPluginListener,
     getCompanionPlugin,
     getMediaLibraryPlugin,
     hasNativeHttpBridge,
     mobileHttpRequest,
     openExternalUrl,
     type LocalMobileTrack,
+    type PluginListenerHandle,
 } from './nativeBridge';
 
 // src/mobile/useMobileEngine.ts
@@ -213,9 +215,9 @@ export const useMobileEngine = (langCode: string) => {
         if (keepSource !== 'local') {
             const media = getMediaLibraryPlugin();
             if (keepSource === 'companion') {
-                void media?.stopTrack?.().catch(() => {});
+                void Promise.resolve(media?.stopTrack?.()).catch(() => {});
             } else {
-                void media?.pauseTrack?.().catch(() => {});
+                void Promise.resolve(media?.pauseTrack?.()).catch(() => {});
             }
             if (webAudioElRef.current && !webAudioElRef.current.paused) {
                 webAudioElRef.current.pause();
@@ -401,14 +403,14 @@ export const useMobileEngine = (langCode: string) => {
         }
         await audio.play().catch(() => {});
         if (activeTrackRef.current?.id === next.id && media?.syncSessionMetadata) {
-            void media.syncSessionMetadata({
+            void Promise.resolve(media.syncSessionMetadata({
                 title: next.title,
                 artist: next.artist,
                 album: next.album,
                 durationSec: next.durationSec,
                 positionSec: 0,
                 playing: true,
-            }).catch(() => {});
+            })).catch(() => {});
         }
     }, [currentTime, loadLyricsForTrack, setSourceMode, stopOtherTransports, syncMediaSession]);
 
@@ -477,7 +479,7 @@ export const useMobileEngine = (langCode: string) => {
         const companion = getCompanionPlugin();
         if (!companion) return;
         let disposed = false;
-        let handle: { remove: () => Promise<void> } | null = null;
+        let handle: PluginListenerHandle | null = null;
 
         const applyCompanionPayload = (payload: {
             title?: string;
@@ -514,20 +516,25 @@ export const useMobileEngine = (langCode: string) => {
         };
 
         if (sourceMode === 'companion') {
-            void companion.setAllowedPackages?.({ packagesCsv: syncFilter }).catch(() => {});
-            void companion.getNowPlaying?.().then(applyCompanionPayload).catch(() => {});
+            try {
+                void Promise.resolve(companion.setAllowedPackages?.({ packagesCsv: syncFilter })).catch(() => {});
+                void Promise.resolve(companion.getNowPlaying?.()).then(applyCompanionPayload).catch(() => {});
+            } catch { /* ignore */ }
         }
 
-        if (companion.addListener) {
-            void companion.addListener('nowPlaying', applyCompanionPayload).then(h => {
-                if (disposed) void h.remove();
-                else handle = h;
-            }).catch(() => {});
-        }
+        addPluginListener(
+            companion,
+            'nowPlaying',
+            (payload) => applyCompanionPayload(payload as Parameters<typeof applyCompanionPayload>[0]),
+            (h) => { handle = h; },
+            () => disposed,
+        );
 
         return () => {
             disposed = true;
-            if (handle) void handle.remove();
+            if (handle) {
+                try { void handle.remove(); } catch { /* ignore */ }
+            }
         };
     }, [loadLyricsForTrack, sourceMode, syncFilter]);
 
@@ -536,11 +543,14 @@ export const useMobileEngine = (langCode: string) => {
         const media = getMediaLibraryPlugin();
         if (!media?.addListener) return;
         let disposed = false;
-        const handles: Array<{ remove: () => Promise<void> }> = [];
-        void media.addListener('trackEnded', () => {
+        const handles: PluginListenerHandle[] = [];
+        const pushHandle = (h: PluginListenerHandle) => { handles.push(h); };
+        const isDisposed = () => disposed;
+
+        addPluginListener(media, 'trackEnded', () => {
             if (!disposed) stepQueueRef.current(1);
-        }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        void media.addListener('playbackState', payload => {
+        }, pushHandle, isDisposed);
+        addPluginListener(media, 'playbackState', (payload) => {
             if (disposed || !payload || typeof payload !== 'object') return;
             const nextPlaying = (payload as { playing?: boolean }).playing;
             if (typeof nextPlaying !== 'boolean') return;
@@ -555,24 +565,25 @@ export const useMobileEngine = (langCode: string) => {
                 else streamPlayerRef.current.pauseVideo();
                 setPlaying(nextPlaying);
             }
-        }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        void media.addListener('skipNext', () => {
+        }, pushHandle, isDisposed);
+        addPluginListener(media, 'skipNext', () => {
             if (!disposed) stepQueueRef.current(1);
-        }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        void media.addListener('skipPrev', () => {
+        }, pushHandle, isDisposed);
+        addPluginListener(media, 'skipPrev', () => {
             if (!disposed) stepQueueRef.current(-1);
-        }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        void media.addListener('seekRequested', payload => {
+        }, pushHandle, isDisposed);
+        addPluginListener(media, 'seekRequested', (payload) => {
             if (disposed || !payload || typeof payload !== 'object') return;
             const posMs = (payload as { positionMs?: number }).positionMs;
             if (typeof posMs !== 'number') return;
             const clamped = Math.max(0, posMs / 1000);
             currentTime.set(clamped);
+            nativeClockRef.current = { baseSec: clamped, anchoredAtMs: performance.now() };
             if (activeTrackRef.current?.source === 'stream' && streamPlayerRef.current) {
                 streamPlayerRef.current.seekTo(clamped, true);
             }
-        }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        void media.addListener('spectrum', payload => {
+        }, pushHandle, isDisposed);
+        addPluginListener(media, 'spectrum', (payload) => {
             if (disposed || !payload || typeof payload !== 'object') return;
             const p = payload as { power?: number; bass?: number; mid?: number; treble?: number; bins?: number[] };
             lastHardwareSpectrumAtRef.current = performance.now();
@@ -589,12 +600,14 @@ export const useMobileEngine = (langCode: string) => {
                 }
                 spectrum.set(buf);
             }
-        }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
+        }, pushHandle, isDisposed);
         return () => {
             disposed = true;
-            handles.forEach(h => { void h.remove(); });
+            handles.forEach(h => {
+                try { void h.remove(); } catch { /* ignore */ }
+            });
         };
-    }, [audioPower, bass, lowMid, mid, spectrum, treble, vocal]);
+    }, [audioPower, bass, currentTime, lowMid, mid, spectrum, treble, vocal]);
 
     // Animation clock driving currentTime, lyric line index, and WebAudio FFT / envelope only while active & playing
     useEffect(() => {
@@ -696,14 +709,14 @@ export const useMobileEngine = (langCode: string) => {
         if (!activeTrack || activeTrack.source !== 'stream') return;
         const media = getMediaLibraryPlugin();
         if (!media?.syncSessionMetadata) return;
-        void media.syncSessionMetadata({
+        void Promise.resolve(media.syncSessionMetadata({
             title: activeTrack.title,
             artist: activeTrack.artist,
             album: activeTrack.album,
             durationSec: activeTrack.durationSec,
             positionSec: currentTime.get(),
             playing,
-        }).catch(() => {});
+        })).catch(() => {});
     }, [activeTrack, currentTime, playing]);
 
     // Periodic sync for native Android MediaLibrary position (60fps clock interpolates between polls)
@@ -712,15 +725,17 @@ export const useMobileEngine = (langCode: string) => {
         const media = getMediaLibraryPlugin();
         if (!media?.getPosition) return;
         const timer = window.setInterval(() => {
-            void media.getPosition?.().then(pos => {
-                if (typeof pos?.positionMs === 'number') {
-                    const sec = pos.positionMs / 1000;
-                    const predicted = nativeClockRef.current.baseSec + (performance.now() - nativeClockRef.current.anchoredAtMs) * 0.001;
-                    if (Math.abs(sec - predicted) > 0.08 || !playingRef.current) {
-                        nativeClockRef.current = { baseSec: sec, anchoredAtMs: performance.now() };
+            try {
+                void Promise.resolve(media.getPosition?.()).then(pos => {
+                    if (typeof pos?.positionMs === 'number') {
+                        const sec = pos.positionMs / 1000;
+                        const predicted = nativeClockRef.current.baseSec + (performance.now() - nativeClockRef.current.anchoredAtMs) * 0.001;
+                        if (Math.abs(sec - predicted) > 0.08 || !playingRef.current) {
+                            nativeClockRef.current = { baseSec: sec, anchoredAtMs: performance.now() };
+                        }
                     }
-                }
-            }).catch(() => {});
+                }).catch(() => {});
+            } catch { /* ignore */ }
         }, 250);
         return () => window.clearInterval(timer);
     }, [activeTrack?.source, activeTrack?.uri, playing]);

@@ -41,6 +41,7 @@ import {
     type AodConfig,
 } from './aod/aodModel';
 import {
+    addPluginListener,
     getAodPlugin,
     getCapAppPlugin,
     getCompanionPlugin,
@@ -48,6 +49,7 @@ import {
     readNativeCapabilities,
     subscribeBatteryState,
     type NativeAodCapabilities,
+    type PluginListenerHandle,
 } from './nativeBridge';
 import { MobileVisualizerSheet } from './MobileVisualizerSheet';
 import { OFFLINE_STUDIO_TRACKS, type OfflineStudioTrack } from './offlineStudioTracks';
@@ -161,11 +163,11 @@ const MobileApp: React.FC = () => {
         const cfg = aodConfigRef.current;
         const aod = getAodPlugin();
         if (aod?.enterAod) {
-            await aod.enterAod({
+            await Promise.resolve(aod.enterAod({
                 brightness: cfg.brightness,
                 showOverLockscreen: cfg.showOverLockscreen,
                 pocketShield: cfg.pocketShield,
-            }).catch(() => {});
+            })).catch(() => {});
         } else if ('wakeLock' in navigator && !webWakeLockRef.current) {
             try {
                 const sentinel = await navigator.wakeLock.request('screen');
@@ -183,7 +185,7 @@ const MobileApp: React.FC = () => {
         setAodOpen(false);
         setIsProximityNear(false);
         releaseWebWakeLock();
-        await getAodPlugin()?.exitAod?.().catch(() => {});
+        await Promise.resolve(getAodPlugin()?.exitAod?.()).catch(() => {});
     }, [releaseWebWakeLock]);
 
     // Refresh native capabilities on launch and whenever app regains focus (e.g. returning from Android Settings)
@@ -228,41 +230,41 @@ const MobileApp: React.FC = () => {
     // Native proximity & hardware back handlers with strict disposed cleanup
     useEffect(() => {
         let disposed = false;
-        const handles: Array<{ remove: () => Promise<void> }> = [];
+        const handles: PluginListenerHandle[] = [];
+        const pushHandle = (h: PluginListenerHandle) => { handles.push(h); };
+        const isDisposed = () => disposed;
         const aod = getAodPlugin();
 
-        if (aod?.addListener) {
-            void aod.addListener('proximityChange', (payload) => {
-                if (disposed || !payload || typeof payload !== 'object') return;
-                setIsProximityNear(Boolean((payload as { near?: boolean }).near));
-            }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
+        addPluginListener(aod, 'proximityChange', (payload) => {
+            if (disposed || !payload || typeof payload !== 'object') return;
+            setIsProximityNear(Boolean((payload as { near?: boolean }).near));
+        }, pushHandle, isDisposed);
 
-            void aod.addListener('backPressed', () => {
-                if (!disposed && aodOpenRef.current) {
-                    void exitAod();
-                }
-            }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        }
+        addPluginListener(aod, 'backPressed', () => {
+            if (!disposed && aodOpenRef.current) {
+                void exitAod();
+            }
+        }, pushHandle, isDisposed);
 
         const capApp = getCapAppPlugin();
-        if (capApp?.addListener) {
-            void capApp.addListener('backButton', () => {
-                if (disposed) return;
-                if (aodOpenRef.current) {
-                    void exitAod();
-                    return;
-                }
-                if (tabRef.current === 'stage') {
-                    setTab('explore');
-                    return;
-                }
-                void capApp.exitApp?.();
-            }).then(h => { if (disposed) void h.remove(); else handles.push(h); }).catch(() => {});
-        }
+        addPluginListener(capApp, 'backButton', () => {
+            if (disposed) return;
+            if (aodOpenRef.current) {
+                void exitAod();
+                return;
+            }
+            if (tabRef.current === 'stage') {
+                setTab('explore');
+                return;
+            }
+            void Promise.resolve(capApp?.exitApp?.()).catch(() => {});
+        }, pushHandle, isDisposed);
 
         return () => {
             disposed = true;
-            handles.forEach(h => { void h.remove(); });
+            handles.forEach(h => {
+                try { void h.remove(); } catch { /* ignore */ }
+            });
             releaseWebWakeLock();
         };
     }, [exitAod, releaseWebWakeLock]);
@@ -270,7 +272,7 @@ const MobileApp: React.FC = () => {
     const toggleLockscreenMode = useCallback(() => {
         setLockscreenMode(prev => {
             const next = !prev;
-            void getAodPlugin()?.setLockscreenMode?.({ enabled: next }).catch(() => {});
+            void Promise.resolve(getAodPlugin()?.setLockscreenMode?.({ enabled: next })).catch(() => {});
             return next;
         });
     }, []);
@@ -689,7 +691,7 @@ const MobileApp: React.FC = () => {
                         syncFilter={engine.syncFilter}
                         onSyncFilterChange={engine.setSyncFilter}
                         onConfigChange={updateAodConfig}
-                        onRequestAudioPerm={() => void getMediaLibraryPlugin()?.requestAudioPermission?.().then(() => void readNativeCapabilities().then(setCapabilities))}
+                        onRequestAudioPerm={() => void Promise.resolve(getMediaLibraryPlugin()?.requestAudioPermission?.()).then(() => void readNativeCapabilities().then(setCapabilities)).catch(() => {})}
                         onRequestListenerPerm={() => void getCompanionPlugin()?.requestPermission?.()}
                         onOpenDreamSettings={() => void getAodPlugin()?.openDreamSettings?.()}
                         onLaunchAod={() => void launchAod()}

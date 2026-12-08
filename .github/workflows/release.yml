@@ -71,7 +71,27 @@ jobs:
             TAG="v$(node -p "require('./package.json').version")"
           fi
           if ! gh release view "${TAG}" --repo cryptixdc/lyricx >/dev/null 2>&1; then
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LYRICX ${TAG} — YouTube Music Edition" --notes "LYRICX ${TAG} desktop and Android release."
+            VERSION="${TAG#v}"
+            cat <<EOF > release-notes.md
+          <div align="center">
+
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-ytm-banner.png" width="100%" alt="LYRICX ${TAG} — Fisheye Update">
+
+          <br>
+
+          > **Spherical optics meet real-time music visualization.** 20 GPU lyric stages, hardware-convex **Fisheye TV** motion optics & **Android ${TAG}** Media3 + OLED AOD.
+
+          </div>
+
+          ---
+
+          ## Downloads — ${TAG}
+          - **Windows:** \`LYRICX-Setup-${VERSION}.exe\`
+          - **macOS Apple Silicon / Intel:** \`LYRICX-${VERSION}-arm64.dmg\` / \`LYRICX-${VERSION}-x64.dmg\`
+          - **Linux:** \`LYRICX-${VERSION}-linux-x86_64.AppImage\` / \`LYRICX-${VERSION}-linux-amd64.deb\`
+          - **Android APKs:** \`LYRICX-${VERSION}-android.apk\` & \`LYRICX-VIS-${VERSION}-android.apk\`
+          EOF
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LYRICX ${TAG} — Fisheye Update" --notes-file release-notes.md
           fi
           for file in release/LYRICX* release/latest*.yml; do
             [ -f "$file" ] && gh release upload "${TAG}" "$file" --repo cryptixdc/lyricx --clobber
