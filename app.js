@@ -268,7 +268,7 @@
 
   /* ---------- Editorial Track Inspection Modal (.review-modal) ---------- */
   var modal = $('#trackModal');
-  if (!modal) {
+  if (!modal && ($('#inventory') || $('#placesList'))) {
     modal = document.createElement('div');
     modal.id = 'trackModal';
     modal.className = 'review-modal';
@@ -334,16 +334,18 @@
     if (orbs) orbs.classList.remove('dimmed');
   }
 
-  $('#rmClose').addEventListener('click', closeTrackModal);
-  $('#rmPrev').addEventListener('click', function () { openTrackModal(activeIdx - 1); });
-  $('#rmNext').addEventListener('click', function () { openTrackModal(activeIdx + 1); });
-  modal.addEventListener('click', function (e) { if (e.target === modal) closeTrackModal(); });
-  document.addEventListener('keydown', function (e) {
-    if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeTrackModal();
-    if (e.key === 'ArrowLeft') openTrackModal(activeIdx - 1);
-    if (e.key === 'ArrowRight') openTrackModal(activeIdx + 1);
-  });
+  if (modal) {
+    $('#rmClose').addEventListener('click', closeTrackModal);
+    $('#rmPrev').addEventListener('click', function () { openTrackModal(activeIdx - 1); });
+    $('#rmNext').addEventListener('click', function () { openTrackModal(activeIdx + 1); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeTrackModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeTrackModal();
+      if (e.key === 'ArrowLeft') openTrackModal(activeIdx - 1);
+      if (e.key === 'ArrowRight') openTrackModal(activeIdx + 1);
+    });
+  }
 
   /* ---------- Left Frosted Spatial Inspector & Navigator (Home) ---------- */
   var placeList = $('#placesList');
@@ -412,7 +414,7 @@
     prevNav.addEventListener('click', function () { openTrackModal(activeIdx - 1); });
     nextNav.addEventListener('click', function () { openTrackModal(activeIdx + 1); });
     resetNav.addEventListener('click', function () {
-      closeTrackModal();
+      if (modal) closeTrackModal();
       if (window.LYRICX_SCENE) window.LYRICX_SCENE.clearSelection();
       notify('Spatial orbit reset');
     });
@@ -444,16 +446,21 @@
     });
   }
 
-  /* ---------- download page OS recommendation ---------- */
+  /* ---------- hero OS CTA + download page OS recommendation ---------- */
+  var ua = navigator.userAgent || '';
+  var detectedOs = /Android/i.test(ua) ? { id: 'android', label: 'ANDROID APK', href: 'download.html#android' }
+    : /Windows/i.test(ua) ? { id: 'windows', label: 'WINDOWS', href: 'download.html#app' }
+    : /Mac OS X|Macintosh/i.test(ua) ? { id: 'macos', label: 'macOS', href: 'download.html#app' }
+    : /Linux|X11/i.test(ua) ? { id: 'linux', label: 'LINUX', href: 'download.html#app' } : null;
+  var heroOsCta = $('#heroOsCta');
+  if (heroOsCta && detectedOs) {
+    heroOsCta.textContent = 'DOWNLOAD FOR ' + detectedOs.label + ' ▶';
+    heroOsCta.setAttribute('href', detectedOs.href);
+  }
   var appGrid = $('#appGrid');
   if (appGrid) {
-    var ua = navigator.userAgent || '';
-    var os = /Android/i.test(ua) ? 'android'
-      : /Windows/i.test(ua) ? 'windows'
-      : /Mac OS X|Macintosh/i.test(ua) ? 'macos'
-      : /Linux|X11/i.test(ua) ? 'linux' : '';
-    if (os) {
-      var card = appGrid.querySelector('[data-os="' + os + '"]');
+    if (detectedOs) {
+      var card = appGrid.querySelector('[data-os="' + detectedOs.id + '"]');
       if (card) card.classList.add('recommended');
     }
     $$('.app-card .os-btn').forEach(function (a) {

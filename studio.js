@@ -1,0 +1,516 @@
+/* LYRICX Browser Studio & Interactive AOD Simulator — Real WebAudio FFT + LRC Parser + 4 Canvas Engines */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var DEFAULT_LRC = [
+    '[00:00.00]Neon signal wakes the phosphor glass',
+    '[00:03.20]Every syllable locks on the transient beat',
+    '[00:06.50]Nineteen visual engines synced in real time',
+    '[00:09.80]Retro CRT · Nebbia · Classic · OLED AOD',
+    '[00:13.20]Built for Desktop Hi-Fi & Android Pocket Displays',
+    '[00:16.80]Drop your own track and LRC in Live Studio'
+  ].join('\n');
+
+  function parseLrc(text) {
+    var out = [];
+    var re = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g;
+    String(text || '').split(/\r?\n/).forEach(function (line) {
+      var times = [];
+      var m;
+      re.lastIndex = 0;
+      while ((m = re.exec(line)) !== null) {
+        var frac = m[3] ? Number('0.' + m[3]) : 0;
+        times.push(Number(m[1]) * 60 + Number(m[2]) + frac);
+      }
+      var clean = line.replace(/\[[^\]]*\]/g, '').trim();
+      if (times.length && clean) {
+        times.forEach(function (t) { out.push({ t: t, text: clean, words: clean.split(/\s+/) }); });
+      }
+    });
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+
+  /* Lightweight WebAudio demo synth + real AnalyserNode (or external <audio>) */
+  var audioCtx = null;
+  var analyser = null;
+  var synthPlaying = false;
+  var synthTimer = null;
+  var synthStep = 0;
+  var externalAudio = null;
+  var externalSource = null;
+  var externalLoaded = false;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      audioCtx = new Ctx();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.78;
+      analyser.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function triggerSynthNote() {
+    if (!audioCtx || !analyser) return;
+    var now = audioCtx.currentTime;
+    var bassNotes = [55, 55, 65.41, 73.42, 82.41, 73.42, 65.41, 49];
+    var arpNotes = [220, 277.18, 329.63, 440, 329.63, 493.88, 554.37, 440];
+    var idx = synthStep % bassNotes.length;
+
+    // Warm sub bass pulse every 2 steps
+    if (synthStep % 2 === 0) {
+      var sub = audioCtx.createOscillator();
+      var subGain = audioCtx.createGain();
+      sub.type = 'triangle';
+      sub.frequency.setValueAtTime(bassNotes[idx], now);
+      subGain.gain.setValueAtTime(0.16, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      sub.connect(subGain);
+      subGain.connect(analyser);
+      sub.start(now);
+      sub.stop(now + 0.36);
+    }
+
+    // Plucky retro synth arp
+    var lead = audioCtx.createOscillator();
+    var filter = audioCtx.createBiquadFilter();
+    var leadGain = audioCtx.createGain();
+    lead.type = 'sawtooth';
+    lead.frequency.setValueAtTime(arpNotes[(synthStep * 3) % arpNotes.length], now);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1600, now);
+    filter.frequency.exponentialRampToValueAtTime(380, now + 0.22);
+    leadGain.gain.setValueAtTime(0.055, now);
+    leadGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+    lead.connect(filter);
+    filter.connect(leadGain);
+    leadGain.connect(analyser);
+    lead.start(now);
+    lead.stop(now + 0.25);
+
+    synthStep += 1;
+  }
+
+  function toggleDemoSynth(btn) {
+    if (externalLoaded && externalAudio) {
+      if (externalAudio.paused) {
+        ensureAudio();
+        var playPromise = externalAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise.then(function () {
+            if (btn) btn.textContent = '■ PAUSE TRACK';
+          }).catch(function () {
+            if (btn) btn.textContent = '▶ PLAY TRACK';
+          });
+        } else if (btn) {
+          btn.textContent = '■ PAUSE TRACK';
+        }
+      } else {
+        externalAudio.pause();
+        if (btn) btn.textContent = '▶ PLAY TRACK';
+      }
+      return;
+    }
+
+    if (synthPlaying) {
+      synthPlaying = false;
+      clearInterval(synthTimer);
+      synthTimer = null;
+      if (btn) btn.textContent = '▶ PLAY LIVE DEMO SYNTH';
+      return;
+    }
+
+    ensureAudio();
+    synthPlaying = true;
+    triggerSynthNote();
+    synthTimer = setInterval(triggerSynthNote, 210);
+    if (btn) btn.textContent = '■ STOP DEMO SYNTH';
+  }
+
+  /* Bind interactive visualizer canvas (shared by Hero & Studio) */
+  function mountStage(config) {
+    var canvas = $(config.canvasSelector);
+    if (!canvas) return null;
+    var ctx = canvas.getContext('2d');
+    var lines = parseLrc(DEFAULT_LRC);
+    var mode = config.defaultMode || 'crt';
+    var palette = config.defaultPalette || 'rgb';
+    var clockSec = 0;
+    var lastNow = performance.now();
+    var freqData = new Uint8Array(64);
+
+    var stageW = 640;
+    var stageH = 360;
+    var rafScheduled = false;
+
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      stageW = rect.width || 640;
+      stageH = rect.height || 360;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(320, Math.round(stageW * dpr));
+      canvas.height = Math.max(200, Math.round(stageH * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduced) drawFrame(performance.now());
+    }
+    window.addEventListener('resize', resize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resize).observe(canvas);
+    }
+
+    var PALETTES = {
+      rgb: { bg: '#050814', fg: '#ecfeff', accent: '#00f5d4', trail: '#ff3cac', sub: 'rgba(200, 232, 255, 0.56)' },
+      green: { bg: '#031008', fg: '#d6ffe6', accent: '#4dff91', trail: '#1ed96a', sub: 'rgba(140, 255, 185, 0.56)' },
+      amber: { bg: '#100802', fg: '#fff1cc', accent: '#ffb84d', trail: '#e08924', sub: 'rgba(255, 200, 120, 0.56)' }
+    };
+
+    function drawFrame(now) {
+      rafScheduled = false;
+      var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
+      var W = stageW;
+      var H = stageH;
+      var pal = PALETTES[palette] || PALETTES.rgb;
+
+      if (externalLoaded && externalAudio && !externalAudio.paused) {
+        clockSec = externalAudio.currentTime;
+      } else {
+        clockSec += reduced ? 0 : dt;
+      }
+
+      var totalLoop = (lines.length ? lines[lines.length - 1].t + 3.4 : 20);
+      var songTime = externalLoaded ? clockSec : (clockSec % totalLoop);
+
+      // Read real AnalyserNode bins or fallback harmonic envelope
+      var energy = 0;
+      var bass = 0;
+      if (analyser && (synthPlaying || (externalAudio && !externalAudio.paused))) {
+        analyser.getByteFrequencyData(freqData);
+        for (var k = 0; k < 32; k++) energy += freqData[k];
+        for (var b = 0; b < 6; b++) bass += freqData[b];
+        energy /= (32 * 255);
+        bass /= (6 * 255);
+      } else {
+        for (var f = 0; f < 32; f++) {
+          var v = 0.25 + 0.28 * Math.sin(songTime * 3.1 + f * 0.42) + 0.14 * Math.cos(songTime * 6.2 - f * 0.2);
+          freqData[f] = Math.round(Math.max(0, Math.min(1, v)) * 220);
+        }
+        energy = 0.34 + 0.18 * Math.sin(songTime * 3.2);
+        bass = 0.38 + 0.22 * Math.sin(songTime * 2.1);
+      }
+
+      // Active line + next line + word progress
+      var lineIdx = 0;
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i].t <= songTime + 0.15) lineIdx = i;
+        else break;
+      }
+      var curLine = lines[lineIdx] || { t: 0, text: 'LYRICX AUDIO ENGINE', words: ['LYRICX', 'AUDIO', 'ENGINE'] };
+      var nextLine = lines[(lineIdx + 1) % Math.max(1, lines.length)];
+      var nextT = lines[lineIdx + 1] ? lines[lineIdx + 1].t : curLine.t + 3.4;
+      var lineProgress = Math.max(0, Math.min(1, (songTime - curLine.t) / Math.max(0.5, nextT - curLine.t)));
+
+      // Clear background per visualizer style
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (mode === 'nebbia') {
+        var g1 = ctx.createRadialGradient(W * 0.3 + Math.sin(songTime) * 40, H * 0.4, 20, W * 0.4, H * 0.5, W * 0.65);
+        g1.addColorStop(0, 'rgba(157, 78, 221, ' + (0.28 + bass * 0.35).toFixed(2) + ')');
+        g1.addColorStop(1, 'rgba(5, 8, 20, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, W, H);
+
+        var g2 = ctx.createRadialGradient(W * 0.72, H * 0.58 + Math.cos(songTime * 0.8) * 30, 15, W * 0.7, H * 0.55, W * 0.5);
+        g2.addColorStop(0, 'rgba(0, 245, 212, ' + (0.24 + energy * 0.35).toFixed(2) + ')');
+        g2.addColorStop(1, 'rgba(5, 8, 20, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, W, H);
+      } else if (mode === 'ring') {
+        var cx = W / 2;
+        var cy = H * 0.48;
+        var baseR = Math.min(W, H) * (0.26 + bass * 0.05);
+        ctx.save();
+        for (var r = 0; r < 32; r++) {
+          var a = (r / 32) * Math.PI * 2 + songTime * 0.35;
+          var amp = (freqData[r] / 255) * 42;
+          ctx.strokeStyle = r % 2 === 0 ? pal.accent : pal.trail;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * baseR, cy + Math.sin(a) * baseR);
+          ctx.lineTo(cx + Math.cos(a) * (baseR + amp + 6), cy + Math.sin(a) * (baseR + amp + 6));
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        // Retro CRT / Classic spectrum horizon bars
+        var barCount = 32;
+        var gap = W / barCount;
+        ctx.save();
+        for (var sb = 0; sb < barCount; sb++) {
+          var mag = freqData[sb % freqData.length] / 255;
+          var bh = Math.max(4, mag * H * (mode === 'classic' ? 0.16 : 0.24));
+          ctx.fillStyle = sb % 3 === 0 ? pal.trail : pal.accent;
+          ctx.globalAlpha = mode === 'classic' ? 0.25 : 0.45;
+          ctx.fillRect(sb * gap + 2, H - bh, Math.max(2, gap - 4), bh);
+        }
+        ctx.restore();
+      }
+
+      // Draw kinetic word-locked lyric line
+      var words = curLine.words || [];
+      var fontSize = Math.max(18, Math.min(34, Math.round(W * 0.044)));
+      ctx.font = '800 ' + fontSize + 'px Orbitron, sans-serif';
+      ctx.textBaseline = 'middle';
+      var totalWidth = 0;
+      var spaceW = ctx.measureText(' ').width;
+      var wordWidths = words.map(function (w) {
+        var width = ctx.measureText(w).width;
+        totalWidth += width;
+        return width;
+      });
+      totalWidth += Math.max(0, words.length - 1) * spaceW;
+
+      var xCursor = Math.max(24, (W - totalWidth) / 2);
+      var yMid = H * 0.48;
+      var activeWordIdx = Math.floor(lineProgress * Math.max(1, words.length));
+
+      words.forEach(function (w, idx) {
+        var isCurrent = idx === activeWordIdx;
+        var isDone = idx < activeWordIdx;
+        if (isCurrent && mode === 'crt') {
+          ctx.fillStyle = pal.trail;
+          ctx.globalAlpha = 0.72;
+          ctx.fillText(w, xCursor - 2, yMid);
+          ctx.fillStyle = pal.accent;
+          ctx.fillText(w, xCursor + 2, yMid);
+        }
+        ctx.globalAlpha = isCurrent ? 1 : (isDone ? 0.85 : 0.34);
+        ctx.fillStyle = isCurrent ? pal.accent : pal.fg;
+        ctx.shadowColor = isCurrent ? pal.accent : 'transparent';
+        ctx.shadowBlur = isCurrent ? 16 : 0;
+        ctx.fillText(w, xCursor, yMid);
+        xCursor += wordWidths[idx] + spaceW;
+      });
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+
+      if (nextLine && nextLine.text !== curLine.text) {
+        ctx.font = '500 13px Inter, sans-serif';
+        ctx.fillStyle = pal.sub;
+        ctx.textAlign = 'center';
+        ctx.fillText(nextLine.text, W / 2, yMid + fontSize * 1.15);
+        ctx.textAlign = 'left';
+      }
+
+      // Retro CRT scanlines & vignette + Broadcast HUD
+      if (mode === 'crt') {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+        for (var sy = 0; sy < H; sy += 4) {
+          ctx.fillRect(0, sy, W, 1);
+        }
+        var mm = String(Math.floor(songTime / 60)).padStart(2, '0');
+        var ss = String(Math.floor(songTime % 60)).padStart(2, '0');
+        var ff = String(Math.floor((songTime * 30) % 30)).padStart(2, '0');
+        ctx.font = '700 11px Orbitron, monospace';
+        ctx.fillStyle = '#ff3cac';
+        ctx.fillRect(16, 16, 7, 7);
+        ctx.fillStyle = pal.accent;
+        ctx.fillText('REC  CH-04  ' + mm + ':' + ss + ':' + ff, 30, 20);
+        var dbVal = Math.round(-46 + Math.max(0.05, energy) * 44);
+        ctx.textAlign = 'right';
+        ctx.fillText((externalLoaded ? 'LOCAL AUDIO' : (synthPlaying ? 'WEBAUDIO SYNTH' : 'PREVIEW')) + ' · ' + dbVal + ' dB', W - 16, 20);
+        ctx.textAlign = 'left';
+      }
+
+      if (!reduced || synthPlaying || (externalAudio && !externalAudio.paused)) {
+        if (!rafScheduled) {
+          rafScheduled = true;
+          requestAnimationFrame(drawFrame);
+        }
+      }
+    }
+    function scheduleFrame() {
+      if (!rafScheduled) {
+        rafScheduled = true;
+        requestAnimationFrame(drawFrame);
+      }
+    }
+    resize();
+    scheduleFrame();
+
+    return {
+      setMode: function (m) { mode = m; scheduleFrame(); },
+      setPalette: function (p) { palette = p; scheduleFrame(); },
+      setLrcText: function (txt) {
+        var parsed = parseLrc(txt);
+        if (parsed.length) lines = parsed;
+        scheduleFrame();
+      },
+      kick: scheduleFrame
+    };
+  }
+
+  /* Mount Hero Live Stage */
+  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'crt', defaultPalette: 'rgb' });
+  if (heroStage) {
+    $$('[data-hero-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $$('[data-hero-mode]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        heroStage.setMode(btn.getAttribute('data-hero-mode'));
+      });
+    });
+    $$('[data-hero-pal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $$('[data-hero-pal]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        heroStage.setPalette(btn.getAttribute('data-hero-pal'));
+      });
+    });
+    var heroAudioBtn = $('#heroPlayBtn');
+    if (heroAudioBtn) {
+      heroAudioBtn.addEventListener('click', function () { toggleDemoSynth(heroAudioBtn); });
+    }
+  }
+
+  /* Mount Full Studio Page (music.html) */
+  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'crt', defaultPalette: 'rgb' });
+  if (studioStage) {
+    $$('[data-studio-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $$('[data-studio-mode]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        studioStage.setMode(btn.getAttribute('data-studio-mode'));
+      });
+    });
+    $$('[data-studio-pal]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        $$('[data-studio-pal]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        studioStage.setPalette(btn.getAttribute('data-studio-pal'));
+      });
+    });
+    var studioPlayBtn = $('#studioPlayBtn');
+    if (studioPlayBtn) {
+      studioPlayBtn.addEventListener('click', function () { toggleDemoSynth(studioPlayBtn); });
+    }
+    var externalObjectUrl = null;
+    var lrcLoadSeq = 0;
+    var lrcEditor = $('#studioLrcEditor');
+    var audioInput = $('#studioAudioInput');
+    if (audioInput) {
+      audioInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (synthPlaying) toggleDemoSynth(studioPlayBtn);
+        if (!externalAudio) {
+          externalAudio = new Audio();
+          externalAudio.crossOrigin = 'anonymous';
+          externalAudio.addEventListener('ended', function () {
+            if (studioPlayBtn) studioPlayBtn.textContent = '▶ PLAY TRACK';
+          });
+        }
+        if (externalObjectUrl) {
+          URL.revokeObjectURL(externalObjectUrl);
+        }
+        externalObjectUrl = URL.createObjectURL(file);
+        externalAudio.src = externalObjectUrl;
+        var ctx = ensureAudio();
+        if (ctx && analyser && !externalSource) {
+          externalSource = ctx.createMediaElementSource(externalAudio);
+          externalSource.connect(analyser);
+        }
+        externalLoaded = true;
+        var p = externalAudio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            if (studioPlayBtn) studioPlayBtn.textContent = '■ PAUSE TRACK';
+            studioStage.kick();
+          }).catch(function () {
+            if (studioPlayBtn) studioPlayBtn.textContent = '▶ PLAY TRACK';
+          });
+        }
+        var label = $('#studioTrackLabel');
+        if (label) label.textContent = file.name;
+      });
+    }
+    var lrcInput = $('#studioLrcInput');
+    if (lrcInput) {
+      lrcInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var seq = ++lrcLoadSeq;
+        file.text().then(function (txt) {
+          if (seq !== lrcLoadSeq) return;
+          if (lrcEditor) lrcEditor.value = txt;
+          studioStage.setLrcText(txt);
+        });
+      });
+    }
+    if (lrcEditor) {
+      lrcEditor.value = DEFAULT_LRC;
+      lrcEditor.addEventListener('input', function () {
+        lrcLoadSeq += 1;
+        studioStage.setLrcText(lrcEditor.value);
+      });
+    }
+  }
+
+  /* Interactive Android Always-On Display (AOD) Simulator */
+  var aodSim = $('#aodSimPhone');
+  if (aodSim) {
+    var aodClock = $('#aodClock');
+    var aodOrbitBox = $('#aodOrbitBox');
+    var aodOrbitStatus = $('#aodOrbitStatus');
+    var aodLyric = $('#aodSimLyric');
+    var aodLines = [
+      'Every syllable locks on the transient beat',
+      'Pure #000000 OLED canvas (<10% pixel duty)',
+      'Lissajous anti-burn-in pixel orbit active',
+      'Proximity pocket shield saves battery'
+    ];
+    var aodIdx = 0;
+
+    function tickAodClock() {
+      var now = new Date();
+      if (aodClock) {
+        aodClock.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      }
+    }
+    tickAodClock();
+    setInterval(tickAodClock, 5000);
+
+    if (!reduced) {
+      setInterval(function () {
+        aodIdx = (aodIdx + 1) % aodLines.length;
+        if (aodLyric) aodLyric.textContent = aodLines[aodIdx];
+        var angle = aodIdx * 1.4;
+        var dx = Math.round(Math.sin(angle) * 5);
+        var dy = Math.round(Math.cos(angle * 1.5) * 4);
+        if (aodOrbitBox) aodOrbitBox.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+        if (aodOrbitStatus) aodOrbitStatus.textContent = 'ORBIT DRIFT (' + (dx >= 0 ? '+' : '') + dx + 'px, ' + (dy >= 0 ? '+' : '') + dy + 'px)';
+      }, 2800);
+    }
+
+    $$('[data-aod-face]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var face = btn.getAttribute('data-aod-face');
+        aodSim.setAttribute('data-aod-face', face);
+        $$('[data-aod-face]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      });
+    });
+
+    var proxBtn = $('#aodProxToggle');
+    if (proxBtn) {
+      proxBtn.addEventListener('click', function () {
+        var blocked = aodSim.classList.toggle('pocket-blocked');
+        proxBtn.classList.toggle('active', blocked);
+        proxBtn.textContent = blocked ? 'POCKET PROXIMITY: SCREEN OFF' : 'TEST POCKET SENSOR DIM';
+      });
+    }
+  }
+})();
