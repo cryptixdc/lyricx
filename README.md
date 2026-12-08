@@ -4,28 +4,29 @@
 
 <br><br>
 
-[![Website](https://img.shields.io/badge/Website-lyricxy.github.io-FF3CAC?style=for-the-badge)](https://lyricxy.github.io/) [![Version](https://img.shields.io/badge/Version-v1.1.0-8B5CF6?style=for-the-badge)](../../releases) [![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-00C8FF?style=for-the-badge)](#installation-tutorial) [![Spotify Visualizer](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](../../releases/tag/v1.1.0-visualizer) [![License](https://img.shields.io/badge/License-AGPL--3.0-5B21B6?style=for-the-badge)](LICENSE)
+[![Website](https://img.shields.io/badge/Website-lyricxy.github.io-FF3CAC?style=for-the-badge)](https://lyricxy.github.io/) [![Desktop](https://img.shields.io/badge/Desktop-v1.1.0-8B5CF6?style=for-the-badge)](../../releases/tag/v1.1.0) [![Android](https://img.shields.io/badge/Android-v1.2.0-3DDC84?style=for-the-badge&logo=android&logoColor=white)](../../releases/tag/v1.2.0-android) [![Spotify Visualizer](https://img.shields.io/badge/Edition-Spotify%20Visualizer-00F5D4?style=for-the-badge&logo=spotify&logoColor=080812)](../../releases/tag/v1.1.0-visualizer) [![License](https://img.shields.io/badge/License-AGPL--3.0-5B21B6?style=for-the-badge)](LICENSE)
 
 <br>
 
-> **"Where music meets another dimension — a YouTube Music player with 19 lyric visualizers, plus a standalone Spotify background Visualizer edition."**
+> **"Where music meets another dimension — a desktop & Android music suite with 19 lyric visualizers, native lockscreen controls, hardware OLED Always-On Display, and standalone Spotify companion edition."**
 
 <br>
 
-| [<img src="docs/assets/windows.svg" width="32" alt="Windows"><br>**Windows**<br><sub>`.exe` Installer</sub>](../../releases/download/v1.1.0/LYRICX-Setup-1.1.0.exe) | [<img src="docs/assets/apple.svg" width="34" alt="macOS"><br>**macOS**<br><sub>Apple Silicon & Intel `.dmg`</sub>](../../releases/tag/v1.1.0) | [<img src="docs/assets/linux.svg" width="34" alt="Linux"><br>**Linux**<br><sub>`AppImage` & `.deb`</sub>](../../releases/tag/v1.1.0) | [<img src="https://img.shields.io/badge/%20-3DDC84?style=for-the-badge&logo=android&logoColor=white" height="32" alt="Android"><br>**Android**<br><sub>`.apk` Download</sub>](../../releases/download/v1.1.0/LYRICX-1.1.0-android.apk) |
+| [<img src="docs/assets/windows.svg" width="32" alt="Windows"><br>**Windows**<br><sub>`.exe` Installer</sub>](../../releases/download/v1.1.0/LYRICX-Setup-1.1.0.exe) | [<img src="docs/assets/apple.svg" width="34" alt="macOS"><br>**macOS**<br><sub>Apple Silicon & Intel `.dmg`</sub>](../../releases/tag/v1.1.0) | [<img src="docs/assets/linux.svg" width="34" alt="Linux"><br>**Linux**<br><sub>`AppImage` & `.deb`</sub>](../../releases/tag/v1.1.0) | [<img src="https://img.shields.io/badge/%20-3DDC84?style=for-the-badge&logo=android&logoColor=white" height="32" alt="Android"><br>**Android `v1.2.0`**<br><sub>`.apk` Download</sub>](../../releases/download/v1.2.0-android/LYRICX-1.2.0-android.apk) |
 |:---:|:---:|:---:|:---:|
 
-**[Download Main Edition (`v1.1.0`) →](../../releases/tag/v1.1.0)** · **[Download Spotify Visualizer (`v1.1.0-visualizer`) →](../../releases/tag/v1.1.0-visualizer)** · **[Visit Official Website →](https://lyricxy.github.io/)**
+**[Download Desktop (`v1.1.0`) →](../../releases/tag/v1.1.0)** · **[Download Android (`v1.2.0-android`) →](../../releases/tag/v1.2.0-android)** · **[Download Spotify Visualizer (`v1.1.0-visualizer`) →](../../releases/tag/v1.1.0-visualizer)** · **[Visit Official Website →](https://lyricxy.github.io/)**
 
 </div>
 
 ---
 
-## Two Editions, Built for How You Listen
+## Three Editions, Built for How You Listen
 
 | Edition | Music Source | Supported Platforms | Direct Release |
 |---|---|---|---|
-| **LYRICX** | YouTube Music (Search, Playback, Playlists, Lyrics) | Windows, macOS, Linux, Android | [Get `v1.1.0` →](../../releases/tag/v1.1.0) |
+| **LYRICX Desktop** | YouTube Music + Local FLAC/MP3 Hi-Fi | Windows, macOS, Linux | [Get `v1.1.0` →](../../releases/tag/v1.1.0) |
+| **LYRICX Android + OLED AOD** | Stream · Local `MediaStore` · External App Sync | Android 7.0+ (Lockscreen AOD 8.1+) | [Get `v1.2.0-android` →](../../releases/tag/v1.2.0-android) |
 | **LYRICX Visualizer** | Spotify playing in the background (SMTC / AppleScript / MPRIS) | Windows, macOS, Linux | [Get `v1.1.0-visualizer` →](../../releases/tag/v1.1.0-visualizer) |
 
 <br>
@@ -51,7 +52,7 @@
 - **Background Spotify Visualizer (`v1.1.0-visualizer`)** — Leave Spotify running in the background; LYRICX detects the active song automatically, downloads synced lyrics from LRCLIB, pulls high-res cover artwork, and adapts colors in real time.
 - **19 Lyric Visualizer Styles + 6 Animated Backgrounds** — Instant switching from minimal editorial typography to fluid WebGL/canvas shaders.
 - **Desktop Extras (`v1.1.0`)** — OBS / Chrome lyrics display overlay, live wallpaper mode, and system tray controls.
-- **Native Android App (`v1.1.0`)** — Purpose-built Capacitor mobile experience for phones and tablets (Android 8.0+) with live synced LRCLIB lyrics and embed recovery.
+- **Unified Android App + Hardware OLED AOD (`v1.2.0-android`, `versionCode 4`)** — Rebuilt around React + Vite + Capacitor with all **19 lyric visualizers + 6 animated backgrounds**, native Lockscreen `MediaSession` & over-lockscreen stage toggle, local `MediaStore` Hi-Fi scanner, YouTube Music streaming, external Spotify/YTM/Apple Music notification listener sync, burn-in-safe Lissajous OLED AOD with proximity pocket blackout, and Android System Screen Saver (`DreamService`).
 - **Multilingual & Offline Fonts** — English (`EN`), Malayalam (`ML`), Indonesian (`ID`), and Vietnamese (`VI`) UI with bundled fonts.
 
 <details>
@@ -117,12 +118,14 @@ sudo apt install ./LYRICX-*.deb
 
 ---
 
-### 4. Android (`YouTube Music Edition · Android 8.0+`)
+### 4. Android (`Unified v1.2.0 · Android 7.0+ / Lockscreen AOD 8.1+`)
 
-1. Download [`LYRICX-1.1.0-android.apk`](../../releases/download/v1.1.0/LYRICX-1.1.0-android.apk) on your Android device.
-2. Tap the downloaded APK file. If prompted, enable **Install unknown apps** for your browser or file manager.
+1. Download the rebuilt APK for your edition from [`v1.2.0-android`](../../releases/tag/v1.2.0-android):
+   - **Unified Main Edition:** [`LYRICX-1.2.0-android.apk`](../../releases/download/v1.2.0-android/LYRICX-1.2.0-android.apk)
+   - **Visualizer Companion Edition:** [`LYRICX-VIS-1.2.0-android.apk`](../../releases/download/v1.2.0-android/LYRICX-VIS-1.2.0-android.apk)
+2. Tap the downloaded APK file and allow **Install unknown apps** for your browser or file manager if prompted.
 3. Because the APK is debug-signed, tap **More details → Install anyway** when Google Play Protect asks.
-4. Open **LYRICX** and enjoy.
+4. Open **LYRICX**, switch visualizers & backgrounds in **All 19**, and open the **AOD Setup** tab to grant audio storage (`MediaStore`), Notification Listener (for external Spotify/YTM sync), or System Screen Saver (`LYRICX Ambient Lyrics`).
 
 ---
 
@@ -151,8 +154,8 @@ Explore curated tracks, visual previews, and downloads at **[https://lyricxy.git
 | Page | Link |
 |---|---|
 | **Home** | https://lyricxy.github.io/ |
-| **Music** | https://lyricxy.github.io/music.html |
-| **About** | https://lyricxy.github.io/about.html |
+| **Web Studio** | https://lyricxy.github.io/music.html |
+| **Visualizers** | https://lyricxy.github.io/about.html |
 | **Download** | https://lyricxy.github.io/download.html |
 
 ---
@@ -165,6 +168,6 @@ Developer: **Aaron** · Open-source under **[AGPL-3.0](LICENSE)**.
 
 <br>
 
-**[Download LYRICX `v1.1.0` →](../../releases/tag/v1.1.0)** · **[Download Visualizer `v1.1.0-visualizer` →](../../releases/tag/v1.1.0-visualizer)** · **[Website →](https://lyricxy.github.io/)**
+**[Download Desktop `v1.1.0` →](../../releases/tag/v1.1.0)** · **[Download Android `v1.2.0-android` →](../../releases/tag/v1.2.0-android)** · **[Download Visualizer `v1.1.0-visualizer` →](../../releases/tag/v1.1.0-visualizer)** · **[Website →](https://lyricxy.github.io/)**
 
 </div>
