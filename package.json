@@ -4,9 +4,13 @@
   "desktopName": "folia-major.desktop",
   "description": "Lyrics Reimagined — LyricXY",
   "author": {
-    "name": "chthollyphile",
+    "name": "Aman & Aaron",
     "email": "chthollyphile@users.noreply.github.com"
   },
+  "contributors": [
+    "Aman",
+    "Aaron"
+  ],
   "private": true,
   "version": "1.4.0",
   "license": "AGPL-3.0",

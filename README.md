@@ -8,6 +8,7 @@
 [![Release](https://img.shields.io/badge/Flagship%20Release-v1.4.0-FF3CAC?style=for-the-badge)](https://github.com/cryptixdc/lyricx/releases/tag/v1.4.0)
 [![Visualizer](https://img.shields.io/badge/Companion-v1.4.0--visualizer-4DFF91?style=for-the-badge&logo=spotify&logoColor=03050a)](https://github.com/cryptixdc/lyricx/releases/tag/v1.4.0-visualizer)
 [![Android](https://img.shields.io/badge/Android-v1.4.0%20APK-38BDF8?style=for-the-badge&logo=android&logoColor=white)](https://github.com/cryptixdc/lyricx/releases/download/v1.4.0/LyricXY-1.4.0-android.apk)
+[![Developers](https://img.shields.io/badge/Developers-Aman%20%26%20Aaron-00F5D4?style=for-the-badge)](https://github.com/cryptixdc/lyricx)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-94A3B8?style=for-the-badge)](LICENSE)
 
 > **Neon light, retro CRT precision & frosted glass—reborn as LyricXY.**  
@@ -132,6 +133,6 @@ Generated APKs:
 
 ---
 
-## License
+## Credits & License
 
-Licensed under the [AGPL-3.0 License](LICENSE). Expanded by Aaron for the **LyricXY** Desktop, Web Studio, and Android Media3 editions.
+Developed by **Aman** and **Aaron** for the **LyricXY** Desktop, Web Studio, and Android Media3 editions. Licensed under the [AGPL-3.0 License](LICENSE).
