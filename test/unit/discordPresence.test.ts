@@ -50,7 +50,7 @@ describe('discordPresence', () => {
     });
 
     expect(activity).toMatchObject({
-      name: 'LYRICX',
+      name: 'LyricXY',
       type: 2,
       details: 'Song',
       state: 'Artist',

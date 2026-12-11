@@ -150,7 +150,7 @@ const PerfCheckApp: React.FC = () => {
                     audioPower={audioPower}
                     audioBands={audioBands}
                     songTitle={t('perfCheck.songTitle')}
-                    songArtist="Folia"
+                    songArtist="LyricXY"
                     showText={true}
                     seed="perf-check"
                     paused={false}

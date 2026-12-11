@@ -1,14 +1,14 @@
 {
   "name": "lyricx",
-  "productName": "LYRICX",
+  "productName": "LyricXY",
   "desktopName": "folia-major.desktop",
-  "description": "Lyrics Reimagine",
+  "description": "Lyrics Reimagined — LyricXY",
   "author": {
     "name": "chthollyphile",
     "email": "chthollyphile@users.noreply.github.com"
   },
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "license": "AGPL-3.0",
   "type": "module",
   "main": "electron/main.cjs",
@@ -83,7 +83,7 @@
   },
   "build": {
     "appId": "top.izuna.lyricx",
-    "productName": "LYRICX",
+    "productName": "LyricXY",
     "beforePack": "build/beforePack.cjs",
     "afterPack": "build/afterPack.cjs",
     "electronLanguages": [

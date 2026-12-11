@@ -1,11 +1,11 @@
 {
   "appId": "top.izuna.lyricx",
-  "appName": "LYRICX",
+  "appName": "LyricXY",
   "webDir": "dist-mobile",
   "android": {
     "allowMixedContent": true,
     "cleartext": true,
-    "appendUserAgent": "LYRICX-Android"
+    "appendUserAgent": "LyricXY-Android"
   },
   "server": {
     "androidScheme": "https"

@@ -2278,7 +2278,7 @@ const mainLocale = {
     dialogImportMessage: 'സിസ്റ്റം ഡയറക്ടറികൾ നേരിട്ട് ഇമ്പോർട്ട് ചെയ്യാൻ കഴിയില്ല.\nസംഗീതത്തിനായി പ്രത്യേകം ഒരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക.',
     dialogChooseOther: 'മറ്റൊരു ഫോൾഡർ തിരഞ്ഞെടുക്കുക',
     dialogCancel: 'റദ്ദാക്കുക',
-    crashTitle: 'LYRICX-ന് ഒരു പ്രശ്നം നേരിട്ടു',
+    crashTitle: 'LyricXY-ന് ഒരു പ്രശ്നം നേരിട്ടു',
     crashMessage: 'ആപ്പ് തകരാറിലായി, ഒരു ലോഗ് സൂക്ഷിച്ചിട്ടുണ്ട്. പ്രശ്നം കണ്ടെത്താൻ ഡെവലപ്പർക്ക് അത് അയയ്ക്കുക.',
     crashOpenFolder: 'ലോഗ് ഫോൾഡർ തുറക്കുക',
     crashClose: 'അടയ്ക്കുക',
@@ -2313,7 +2313,7 @@ const mainLocale = {
     dialogImportMessage: 'Cannot directly import system or common user directories.\nPlease choose a dedicated music folder.',
     dialogChooseOther: 'Choose Another Folder',
     dialogCancel: 'Cancel',
-    crashTitle: 'LYRICX ran into a problem',
+    crashTitle: 'LyricXY ran into a problem',
     crashMessage: 'The app crashed and a log has been saved. Sending it to the developer helps track the problem down.',
     crashOpenFolder: 'Open Log Folder',
     crashClose: 'Close',
@@ -2348,7 +2348,7 @@ const mainLocale = {
     dialogImportMessage: 'Folder sistem atau folder pengguna umum tidak dapat diimpor langsung.\nPilih folder khusus untuk menyimpan musik.',
     dialogChooseOther: 'Pilih Folder Lain',
     dialogCancel: 'Batal',
-    crashTitle: 'LYRICX mengalami masalah',
+    crashTitle: 'LyricXY mengalami masalah',
     crashMessage: 'Aplikasi mengalami crash dan log telah disimpan. Mengirimkannya ke pengembang membantu menemukan masalahnya.',
     crashOpenFolder: 'Buka Folder Log',
     crashClose: 'Tutup',
@@ -2383,7 +2383,7 @@ const mainLocale = {
     dialogImportMessage: 'Không thể nhập trực tiếp thư mục hệ thống hoặc thư mục người dùng thông thường.\nVui lòng chọn một thư mục chuyên lưu nhạc.',
     dialogChooseOther: 'Chọn thư mục khác',
     dialogCancel: 'Hủy',
-    crashTitle: 'LYRICX đã gặp sự cố',
+    crashTitle: 'LyricXY đã gặp sự cố',
     crashMessage: 'Ứng dụng đã gặp sự cố và tệp nhật ký đã được lưu. Gửi nhật ký cho nhà phát triển sẽ giúp giải quyết vấn đề.',
     crashOpenFolder: 'Mở thư mục nhật ký',
     crashClose: 'Đóng',
@@ -2703,7 +2703,7 @@ const LYRICX_GITHUB_REPOSITORY = {
   repo: 'lyricx',
 };
 const WINDOWS_APP_USER_MODEL_ID = 'top.izuna.lyricx';
-const REMOTE_CONTROL_WINDOW_TITLE = 'LYRICX Remote';
+const REMOTE_CONTROL_WINDOW_TITLE = 'LyricXY Remote';
 const WINDOW_PLAYBACK_HANDOFF_REQUEST_TIMEOUT_MS = 800;
 const bundledAppIconPath = path.join(__dirname, '../build/icon.png');
 const extraResourceIconPath = path.join(process.resourcesPath, 'icon.png');
@@ -3578,7 +3578,7 @@ function refreshTrayMenu() {
   ]);
 
   appTray.setContextMenu(menu);
-  appTray.setToolTip('LYRICX');
+  appTray.setToolTip('LyricXY');
 }
 
 function ensureTray() {

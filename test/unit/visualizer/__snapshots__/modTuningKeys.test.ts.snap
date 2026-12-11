@@ -769,6 +769,38 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "type": "number",
     },
   },
+  "neon": {
+    "laserHorizon": {
+      "type": "boolean",
+    },
+    "laserSpeed": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "palette": {
+      "options": [
+        "cyber",
+        "synthwave",
+        "toxic",
+        "theme",
+      ],
+      "type": "choice",
+    },
+    "pulseIntensity": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "tubeGlow": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "tubeOutline": {
+      "type": "boolean",
+    },
+  },
   "partita": {
     "avoidOverlap": {
       "type": "boolean",

@@ -35,9 +35,9 @@ export const AiHelpPromptModal: React.FC<AiHelpPromptModalProps> = ({
     const prompt = useMemo(() => t('aiHelp.prompt', {
         guideUrl: LYRICX_GUIDE_URL,
         defaultValue: [
-            'I am using LYRICX and need help with a problem.',
+            'I am using LyricXY and need help with a problem.',
             '',
-            `LYRICX Guide: ${LYRICX_GUIDE_URL}`,
+            `LyricXY Guide: ${LYRICX_GUIDE_URL}`,
             '',
             'Please read these references as context, then help me understand and solve the problem I describe next. Ask for any missing details before making assumptions, and give me steps I can try safely.'
         ].join('\n')

@@ -11,11 +11,28 @@ export interface OfflineStudioTrack extends LocalMobileTrack {
 
 export const OFFLINE_STUDIO_TRACKS: OfflineStudioTrack[] = [
     {
+        id: 'offline-neon-overdrive',
+        title: 'Neon Overdrive (Studio Mix)',
+        artist: 'LyricXY Synth Labs',
+        album: 'Gas-Tube Session',
+        durationSec: 65,
+        uri: './offline-pack/neon-overdrive.wav',
+        recommendedMode: 'neon',
+        lrcText: [
+            '[00:00.00]<00:00.00>Electric <00:00.60>neon <00:01.20>tubes <00:01.80>ignite <00:02.40>in <00:03.00>the <00:03.60>dark',
+            '[00:04.40]<00:04.40>Additive <00:05.10>laser <00:05.80>beams <00:06.50>cut <00:07.10>across <00:07.80>the <00:08.40>stage',
+            '[00:09.20]<00:09.20>LyricXY <00:10.00>pulse <00:10.70>locks <00:11.30>every <00:12.00>transient <00:12.80>peak',
+            '[00:13.80]<00:13.80>Twenty <00:14.40>one <00:15.00>visualizers <00:15.80>glowing <00:16.50>at <00:17.20>sixty <00:17.90>frames',
+            '[00:18.80]<00:18.80>Cyber <00:19.40>cyan <00:20.00>meets <00:20.60>hot <00:21.20>magenta <00:21.90>fire',
+            '[00:23.00]<00:23.00>Built <00:23.60>for <00:24.20>Desktop <00:24.90>Hi-Fi <00:25.60>and <00:26.20>Android <00:26.90>pocket <00:27.60>stages',
+        ].join('\n'),
+    },
+    {
         id: 'offline-fisheye-midnight',
         title: 'Fisheye Midnight (Studio Mix)',
-        artist: 'LYRICX Audio Engine',
+        artist: 'LyricXY Audio Engine',
         album: 'Optic Channel CH-07',
-        durationSec: 112,
+        durationSec: 68,
         uri: './offline-pack/fisheye-midnight.wav',
         recommendedMode: 'fisheye',
         lrcText: [
@@ -32,16 +49,16 @@ export const OFFLINE_STUDIO_TRACKS: OfflineStudioTrack[] = [
     {
         id: 'offline-neon-signal',
         title: 'Neon Signal (Phosphor Mix)',
-        artist: 'LYRICX Broadcast',
+        artist: 'LyricXY Broadcast',
         album: 'CRT Session Vol. 1',
-        durationSec: 110,
+        durationSec: 68,
         uri: './offline-pack/neon-signal.wav',
         recommendedMode: 'crt',
         lrcText: [
             '[00:00.00]<00:00.00>Cathode <00:00.70>beam <00:01.30>wakes <00:01.90>the <00:02.50>phosphor <00:03.20>tube',
             '[00:04.20]<00:04.20>Aperture <00:04.90>lines <00:05.50>trace <00:06.10>every <00:06.80>transient',
             '[00:08.20]<00:08.20>Sub <00:08.80>bass <00:09.40>pulses <00:10.10>drive <00:10.80>the <00:11.40>SMPTE <00:12.00>clock',
-            '[00:13.00]<00:13.00>Twenty <00:13.60>real <00:14.20>time <00:14.80>engines <00:15.50>ready <00:16.20>offline',
+            '[00:13.00]<00:13.00>Twenty <00:13.60>one <00:14.20>real <00:14.80>time <00:15.50>engines <00:16.20>ready <00:16.90>offline',
             '[00:17.20]<00:17.20>Desktop <00:17.90>Visuals <00:18.60>Android <00:19.30>locked <00:20.00>as <00:20.60>one',
             '[00:22.00]<00:22.00>Pure <00:22.60>motion <00:23.30>inside <00:24.00>every <00:24.60>amber <00:25.30>frame',
         ].join('\n'),
@@ -49,9 +66,9 @@ export const OFFLINE_STUDIO_TRACKS: OfflineStudioTrack[] = [
     {
         id: 'offline-ambient-drift',
         title: 'Ambient Drift (OLED Night)',
-        artist: 'LYRICX Spatial Lab',
+        artist: 'LyricXY Spatial Lab',
         album: 'Always-On Sessions',
-        durationSec: 108,
+        durationSec: 68,
         uri: './offline-pack/ambient-drift.wav',
         recommendedMode: 'nebbia',
         lrcText: [

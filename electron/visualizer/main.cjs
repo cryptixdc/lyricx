@@ -671,7 +671,7 @@ async function checkVisualizerUpdates() {
         if (latestTag && compareSemver(latestTag, current) > 0) {
             const { response: choice } = await dialog.showMessageBox(window || undefined, {
                 type: 'info',
-                title: 'LYRICX Visualizer Update',
+                title: 'LyricXY Visualizer Update',
                 message: `Update available: ${latestTag}`,
                 detail: `You are running v${current}. Open GitHub Releases to download ${latestTag}?`,
                 buttons: ['Download Release', 'Later'],
@@ -688,7 +688,7 @@ async function checkVisualizerUpdates() {
         }
         await dialog.showMessageBox(window || undefined, {
             type: 'info',
-            title: 'LYRICX Visualizer',
+            title: 'LyricXY Visualizer',
             message: `You are up to date (v${current}).`,
         });
     } catch (error) {
@@ -714,7 +714,7 @@ function refreshVisualizerTray() {
     if (nextTraySignature === lastTraySignature) return;
     lastTraySignature = nextTraySignature;
 
-    tray.setToolTip(`LYRICX Visualizer · ${trackLabel}`);
+    tray.setToolTip(`LyricXY Visualizer · ${trackLabel}`);
     tray.setContextMenu(Menu.buildFromTemplate([
         { label: trackLabel.slice(0, 64), enabled: false },
         { type: 'separator' },
@@ -817,7 +817,7 @@ function createWindow() {
         minWidth: 480,
         minHeight: 540,
         backgroundColor: '#07060d',
-        title: 'LYRICX Visualizer',
+        title: 'LyricXY Visualizer',
         ...(windowIcon ? { icon: windowIcon } : {}),
         webPreferences: {
             contextIsolation: true,

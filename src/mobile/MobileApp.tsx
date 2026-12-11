@@ -307,11 +307,11 @@ const MobileApp: React.FC = () => {
                 <div className="flex items-center gap-2.5">
                     <img
                         src="./icon.svg"
-                        alt="LYRICX"
+                        alt="LyricXY"
                         className="w-8 h-8 rounded-lg border border-white/15 bg-[#0e0b1a] object-contain"
                     />
                     <div>
-                        <p className="text-sm font-bold tracking-wide leading-none">LYRICX</p>
+                        <p className="text-sm font-bold tracking-wide leading-none">LyricXY</p>
                         <p className="text-[10px] font-mono text-cyan-300/80 uppercase tracking-widest mt-0.5">
                             {activeSourceLabel}
                         </p>
@@ -574,7 +574,7 @@ const MobileApp: React.FC = () => {
                             isDaylight={false}
                             audioPower={engine.audioPower}
                             audioBands={engine.audioBands}
-                            songTitle={engine.activeTrack?.title ?? 'LYRICX Stage'}
+                            songTitle={engine.activeTrack?.title ?? 'LyricXY Stage'}
                             songArtist={engine.activeTrack?.artist ?? 'Select a track or sync an external app'}
                             songAlbum={engine.activeTrack?.album ?? null}
                             coverUrl={engine.activeTrack?.coverUrl ?? null}

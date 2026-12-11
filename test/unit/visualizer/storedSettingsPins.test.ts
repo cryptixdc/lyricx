@@ -23,6 +23,7 @@ import { DEFAULT_MACHI_TUNING } from '@/components/visualizer/machi/types';
 import { DEFAULT_METAPHOR_TUNING } from '@/components/visualizer/metaphor/types';
 import { DEFAULT_CRT_TUNING } from '@/components/visualizer/crt/types';
 import { DEFAULT_FISHEYE_TUNING } from '@/components/visualizer/fisheye/types';
+import { DEFAULT_NEON_TUNING } from '@/components/visualizer/neon/types';
 import { DEFAULT_NEBBIA_TUNING } from '@/components/visualizer/nebbia/types';
 
 // test/unit/visualizer/storedSettingsPins.test.ts
@@ -166,6 +167,7 @@ const CURRENT: Record<string, unknown> = {
     metaphor_tuning: { ...DEFAULT_METAPHOR_TUNING, cutPace: 1.4, cameraMotion: 0.5, flow: 1.6, blobs: 0.4, halftone: 1.5, grain: 0.6, negative: !DEFAULT_METAPHOR_TUNING.negative, transitions: !DEFAULT_METAPHOR_TUNING.transitions, render: { scale: 0.75, antialias: 'global' } },
     crt_tuning: { ...DEFAULT_CRT_TUNING, palette: 'amber', scanlineIntensity: 1.4, curvature: 0.6, chromaticAberration: 1.5, glitchReactivity: 0.5, showBroadcastHud: !DEFAULT_CRT_TUNING.showBroadcastHud, render: { scale: 0.75, antialias: 'global' } },
     fisheye_tuning: { ...DEFAULT_FISHEYE_TUNING, palette: 'vapor', lensStrength: 1.35, chromaticSplit: 1.4, scanlineDepth: 1.2, motionBounce: 1.5, tvFrame: !DEFAULT_FISHEYE_TUNING.tvFrame, showChannelHud: !DEFAULT_FISHEYE_TUNING.showChannelHud, render: { scale: 0.75, antialias: 'global' } },
+    neon_tuning: { ...DEFAULT_NEON_TUNING, palette: 'synthwave', tubeGlow: 1.6, pulseIntensity: 1.4, laserSpeed: 1.5, tubeOutline: !DEFAULT_NEON_TUNING.tubeOutline, laserHorizon: !DEFAULT_NEON_TUNING.laserHorizon, render: { scale: 0.75, antialias: 'global' } },
     monet_background_tuning: {
         ...DEFAULT_MONET_BACKGROUND_TUNING,
         backgroundSource: 'uploaded-global', backgroundLayout: 'half-pane-gradient', backgroundBlurPx: 24, backgroundOverlayOpacity: 0.3,
@@ -200,6 +202,7 @@ const DEFAULTS: Record<string, unknown> = {
     metaphor_tuning: DEFAULT_METAPHOR_TUNING,
     crt_tuning: DEFAULT_CRT_TUNING,
     fisheye_tuning: DEFAULT_FISHEYE_TUNING,
+    neon_tuning: DEFAULT_NEON_TUNING,
     monet_background_tuning: DEFAULT_MONET_BACKGROUND_TUNING, nomand_background_tuning: DEFAULT_NOMAND_BACKGROUND_TUNING, latent_background_tuning: DEFAULT_LATENT_BACKGROUND_TUNING,
     sora_background_tuning: DEFAULT_SORA_BACKGROUND_TUNING,
 };
@@ -251,6 +254,7 @@ describe('what is read at start-up', () => {
             metaphor_tuning: json({ grain: 1.5 }),
             crt_tuning: json({ scanlineIntensity: 1.4 }),
             fisheye_tuning: json({ lensStrength: 1.4 }),
+            neon_tuning: json({ tubeGlow: 1.5 }),
             monet_background_tuning: json({ backgroundBlurPx: 10 }),
             nomand_background_tuning: json({ effect: 'dithering' }),
             latent_background_tuning: json({ displayMode: 'dithering' }),
@@ -350,6 +354,7 @@ describe('what is read at start-up', () => {
             metaphor_tuning: json({ cutPace: 9, cameraMotion: -1, flow: '1', blobs: null, halftone: 0, grain: 99, negative: 'yes', transitions: 0, render: { scale: 7, antialias: 'taa' } }),
             crt_tuning: json({ palette: 'neon', scanlineIntensity: 9, curvature: -1, chromaticAberration: 99, glitchReactivity: 'high', showBroadcastHud: 'yes', render: { scale: 7, antialias: 'taa' } }),
             fisheye_tuning: json({ palette: 'neon', lensStrength: 9, chromaticSplit: -1, scanlineDepth: 99, motionBounce: 'high', tvFrame: 'no', showChannelHud: 'yes', render: { scale: 7, antialias: 'taa' } }),
+            neon_tuning: json({ palette: 'ultraviolet', tubeGlow: 9, pulseIntensity: -1, laserSpeed: 99, tubeOutline: 'no', laserHorizon: 'yes', render: { scale: 7, antialias: 'taa' } }),
             monet_background_tuning: json({
                 backgroundSource: 'web', backgroundLayout: 'tiles', backgroundBlurPx: 999, backgroundOverlayOpacity: -1,
                 backgroundGrayscale: 4, backgroundSaturation: 9, backgroundWash: 'x', backgroundHalfPaneOffsetX: -999,
@@ -430,6 +435,7 @@ const UNITS: Array<{ key: string; field: string; set: string; reset: string; pat
     { key: 'metaphor_tuning', field: 'metaphorTuning', set: 'handleSetMetaphorTuning', reset: 'handleResetMetaphorTuning', patches: [{ grain: 0.4 }, { cutPace: 9, flow: -1, halftone: 0 }, { negative: false, transitions: false }, { negative: 'yes', blobs: Number.NaN }] },
     { key: 'crt_tuning', field: 'crtTuning', set: 'handleSetCrtTuning', reset: 'handleResetCrtTuning', patches: [{ scanlineIntensity: 1.4 }, { curvature: 9, chromaticAberration: -1, glitchReactivity: 5 }, { palette: 'amber', showBroadcastHud: false }, { palette: 'plasma', scanlineIntensity: Number.NaN }] },
     { key: 'fisheye_tuning', field: 'fisheyeTuning', set: 'handleSetFisheyeTuning', reset: 'handleResetFisheyeTuning', patches: [{ lensStrength: 1.4 }, { lensStrength: 9, chromaticSplit: -1, scanlineDepth: 5, motionBounce: -3 }, { palette: 'vapor', tvFrame: false, showChannelHud: false }, { palette: 'neon', lensStrength: Number.NaN }] },
+    { key: 'neon_tuning', field: 'neonTuning', set: 'handleSetNeonTuning', reset: 'handleResetNeonTuning', patches: [{ tubeGlow: 1.5 }, { tubeGlow: 9, pulseIntensity: -1, laserSpeed: 5 }, { palette: 'synthwave', tubeOutline: false, laserHorizon: false }, { palette: 'ultraviolet', tubeGlow: Number.NaN }] },
     { key: 'monet_background_tuning', field: 'monetBackgroundTuning', set: 'handleSetMonetBackgroundTuning', reset: 'handleResetMonetBackgroundTuning', patches: [{ backgroundBlurPx: 20 }, { backgroundBlurPx: 999, backgroundSaturation: -1, backgroundHalfPaneOffsetX: 99 }, { backgroundLayout: 'half-pane-gradient', backgroundWashColorMode: 'custom', backgroundWashCustomColor: 'AABBCC' }, { backgroundWashCustomColor: 'red', backgroundSource: 'web' }] },
     { key: 'nomand_background_tuning', field: 'nomandBackgroundTuning', set: 'handleSetNomandBackgroundTuning', reset: 'handleResetNomandBackgroundTuning', patches: [{ size: 5 }, { size: 999, colorSteps: 4.6, halftoneDotsRadius: 9, lensDistortionBulge: -9 }, { effect: 'paper-texture', ditheringType: '2x2', overlayEnabled: true }, { effect: 'blur', overlayOpacity: 4 }] },
     { key: 'latent_background_tuning', field: 'latentBackgroundTuning', set: 'handleSetLatentBackgroundTuning', reset: 'handleResetLatentBackgroundTuning', patches: [{ meshSpeed: 1.2 }, { ditheringSize: 99, ditheringOpacity: -1, meshSwirl: 4 }, { displayMode: 'dithering', colorSource: 'cover-only', enhancedBeatResponse: true }, { displayMode: 'stars' }] },
@@ -471,6 +477,7 @@ describe('what is written', () => {
         metaphor_tuning: 'notifications.metaphorReset',
         crt_tuning: 'notifications.crtReset',
         fisheye_tuning: 'notifications.fisheyeReset',
+        neon_tuning: 'notifications.neonReset',
         monet_background_tuning: 'notifications.monetBgReset',
         nomand_background_tuning: 'notifications.nomandBgReset', latent_background_tuning: 'notifications.latentBgReset',
         sora_background_tuning: null,

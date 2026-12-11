@@ -75,24 +75,24 @@ jobs:
             cat <<EOF > release-notes.md
           <div align="center">
 
-          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-ytm-banner.png" width="100%" alt="LYRICX ${TAG} — Fisheye Update">
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-ytm-banner.png" width="100%" alt="LyricXY ${TAG} — Neon Update">
 
           <br>
 
-          > **Spherical optics meet real-time music visualization.** 20 GPU lyric stages, hardware-convex **Fisheye TV** motion optics & **Android ${TAG}** Media3 + OLED AOD.
+          > **LyricXY unified identity + Neon gas-tube visuals.** 21 GPU lyric stages, additive **Neon** laser visualizer, hardware-convex **Fisheye TV** optics & **Android ${TAG}** Media3 + OLED AOD.
 
           </div>
 
           ---
 
           ## Downloads — ${TAG}
-          - **Windows:** \`LYRICX-Setup-${VERSION}.exe\`
-          - **macOS Apple Silicon / Intel:** \`LYRICX-${VERSION}-arm64.dmg\` / \`LYRICX-${VERSION}-x64.dmg\`
-          - **Linux:** \`LYRICX-${VERSION}-linux-x86_64.AppImage\` / \`LYRICX-${VERSION}-linux-amd64.deb\`
-          - **Android APKs:** \`LYRICX-${VERSION}-android.apk\` & \`LYRICX-VIS-${VERSION}-android.apk\`
+          - **Windows:** \`LyricXY-Setup-${VERSION}.exe\`
+          - **macOS Apple Silicon / Intel:** \`LyricXY-${VERSION}-arm64.dmg\` / \`LyricXY-${VERSION}-x64.dmg\`
+          - **Linux:** \`LyricXY-${VERSION}-linux-x86_64.AppImage\` / \`LyricXY-${VERSION}-linux-amd64.deb\`
+          - **Android APKs:** \`LyricXY-${VERSION}-android.apk\` & \`LyricXY-VIS-${VERSION}-android.apk\`
           EOF
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LYRICX ${TAG} — Fisheye Update" --notes-file release-notes.md
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG} — Neon Update" --notes-file release-notes.md
           fi
-          for file in release/LYRICX* release/latest*.yml; do
+          for file in release/LyricXY* release/latest*.yml; do
             [ -f "$file" ] && gh release upload "${TAG}" "$file" --repo cryptixdc/lyricx --clobber
           done

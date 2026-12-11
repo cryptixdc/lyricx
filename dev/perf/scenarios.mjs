@@ -46,6 +46,7 @@ const STYLES = [
     ['diorama', '镜台', 'three.js'],
     ['crt', 'Retro CRT', 'WebGL2 + 2D 画布'],
     ['fisheye', 'Fisheye TV', 'WebGL2 + 2D 画布'],
+    ['neon', 'Neon', '2D 加法发光画布'],
     ['still', 'Still', 'DOM，不画背景'],
 ];
 

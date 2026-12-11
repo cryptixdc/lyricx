@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag for the Visualizer edition'
         required: true
-        default: 'v1.3.0-visualizer'
+        default: 'v1.4.0-visualizer'
         type: string
 
 permissions:
@@ -48,7 +48,7 @@ jobs:
             cat <<EOF > release-notes.md
           <div align="center">
 
-          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-banner.png" width="100%" alt="LYRICX Visualizer $TAG">
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-banner.png" width="100%" alt="LyricXY Visualizer $TAG">
 
           <br>
 
@@ -56,29 +56,29 @@ jobs:
 
           <br>
 
-          > **"Where Spotify background playback meets 20 full-screen lyric visualizers, including the new Fisheye TV and zero-lag Retro CRT shaders."**
+          > **"Where Spotify background playback meets 21 full-screen lyric visualizers, including the new Neon, Fisheye TV, and zero-lag Retro CRT stages."**
 
           <br>
 
-          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-live.png" width="90%" alt="LYRICX Visualizer Live Preview">
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-live.png" width="90%" alt="LyricXY Visualizer Live Preview">
 
           </div>
 
           ---
 
-          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **20 lyric visualizer styles** (including the new motion-graphic WebGL2 **Fisheye TV** and zero-lag **Retro CRT** visualizers) and **6 animated backgrounds**.
+          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **21 lyric visualizer styles** (including the new **Neon** gas-tube stage, **Fisheye TV**, and **Retro CRT**) and **6 animated backgrounds**.
 
           ## Installers
 
           | Platform | Asset | Link |
           |---|---|---|
-          | **Windows (x64)** | \`LYRICX-VIS-Setup-$VERSION.exe\` | [Download .exe](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-Setup-$VERSION.exe) |
-          | **macOS (Apple Silicon)** | \`LYRICX-VIS-$VERSION-arm64.dmg\` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-arm64.dmg) |
-          | **macOS (Intel)** | \`LYRICX-VIS-$VERSION-x64.dmg\` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-x64.dmg) |
-          | **Linux (AppImage)** | \`LYRICX-VIS-$VERSION-linux-x86_64.AppImage\` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-linux-x86_64.AppImage) |
-          | **Linux (Debian/Ubuntu)** | \`LYRICX-VIS-$VERSION-linux-amd64.deb\` | [Download .deb](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LYRICX-VIS-$VERSION-linux-amd64.deb) |
+          | **Windows (x64)** | \`LyricXY-VIS-Setup-$VERSION.exe\` | [Download .exe](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LyricXY-VIS-Setup-$VERSION.exe) |
+          | **macOS (Apple Silicon)** | \`LyricXY-VIS-$VERSION-arm64.dmg\` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LyricXY-VIS-$VERSION-arm64.dmg) |
+          | **macOS (Intel)** | \`LyricXY-VIS-$VERSION-x64.dmg\` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LyricXY-VIS-$VERSION-x64.dmg) |
+          | **Linux (AppImage)** | \`LyricXY-VIS-$VERSION-linux-x86_64.AppImage\` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LyricXY-VIS-$VERSION-linux-x86_64.AppImage) |
+          | **Linux (Debian/Ubuntu)** | \`LyricXY-VIS-$VERSION-linux-amd64.deb\` | [Download .deb](https://github.com/cryptixdc/lyricx/releases/download/$TAG/LyricXY-VIS-$VERSION-linux-amd64.deb) |
           EOF
-            gh release create "$TAG" --repo cryptixdc/lyricx --title "LYRICX Visualizer $TAG — Spotify Edition" --notes-file release-notes.md
+            gh release create "$TAG" --repo cryptixdc/lyricx --title "LyricXY Visualizer $TAG — Spotify Edition" --notes-file release-notes.md
           fi
 
   desktop:
@@ -120,6 +120,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
         run: |
-          for file in release-visualizer/LYRICX-VIS*; do
+          for file in release-visualizer/LyricXY-VIS*; do
             [ -f "$file" ] && gh release upload "${{ needs.prepare.outputs.tag }}" "$file" --repo cryptixdc/lyricx --clobber
           done

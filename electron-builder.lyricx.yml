@@ -1,9 +1,9 @@
-# LYRICX release packaging.
+# LyricXY release packaging.
 # Deliberately excludes the upstream native extras (Steam Audio, MNN, Apple Music companion,
 # wallpaper helpers) that are not part of this YouTube-Music-only build.
 
 appId: top.izuna.lyricx
-productName: LYRICX
+productName: LyricXY
 directories:
   output: release
 files:
@@ -60,7 +60,7 @@ linux:
     - deb
   icon: build/icon.png
   category: AudioVideo
-  executableName: lyricx
+  executableName: lyricxy
   artifactName: ${productName}-${version}-linux-${arch}.${ext}
 publish:
   provider: github

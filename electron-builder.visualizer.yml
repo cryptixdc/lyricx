@@ -1,6 +1,6 @@
-# Visualizer (Spotify) edition packaging — separate from the YouTube-Music-only LYRICX build.
+# Visualizer (Spotify) edition packaging — separate from the YouTube-Music-only LyricXY build.
 appId: top.izuna.lyricx.visualizer
-productName: LYRICX Visualizer
+productName: LyricXY Visualizer
 extraMetadata:
   main: electron/visualizer/main.cjs
 files:
@@ -16,7 +16,7 @@ win:
   target:
     - nsis
   icon: build/icon.png
-  artifactName: LYRICX-VIS-Setup-${version}.${ext}
+  artifactName: LyricXY-VIS-Setup-${version}.${ext}
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
@@ -40,15 +40,15 @@ mac:
         - x64
         - arm64
   icon: build/icon.png
-  artifactName: LYRICX-VIS-${version}-${arch}.${ext}
+  artifactName: LyricXY-VIS-${version}-${arch}.${ext}
 linux:
   target:
     - AppImage
     - deb
   icon: build/icon.png
   category: AudioVideo
-  executableName: lyricx-visualizer
-  artifactName: LYRICX-VIS-${version}-linux-${arch}.${ext}
+  executableName: lyricxy-visualizer
+  artifactName: LyricXY-VIS-${version}-linux-${arch}.${ext}
 publish:
   provider: github
   owner: cryptixdc

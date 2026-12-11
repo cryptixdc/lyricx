@@ -1,16 +1,16 @@
-/* LYRICX Browser Studio & Interactive AOD Simulator — Real WebAudio FFT + LRC Parser + 4 Canvas Engines */
+/* LyricXY Browser Studio & Interactive AOD Simulator — Real WebAudio FFT + LRC Parser + Canvas Engines */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var DEFAULT_LRC = [
-    '[00:00.00]Fisheye signal bends the neon glass',
-    '[00:03.20]Every syllable snaps on the transient beat',
-    '[00:06.50]Twenty visual engines synced in real time',
-    '[00:09.80]Fisheye TV · Retro CRT · Nebbia · OLED AOD',
-    '[00:13.20]Built for Desktop Hi-Fi & Android Pocket Displays',
-    '[00:16.80]Drop your own track and LRC in Live Studio'
+    '[00:00.00]Electric neon gas tubes ignite on beat',
+    '[00:03.20]Every syllable locks into the transient wave',
+    '[00:06.50]Twenty one visual engines synced in real time',
+    '[00:09.80]Neon · Fisheye TV · Retro CRT · OLED AOD',
+    '[00:13.20]Rebuilt as LyricXY for Desktop Hi-Fi & Android',
+    '[00:16.80]Load your own track and LRC in Live Studio'
   ].join('\n');
 
   function parseLrc(text) {
@@ -212,7 +212,7 @@
         if (lines[i].t <= songTime + 0.15) lineIdx = i;
         else break;
       }
-      var curLine = lines[lineIdx] || { t: 0, text: 'LYRICX AUDIO ENGINE', words: ['LYRICX', 'AUDIO', 'ENGINE'] };
+      var curLine = lines[lineIdx] || { t: 0, text: 'LyricXY AUDIO ENGINE', words: ['LyricXY', 'AUDIO', 'ENGINE'] };
       var nextLine = lines[(lineIdx + 1) % Math.max(1, lines.length)];
       var nextT = lines[lineIdx + 1] ? lines[lineIdx + 1].t : curLine.t + 3.4;
       var lineProgress = Math.max(0, Math.min(1, (songTime - curLine.t) / Math.max(0.5, nextT - curLine.t)));
@@ -221,7 +221,47 @@
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      if (mode === 'fisheye') {
+      if (mode === 'neon') {
+        var nCx = W * 0.5;
+        var nCy = H * 0.46;
+        var neonAura = ctx.createRadialGradient(nCx, nCy, 16, nCx, nCy, Math.max(W, H) * 0.56);
+        neonAura.addColorStop(0, 'rgba(0, 245, 212, ' + (0.16 + bass * 0.24).toFixed(2) + ')');
+        neonAura.addColorStop(0.55, 'rgba(255, 42, 133, ' + (0.10 + energy * 0.16).toFixed(2) + ')');
+        neonAura.addColorStop(1, 'rgba(4, 6, 14, 0)');
+        ctx.fillStyle = neonAura;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sweeping 2D laser beams + bottom spectrum rails
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var side = 0; side < 2; side++) {
+          var ox = side === 0 ? W * 0.08 : W * 0.92;
+          var oy = H * 0.96;
+          for (var lb = 0; lb < 4; lb++) {
+            var phi = songTime * (0.8 + lb * 0.15) + side * 1.9 + lb * 0.8;
+            var ang = side === 0 ? (-Math.PI * 0.4 + Math.sin(phi) * 0.34) : (-Math.PI * 0.6 + Math.sin(phi) * 0.34);
+            var reach = Math.hypot(W, H);
+            ctx.strokeStyle = lb % 2 === 0 ? '#00f5d4' : '#ff2a85';
+            ctx.globalAlpha = 0.09 + bass * 0.16;
+            ctx.lineWidth = 1.6 + bass * 1.5;
+            ctx.beginPath();
+            ctx.moveTo(ox, oy);
+            ctx.lineTo(ox + Math.cos(ang) * reach, oy + Math.sin(ang) * reach);
+            ctx.stroke();
+          }
+        }
+        var nBars = 24;
+        var nStep = (W * 0.72) / nBars;
+        var nStart = W * 0.14;
+        for (var nb = 0; nb < nBars; nb++) {
+          var nMag = freqData[nb % freqData.length] / 255;
+          var nBh = Math.max(4, nMag * H * 0.14);
+          ctx.fillStyle = nb % 2 === 0 ? '#00f5d4' : '#ff2a85';
+          ctx.globalAlpha = 0.45 + nMag * 0.4;
+          ctx.fillRect(nStart + nb * nStep + 2, H * 0.88 - nBh, Math.max(3, nStep - 5), nBh);
+        }
+        ctx.restore();
+      } else if (mode === 'fisheye') {
         var fCx = W / 2;
         var fCy = H / 2;
         var rad = Math.min(W, H) * 0.44;
@@ -362,20 +402,23 @@
         ctx.textAlign = 'left';
       }
 
-      // Retro CRT / Fisheye TV scanlines & Broadcast HUD
-      if (mode === 'crt' || mode === 'fisheye') {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-        for (var sy = 0; sy < H; sy += 4) {
-          ctx.fillRect(0, sy, W, 1);
+      // Retro CRT / Fisheye TV / Neon scanlines & Broadcast HUD
+      if (mode === 'crt' || mode === 'fisheye' || mode === 'neon') {
+        if (mode !== 'neon') {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+          for (var sy = 0; sy < H; sy += 4) {
+            ctx.fillRect(0, sy, W, 1);
+          }
         }
         var mm = String(Math.floor(songTime / 60)).padStart(2, '0');
         var ss = String(Math.floor(songTime % 60)).padStart(2, '0');
         var ff = String(Math.floor((songTime * 30) % 30)).padStart(2, '0');
         ctx.font = '700 11px Orbitron, monospace';
-        ctx.fillStyle = mode === 'fisheye' ? pal.trail : '#ff3cac';
+        ctx.fillStyle = mode === 'neon' ? '#00f5d4' : (mode === 'fisheye' ? pal.trail : '#ff3cac');
         ctx.fillRect(16, 16, 7, 7);
-        ctx.fillStyle = pal.accent;
-        ctx.fillText((mode === 'fisheye' ? 'LIVE  CH-07  OPTIC  ' : 'REC  CH-04  ') + mm + ':' + ss + ':' + ff, 30, 20);
+        ctx.fillStyle = mode === 'neon' ? '#ffffff' : pal.accent;
+        var hudPrefix = mode === 'neon' ? 'NEON TUBE  //  LIVE  ' : (mode === 'fisheye' ? 'LIVE  CH-07  OPTIC  ' : 'REC  CH-04  ');
+        ctx.fillText(hudPrefix + mm + ':' + ss + ':' + ff, 30, 20);
         var dbVal = Math.round(-46 + Math.max(0.05, energy) * 44);
         ctx.textAlign = 'right';
         ctx.fillText((externalLoaded ? 'LOCAL AUDIO' : (synthPlaying ? 'WEBAUDIO SYNTH' : 'PREVIEW')) + ' · ' + dbVal + ' dB', W - 16, 20);
@@ -411,7 +454,7 @@
   }
 
   /* Mount Hero Live Stage */
-  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'fisheye', defaultPalette: 'rgb' });
+  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'neon', defaultPalette: 'rgb' });
   if (heroStage) {
     $$('[data-hero-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -432,7 +475,7 @@
   }
 
   /* Mount Full Studio Page (music.html) */
-  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'fisheye', defaultPalette: 'rgb' });
+  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'neon', defaultPalette: 'rgb' });
   if (studioStage) {
     $$('[data-studio-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {

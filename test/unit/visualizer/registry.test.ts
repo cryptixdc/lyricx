@@ -26,6 +26,7 @@ describe('visualizer registry', () => {
             'crt',
             'fisheye',
             'nebbia',
+            'neon',
             'metaphor',
             'classic',
             'cadenza',

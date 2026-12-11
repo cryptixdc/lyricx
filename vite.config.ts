@@ -344,9 +344,9 @@ export default async function viteConfig(_config: ConfigEnv): Promise<UserConfig
           navigateFallbackDenylist: [/^\/api(?:\/|$)/, /^\/__folia_cover\//]
         },
         manifest: {
-          name: 'LYRICX Music',
-          short_name: 'LYRICX',
-          description: 'A beautiful AI-themed music player',
+          name: 'LyricXY Music',
+          short_name: 'LyricXY',
+          description: 'Lyrics Reimagined — LyricXY Music & Visualizer',
           theme_color: '#09090b',
           background_color: '#09090b',
           display: 'standalone',

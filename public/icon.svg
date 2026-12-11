@@ -42,10 +42,12 @@
   <!-- Ambient bloom behind the mark -->
   <ellipse cx="248" cy="230" rx="128" ry="128" fill="#7C3AED" opacity="0.32" filter="url(#soft)"/>
 
-  <!-- LYRICX monogram: a confident L, drawn as two weight-balanced strokes -->
+  <!-- LyricXY monogram: glowing glass L paired with XY prism mark -->
   <g filter="url(#markGlow)">
-    <rect x="150" y="92" width="82" height="284" rx="17" fill="url(#stem)"/>
-    <rect x="150" y="352" width="212" height="56" rx="17" fill="url(#foot)"/>
+    <rect x="136" y="96" width="76" height="278" rx="17" fill="url(#stem)"/>
+    <rect x="136" y="346" width="210" height="54" rx="17" fill="url(#foot)"/>
+    <path d="M242 132 L302 212 M302 132 L242 212" stroke="#67E8F9" stroke-width="24" stroke-linecap="round"/>
+    <path d="M326 132 L362 184 L398 132 M362 184 L362 238" stroke="#F472B6" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- A lyric / sound-wave ribbon flowing through the foot -->

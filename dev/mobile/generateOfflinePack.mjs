@@ -9,13 +9,25 @@ const CHANNELS = 2;
 
 const TRACK_SPECS = [
     {
+        id: 'offline-neon-overdrive',
+        file: 'neon-overdrive.wav',
+        title: 'Neon Overdrive (Studio Mix)',
+        artist: 'LyricXY Synth Labs',
+        album: 'Gas-Tube Session',
+        bpm: 128,
+        durationSec: 65,
+        rootMidi: 43, // G2
+        scaleIntervals: [0, 3, 5, 7, 10, 12],
+        mode: 'neon',
+    },
+    {
         id: 'offline-fisheye-midnight',
         file: 'fisheye-midnight.wav',
         title: 'Fisheye Midnight (Studio Mix)',
-        artist: 'LYRICX Audio Engine',
+        artist: 'LyricXY Audio Engine',
         album: 'Optic Channel CH-07',
         bpm: 124,
-        durationSec: 112,
+        durationSec: 68,
         rootMidi: 45, // A2
         scaleIntervals: [0, 3, 5, 7, 10, 12],
         mode: 'fisheye',
@@ -24,10 +36,10 @@ const TRACK_SPECS = [
         id: 'offline-neon-signal',
         file: 'neon-signal.wav',
         title: 'Neon Signal (Phosphor Mix)',
-        artist: 'LYRICX Broadcast',
+        artist: 'LyricXY Broadcast',
         album: 'CRT Session Vol. 1',
         bpm: 116,
-        durationSec: 110,
+        durationSec: 68,
         rootMidi: 40, // E2
         scaleIntervals: [0, 2, 3, 7, 9, 12],
         mode: 'crt',
@@ -36,10 +48,10 @@ const TRACK_SPECS = [
         id: 'offline-ambient-drift',
         file: 'ambient-drift.wav',
         title: 'Ambient Drift (OLED Night)',
-        artist: 'LYRICX Spatial Lab',
+        artist: 'LyricXY Spatial Lab',
         album: 'Always-On Sessions',
         bpm: 92,
-        durationSec: 108,
+        durationSec: 68,
         rootMidi: 48, // C3
         scaleIntervals: [0, 4, 7, 11, 14, 16],
         mode: 'aod',

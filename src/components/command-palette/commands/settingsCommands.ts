@@ -194,7 +194,7 @@ export const settingsCommands: CommandPaletteCommand[] = [
         id: 'automix-toggle',
         group: 'settings',
         title: 'Smart transition',
-        description: 'Turn FOLIA smart transitions on or off',
+        description: 'Turn LyricXY smart transitions on or off',
         keywords: ['automix', 'blend', 'auto mix', 'transition', '智能过渡', '自动混音', '过渡', '开启过渡', 'znguodu'],
         execute: (_input, context) => {
             context.settings.toggleAutomix();
@@ -205,9 +205,9 @@ export const settingsCommands: CommandPaletteCommand[] = [
         id: 'transition-mode-crossfade',
         isAvailable: context => (context ? context.settings.transitionMode !== 'crossfade' : true),
         group: 'settings',
-        title: 'Transition mode: Folia Crossfade',
+        title: 'Transition mode: LyricXY Crossfade',
         description: 'Use the simple one-out one-in crossfade',
-        keywords: ['crossfade', 'folia crossfade', 'transition mode crossfade', '交叉淡化', '过渡模式交叉淡化', 'gdmscf'],
+        keywords: ['crossfade', 'lyricxy crossfade', 'transition mode crossfade', '交叉淡化', '过渡模式交叉淡化', 'gdmscf'],
         execute: (_input, context) => {
             if (context.settings.transitionMode === 'crossfade') return false;
             context.settings.setTransitionMode('crossfade');
@@ -218,9 +218,9 @@ export const settingsCommands: CommandPaletteCommand[] = [
         id: 'transition-mode-automix',
         isAvailable: context => (context ? context.settings.transitionMode !== 'automix' : true),
         group: 'settings',
-        title: 'Transition mode: Folia Automix',
+        title: 'Transition mode: LyricXY Automix',
         description: 'Analyse both tracks and mix them automatically',
-        keywords: ['automix', 'folia automix', 'transition mode automix', '自动混音', '过渡模式自动混音', 'gdmsauto'],
+        keywords: ['automix', 'lyricxy automix', 'transition mode automix', '自动混音', '过渡模式自动混音', 'gdmsauto'],
         execute: (_input, context) => {
             if (context.settings.transitionMode === 'automix') return false;
             context.settings.setTransitionMode('automix');
@@ -394,7 +394,7 @@ export const settingsCommands: CommandPaletteCommand[] = [
         'desktop-toggle-background-throttling',
         'settings',
         'Background throttling',
-        'Toggle throttling rendering and holding the lyric animation while Folia is minimised or hidden',
+        'Toggle throttling rendering and holding the lyric animation while LyricXY is minimised or hidden',
         ['throttle when hidden', 'pause lyrics when minimized', 'stop animation in background', 'power saving', '后台节流', '后台暂停歌词', '最小化停止动画', '省电'],
         context => context.settings.toggleBackgroundThrottling(),
         { platform: ['electron'] },

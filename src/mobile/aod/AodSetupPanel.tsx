@@ -127,7 +127,7 @@ const AodSetupPanel: React.FC<AodSetupPanelProps> = ({
                 <div className="flex items-center justify-between gap-3 py-1.5 border-t border-white/5">
                     <div className="min-w-0">
                         <p className="text-sm font-medium text-white">Android System Screen Saver (DreamService)</p>
-                        <p className="text-xs text-zinc-400">Pick LYRICX Ambient Lyrics in Display → Screen Saver when docked</p>
+                        <p className="text-xs text-zinc-400">Pick LyricXY Ambient Lyrics in Display → Screen Saver when docked</p>
                     </div>
                     <button
                         type="button"
