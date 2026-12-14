@@ -27,7 +27,7 @@
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('lyricx-site-theme', next); } catch (e) {}
-      showToast(next === 'light' ? 'GLASS DAYLIGHT PAPER MODE' : 'NEON DARK OBSIDIAN MODE');
+      showToast(next === 'light' ? 'MUNNAR MORNING MIST MODE' : 'MUNNAR TWILIGHT EMERALD MODE');
     });
   }
 
@@ -65,7 +65,7 @@
       ff = (ff + 1) % 30;
       var d = new Date();
       var pad = function (n) { return String(n).padStart(2, '0'); };
-      tcEl.textContent = 'TC ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ':' + pad(ff);
+      tcEl.textContent = 'MUNNAR // ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) + ':' + pad(ff);
     }, 66);
   }
 
@@ -105,8 +105,12 @@
   if (chBtns.length) {
     chBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var view = btn.getAttribute('data-ch-view');
+        if (view !== 'canvas') {
+          $$('[data-hero-mode]').forEach(function (m) { m.classList.remove('active'); });
+        }
         activateChannel(
-          btn.getAttribute('data-ch-view'),
+          view,
           btn.getAttribute('data-osd'),
           btn.getAttribute('data-ch-code')
         );
@@ -193,7 +197,7 @@
     });
   }
 
-  /* 20-Visualizer Matrix Filter (about.html) */
+  /* 22-Visualizer Matrix Filter (about.html) */
   var filterBtns = $$('[data-viz-filter]');
   if (filterBtns.length) {
     filterBtns.forEach(function (btn) {

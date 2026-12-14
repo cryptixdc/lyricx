@@ -9,8 +9,8 @@ const VisualizerKerala = React.lazy(() => import('./VisualizerKerala'));
 const KeralaSettingsPanel = React.lazy(() => import('./KeralaSettingsPanel'));
 
 // src/components/visualizer/kerala/entry.tsx
-// Registers the Kerala Munnar misty tea-hills Pixi WebGL visualizer: layered Western Ghats tea ridges,
-// drifting valley clouds, Attukad waterfall, deterministic Neelakurinji & firefly blooms & contour frame.
+// Registers the Kerala Munnar misty tea-hills Three.js 3D visualizer: layered Western Ghats tea ridges,
+// drifting volumetric light fog, Attukad waterfall, physics fireflies, 3D Neelakurinji blooms & motion-graphics lyrics.
 
 const PALETTE_LABEL_KEYS: Record<KeralaPalette, string> = {
     mist: 'options.keralaPaletteMist',

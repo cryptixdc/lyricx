@@ -8,7 +8,7 @@ export const KERALA_PALETTES = ['mist', 'neelakurinji', 'sunrise', 'monsoon', 't
 export type KeralaPalette = (typeof KERALA_PALETTES)[number];
 
 export interface KeralaTuning {
-    /** Offscreen canvas resolution and MSAA override passed into the Pixi WebGL host. */
+    /** Offscreen canvas resolution and MSAA override passed into the Three.js WebGL host. */
     render: LyricRenderOverride;
     /** Munnar seasonal landscape palette: Tea Mist, Neelakurinji Bloom, Kolukkumalai Sunrise, Monsoon, or App Theme. */
     palette: KeralaPalette;

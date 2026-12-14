@@ -18,6 +18,9 @@ export interface KeralaResolvedColors {
     frameCss: string;
     litCore: string;
     litGlow: string;
+    highlightAccentCss: string;
+    kurinjiHex: number;
+    kurinjiRimHex: number;
     unlitInk: string;
     mutedHud: string;
     fireflyHexes: number[];
@@ -57,6 +60,9 @@ export const resolveKeralaColors = (
                 frameCss: '#a78bfa',
                 litCore: '#f5f3ff',
                 litGlow: '#8b5cf6',
+                highlightAccentCss: '#fde68a',
+                kurinjiHex: 0x7c3aed,
+                kurinjiRimHex: 0xc4b5fd,
                 unlitInk: 'rgba(221, 214, 254, 0.44)',
                 mutedHud: 'rgba(196, 181, 253, 0.85)',
                 fireflyHexes: [0xa78bfa, 0xc084fc, 0x818cf8, 0xfde68a, 0xe879f9],
@@ -77,6 +83,9 @@ export const resolveKeralaColors = (
                 frameCss: '#fbbf24',
                 litCore: '#fffbeb',
                 litGlow: '#f59e0b',
+                highlightAccentCss: '#fde68a',
+                kurinjiHex: 0x8b5cf6,
+                kurinjiRimHex: 0xfde68a,
                 unlitInk: 'rgba(254, 243, 199, 0.44)',
                 mutedHud: 'rgba(253, 186, 116, 0.86)',
                 fireflyHexes: [0xfde68a, 0xfbbf24, 0xfb923c, 0xfca5a5],
@@ -97,6 +106,9 @@ export const resolveKeralaColors = (
                 frameCss: '#38bdf8',
                 litCore: '#ecfeff',
                 litGlow: '#22d3ee',
+                highlightAccentCss: '#a7f3d0',
+                kurinjiHex: 0x6366f1,
+                kurinjiRimHex: 0x67e8f9,
                 unlitInk: 'rgba(165, 243, 252, 0.42)',
                 mutedHud: 'rgba(103, 232, 249, 0.84)',
                 fireflyHexes: [0x67e8f9, 0x5eead4, 0xa7f3d0, 0xe0f2fe],
@@ -120,6 +132,9 @@ export const resolveKeralaColors = (
                 frameCss: theme.accentColor || '#34d399',
                 litCore: '#ffffff',
                 litGlow: theme.primaryColor || '#34d399',
+                highlightAccentCss: theme.accentColor || '#fde68a',
+                kurinjiHex: aHex,
+                kurinjiRimHex: 0xc4b5fd,
                 unlitInk: 'rgba(236, 253, 245, 0.42)',
                 mutedHud: 'rgba(209, 250, 229, 0.8)',
                 fireflyHexes: [pHex, aHex, sHex, 0xfef08a],
@@ -140,12 +155,15 @@ export const resolveKeralaColors = (
                 waterfallHex: 0x99f6e4,
                 frameHex: 0x6ee7b7,
                 frameCss: '#6ee7b7',
-                litCore: '#f0fdf4',
-                litGlow: '#10b981',
-                unlitInk: 'rgba(167, 243, 208, 0.42)',
-                mutedHud: 'rgba(110, 231, 183, 0.86)',
-                fireflyHexes: [0x6ee7b7, 0xfef08a, 0x34d399, 0xa7f3d0, 0x99f6e4],
-                petalHexes: [0x6ee7b7, 0xa78bfa, 0x34d399, 0xd1fae5],
+                litCore: '#f8fffb',
+                litGlow: '#34d399',
+                highlightAccentCss: '#fde68a',
+                kurinjiHex: 0x7c3aed,
+                kurinjiRimHex: 0xc4b5fd,
+                unlitInk: 'rgba(209, 250, 229, 0.42)',
+                mutedHud: 'rgba(167, 243, 208, 0.88)',
+                fireflyHexes: [0xfde68a, 0xfef08a, 0xbef264, 0x6ee7b7, 0xc4b5fd],
+                petalHexes: [0x8b5cf6, 0xa78bfa, 0xc4b5fd, 0x6366f1],
             };
     }
 };

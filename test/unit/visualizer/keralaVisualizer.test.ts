@@ -7,6 +7,13 @@ import {
     sampleMunnarMote,
     sampleMunnarRiseTrail,
 } from '../../../src/components/visualizer/kerala/keralaSceneModel';
+import {
+    createFireflySwarm,
+    createKurinjiHeroSwarm,
+    stepFireflies,
+    stepKurinjiSwarm,
+    stepSpring,
+} from '../../../src/components/visualizer/kerala/keralaPhysics';
 import { normalizeKeralaTuning } from '../../../src/components/visualizer/kerala/tuning';
 import {
     DEFAULT_KERALA_TUNING,
@@ -149,5 +156,28 @@ describe('Kerala Munnar deterministic mist, blossoms & Malayalam/CJK text prep',
             { text: 'mist,', spaceBefore: true },
             { text: 'Munnar', spaceBefore: true },
         ]);
+    });
+
+    it('advances 3D firefly, Neelakurinji blossom, and damped spring physics deterministically', () => {
+        const sp = { x: 0, v: 0 };
+        for (let i = 0; i < 60; i += 1) stepSpring(sp, 1, 180, 16, 1 / 60);
+        expect(sp.x).toBeGreaterThan(0.9);
+
+        const fireflies = createFireflySwarm('munnar-3d-seed', 24);
+        const kurinji = createKurinjiHeroSwarm('munnar-3d-seed', 12);
+        const f0 = { ...fireflies[0]! };
+        const k0 = { ...kurinji[0]! };
+        stepFireflies(fireflies, 1.5, 0.016, 0.6, 0.4);
+        stepKurinjiSwarm(kurinji, 1.5, 0.016, 0.6, 0.4);
+        expect(fireflies[0]!.x).not.toBe(f0.x);
+        expect(kurinji[0]!.ry).not.toBe(k0.ry);
+
+        // Non-finite or oversized dt must never poison spring or swarm coordinates
+        const badSpring = { x: Number.NaN, v: Number.NaN };
+        expect(stepSpring(badSpring, 2, 180, 16, 10)).toBe(2);
+        stepFireflies(fireflies, 2, Number.NaN, 0.5, 0.2);
+        stepKurinjiSwarm(kurinji, 2, Number.NaN, 0.5, 0.2);
+        expect(Number.isFinite(fireflies[0]!.x)).toBe(true);
+        expect(Number.isFinite(kurinji[0]!.ry)).toBe(true);
     });
 });

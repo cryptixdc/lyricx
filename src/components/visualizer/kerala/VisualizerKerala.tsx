@@ -12,12 +12,12 @@ import { useVisualizerSongCommit } from '../songHandover';
 import { resolveSubtitleFontSizes } from '../subtitleFontSizes';
 import VisualizerShell from '../VisualizerShell';
 import VisualizerSubtitleOverlay from '../VisualizerSubtitleOverlay';
-import type { KeralaLyricsFrame, KeralaPixiRuntime, KeralaSongContext } from './createKeralaPixiRuntime';
+import type { KeralaLyricsFrame, KeralaSongContext, KeralaThreeRuntime } from './createKeralaThreeRuntime';
 import { prepareKeralaLine } from './keralaSceneModel';
 import type { KeralaTuning } from './types';
 
 // src/components/visualizer/kerala/VisualizerKerala.tsx
-// React shell binding Kerala Munnar Pixi WebGL runtime, song handover, seek listener, and subtitle overlay.
+// React shell binding Kerala Munnar Three.js 3D WebGL runtime, song handover, seek listener, and subtitle overlay.
 
 interface VisualizerKeralaProps extends VisualizerSharedProps {
     keralaTuning: KeralaTuning;
@@ -67,7 +67,7 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
         currentTime,
         readyGraceMs: 2500,
     });
-    const committedSeed = String(committedSong.seed ?? 'kerala');
+    const committedSeed = committedSong.seed ? String(committedSong.seed) : 'kerala';
     const committedLines = committedSong.isInstrumental ? [] : committedSong.lines;
 
     const { activeLine, recentCompletedLine, nextLines } = useVisualizerRuntime({
@@ -109,15 +109,15 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
         [committedLines, committedSeed, theme],
     );
 
-    const runtimeRef = useVisualizerPixiHost<KeralaPixiRuntime, KeralaSongContext>({
+    const runtimeRef = useVisualizerPixiHost<KeralaThreeRuntime, KeralaSongContext>({
         hostRef,
         label: 'Kerala',
         rebuildKey: [currentTime, antialias],
         song: songContext,
         create: async (host, song, signal) => {
-            const { KeralaPixiRuntime } = await import('./createKeralaPixiRuntime');
+            const { KeralaThreeRuntime } = await import('./createKeralaThreeRuntime');
             const latest = latestRef.current;
-            const runtime = await KeralaPixiRuntime.create({
+            const runtime = await KeralaThreeRuntime.create({
                 host,
                 song,
                 tuning: latest.tuning,
@@ -130,6 +130,7 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
                 renderScale: latest.renderScale,
                 antialias,
                 signal,
+                onContextLost: () => setRuntimeFailed(true),
             });
             runtime.setAudioSources(latestRef.current.audioPower, latestRef.current.audioBands);
             runtime.setLyrics(latestRef.current.lyricsFrame);
@@ -173,7 +174,8 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
     }), [currentTime, paused, reducedMotion, runtimeRef, staticMode]);
 
     const fontSizes = resolveSubtitleFontSizes(lyricsFontScale);
-    const fallbackText = currentLineIndex >= 0 && currentLineIndex < lines.length ? lines[currentLineIndex]!.fullText : '';
+    const currentLine = currentLineIndex >= 0 && currentLineIndex < lines.length ? lines[currentLineIndex] : undefined;
+    const fallbackText = currentLine ? currentLine.fullText : '';
 
     return (
         <VisualizerShell
