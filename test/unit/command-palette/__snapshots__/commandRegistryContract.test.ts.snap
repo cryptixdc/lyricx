@@ -268,6 +268,7 @@ exports[`command palette registry contract > keeps the registered command order 
   "visualizer-tempera",
   "visualizer-lumiere",
   "visualizer-hanabi",
+  "visualizer-kerala",
   "visualizer-machi",
   "visualizer-crt",
   "visualizer-fisheye",

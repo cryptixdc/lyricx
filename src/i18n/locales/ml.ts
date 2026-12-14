@@ -40,7 +40,25 @@ export default {
         fisheyeLensStrength: "ഫിഷ്ഐ ലെൻസ് വളവ്",
         fisheyeChromaticSplit: "എഡ്ജ് പ്രിസം സ്പ്ലിറ്റ്",
         fisheyeScanlineDepth: "സ്കാൻലൈൻ ആഴം",
-        fisheyeMotionBounce: "മോഷൻ ഗ്രാഫിക്സ് ബൗൺസ്"
+        fisheyeMotionBounce: "മോഷൻ ഗ്രാഫിക്സ് ബൗൺസ്",
+        keralaSettings: "കേരള മൂന്നാർ",
+        keralaColorSection: "മൂന്നാർ നിറങ്ങളും ഫ്രെയിമും",
+        keralaPalette: "പർവ്വത സീസൺ",
+        keralaPaletteMist: "തേയില മഞ്ഞ്",
+        keralaPaletteNeelakurinji: "നീലക്കുറിഞ്ഞി വസന്തം",
+        keralaPaletteSunrise: "കൊളുക്കുമലൈ ഉദയം",
+        keralaPaletteMonsoon: "മഴക്കാല വെള്ളച്ചാട്ടം",
+        keralaPaletteTheme: "തീം",
+        keralaMountainFrame: "മലനിര ഫ്രെയിം",
+        keralaWaterfall: "പശ്ചിമഘട്ട വെള്ളച്ചാട്ടം",
+        keralaStageSection: "തേയിലത്തോട്ടം, മഞ്ഞ് & മിന്നാമിനുങ്ങ്",
+        keralaFireflyAmount: "നീലക്കുറിഞ്ഞിയും മിന്നാമിനുങ്ങും",
+        keralaMistDensity: "താഴ്‌വരയിലെ മൂടൽമഞ്ഞ്",
+        keralaBreezeSway: "മലങ്കാറ്റും പൂവിതളുകളും",
+        keralaTextMotion: "വരികളുടെ ചലനം",
+        keralaSkySection: "ആകാശവും തിളക്കവും",
+        keralaSky: "മലമുകളിലെ ആകാശം",
+        keralaBloom: "കോറസ് തിളക്കം"
     },
     home: {
         ...en.home,
@@ -107,7 +125,8 @@ export default {
         noLyricsAvailable: "വരികൾ ലഭ്യമല്ല",
         selectPlaceholder: "തിരഞ്ഞെടുക്കുക...",
         visualizerCrt: "റെട്രോ CRT",
-        visualizerFisheye: "ഫിഷ്ഐ TV"
+        visualizerFisheye: "ഫിഷ്ഐ TV",
+        visualizerKerala: "കേരള മൂന്നാർ"
     },
     player: {
         ...en.player,
@@ -1512,6 +1531,29 @@ export default {
     },
     "releaseNotes": {
         ...en.releaseNotes,
+        "v1_5_0": {
+            "intro": "LyricXY 1.5.0 'Munnar Update'-ലേക്ക് സ്വാഗതം—Hanabi നിലനിർത്തിക്കൊണ്ട് തന്നെ 22-ാമത് വിഷ്വലൈസറായി കേരള മൂന്നാർ (Kerala Munnar) അവതരിപ്പിക്കുന്നു: മൂന്നാർ തേയിലത്തോട്ടങ്ങൾ, ആറ്റുകാട് വെള്ളച്ചാട്ടം, കോടമഞ്ഞ്, നീലക്കുറിഞ്ഞി പൂക്കൾ എന്നിവ ഡെസ്ക്ടോപ്പിലും Android-ലും.",
+            "keralaMunnarStyle": {
+                "title": "പുതിയ വരി ശൈലി: കേരള മൂന്നാർ",
+                "description": "മൂന്നാർ കുന്നുകളും വെള്ളച്ചാട്ടവും കോടമഞ്ഞും നീലക്കുറിഞ്ഞി വെളിച്ചവും ചേർന്ന Pixi WebGL സ്റ്റേജ്—മലയാളം ലിപികൾ മുറിയാതെ തെളിയുന്ന വരികൾക്കൊപ്പം."
+            },
+            "hanabiPreserved": {
+                "title": "Hanabi നിലനിർത്തിക്കൊണ്ട് 22 വിഷ്വലൈസറുകൾ",
+                "description": "Hanabi ഒഴിവാക്കാതെ തന്നെ 22-ാമത് ശൈലിയായി കേരള മൂന്നാർ ചേർത്തു; ഒപ്പം 6 പ്രൊസീജ്യറൽ ബാക്ക്ഗ്രൗണ്ടുകളും."
+            },
+            "munnarPalettes": {
+                "title": "മൂന്നാർ നിറക്കൂട്ടുകളും ക്വിക്ക് കൺട്രോളുകളും",
+                "description": "Tea Mist, Neelakurinji Bloom, Kolukkumalai Sunrise, Monsoon Waterfall, Theme എന്നിവയിലേക്ക് ഉടനടി മാറാനും കോടമഞ്ഞും വെള്ളച്ചാട്ടവും നിയന്ത്രിക്കാനും QuickControls."
+            },
+            "androidUpgrade": {
+                "title": "Android v1.5.0 Build 8 + മൂന്നാർ ട്രാക്ക്",
+                "description": "Munnar Mist (Tea Hills Mix) ലോസ്‌ലെസ്സ് ഡെമോ ട്രാക്ക്, Media3 ലോക്ക്സ്ക്രീൻ & OLED AOD പിന്തുണ."
+            },
+            "visualizerEdition": {
+                "title": "LyricXY Visualizer & Web Studio",
+                "description": "SMTC, AppleScript, MPRIS വഴി Spotify-യുമായി 22 വിഷ്വലൈസറുകളും സിങ്ക് ചെയ്യുന്നു."
+            }
+        },
         "v1_4_0": {
             "intro": "LyricXY 1.4.0 'Neon Update'-ലേക്ക് സ്വാഗതം—പൂർണ്ണമായ LyricXY റീബ്രാൻഡ്, പുതിയ Neon ഗ്യാസ്-ട്യൂബ് വിഷ്വലൈസർ (#21), Android-ൽ Neon Overdrive ഓഫ്‌ലൈൻ ട്രാക്ക്, Glass + Retro വെബ്‌സൈറ്റ്.",
             "neonStyle": {

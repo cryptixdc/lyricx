@@ -282,6 +282,7 @@
 - `src/components/visualizer/fisheye/entry.tsx`
 - `src/components/visualizer/fume/entry.tsx`
 - `src/components/visualizer/hanabi/entry.tsx`
+- `src/components/visualizer/kerala/entry.tsx`
 - `src/components/visualizer/lumiere/entry.tsx`
 - `src/components/visualizer/machi/entry.tsx`
 - `src/components/visualizer/metaphor/entry.tsx`
@@ -311,6 +312,7 @@
 - `src/components/visualizer/fisheye/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
+- `src/components/visualizer/kerala/tuning.ts`
 - `src/components/visualizer/lumiere/tuning.ts`
 - `src/components/visualizer/machi/tuning.ts`
 - `src/components/visualizer/metaphor/tuning.ts`
@@ -340,6 +342,7 @@
 - `src/components/visualizer/fisheye/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
+- `src/components/visualizer/kerala/tuning.ts`
 - `src/components/visualizer/lumiere/tuning.ts`
 - `src/components/visualizer/machi/tuning.ts`
 - `src/components/visualizer/metaphor/tuning.ts`

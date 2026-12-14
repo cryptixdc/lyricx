@@ -573,6 +573,7 @@ export default {
     "crtReset": "Retro CRT tuning reset",
     "fisheyeReset": "Fisheye TV tuning reset",
     "neonReset": "Neon tuning reset",
+    "keralaReset": "Kerala Munnar tuning reset",
     "hanabiReset": "Hanabi tuning reset",
     "machiReset": "Machi tuning reset",
     "uploadEmojiFirst": "Please upload a custom emoji pack first",
@@ -1160,6 +1161,7 @@ export default {
       "visualizer-crt": { "title": "Visualizer: Retro CRT", "description": "Switch to the Retro CRT broadcast monitor visualizer" },
       "visualizer-fisheye": { "title": "Visualizer: Fisheye TV", "description": "Switch to the Fisheye TV convex lens & motion-graphics visualizer" },
       "visualizer-neon": { "title": "Visualizer: Neon", "description": "Switch to the gas-discharge Neon tube & laser-horizon visualizer" },
+      "visualizer-kerala": { "title": "Visualizer: Kerala Munnar", "description": "Switch to Kerala Munnar misty tea hills, Neelakurinji blossoms & waterfall stage" },
       "visualizer-hanabi": { "title": "Visualizer: Hanabi", "description": "Switch to the Hanabi fireworks lyric PV" },
       "visualizer-machi": { "title": "Visualizer: Machi", "description": "Switch to the Machi town dioramas" },
       "desktop-toggle-remote-control": { "title": "Toggle remote control window", "description": "Open or close the remote control window" },
@@ -1288,6 +1290,7 @@ export default {
     "visualizerCrt": "Retro CRT",
     "visualizerFisheye": "Fisheye TV",
     "visualizerNeon": "Neon",
+    "visualizerKerala": "Kerala Munnar",
     "visualizerHanabi": "Hanabi",
     "visualizerMachi": "Machi",
     "cadenzeTuning": "Mindscape Tuning",
@@ -3805,6 +3808,24 @@ export default {
     "neonTubeGlow": "Tube Bloom Strength",
     "neonPulseIntensity": "Beat Strobe Surge",
     "neonLaserSpeed": "Laser Sweep Speed",
+    "keralaSettings": "Kerala Munnar",
+    "keralaColorSection": "Munnar Palette & Contour Frame",
+    "keralaPalette": "Mountain Season",
+    "keralaPaletteMist": "Tea Mist",
+    "keralaPaletteNeelakurinji": "Neelakurinji Bloom",
+    "keralaPaletteSunrise": "Kolukkumalai Sunrise",
+    "keralaPaletteMonsoon": "Monsoon Waterfall",
+    "keralaPaletteTheme": "Theme",
+    "keralaMountainFrame": "Tea-Green Contour Frame",
+    "keralaWaterfall": "Western Ghats Waterfall",
+    "keralaStageSection": "Tea Hills, Mist & Blossoms",
+    "keralaFireflyAmount": "Neelakurinji & Valley Fireflies",
+    "keralaMistDensity": "Drifting Valley Mist",
+    "keralaBreezeSway": "Mountain Breeze & Petals",
+    "keralaTextMotion": "Mist Lyric Lift",
+    "keralaSkySection": "Ghats Sky & Glow",
+    "keralaSky": "Highland Sky Opacity",
+    "keralaBloom": "Chorus Mist Glow",
     "lyricRenderFollowGlobal": "Follow global",
     "lyricRenderScaleStyleHint": "How many times the resolution this style draws at; above 1× supersamples. Follow global uses the setting in Performance & motion (now {{value}}).",
     "lyricAntialiasStyleHint": "Follow global uses the setting in Performance & motion (now {{value}}).",
@@ -4322,6 +4343,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Private QQ Music Playlists",
         "description": "When signed in, your own private playlists now load their songs, with real paging. Self-hosted backends must run qq-music-api 3.1.2 or later; older backends fall back automatically, and a playlist that cannot be read now says it is not public instead of silently showing as empty."
+      }
+    },
+    "v1_5_0": {
+      "intro": "Welcome to LyricXY 1.5.0, the Munnar Update—introducing our 22nd built-in visualizer Kerala Munnar alongside Hanabi, bringing Western Ghats terraced tea slopes, Attukad waterfall cascades, valley mist, and Neelakurinji blooms to Desktop, Visualizer Companion, and Android.",
+      "keralaMunnarStyle": {
+        "title": "New lyric style: Kerala Munnar",
+        "description": "Deterministic Pixi WebGL atmospheric stage with layered Munnar tea hills, Attukad waterfall shimmer, drifting valley mist, Neelakurinji & firefly blossoms, contour border, and Malayalam/CJK grapheme-safe highlights."
+      },
+      "hanabiPreserved": {
+        "title": "Hanabi & 22-engine lineup",
+        "description": "Hanabi remains intact right beside Kerala Munnar—bringing the full suite to 22 synchronized visualizers and 6 procedural backgrounds."
+      },
+      "munnarPalettes": {
+        "title": "Munnar seasonal palettes & controls",
+        "description": "Switch between Tea Mist, Neelakurinji Bloom, Kolukkumalai Sunrise, Monsoon Waterfall, and Theme with QuickControls for mist, waterfall, fireflies, and contour framing."
+      },
+      "androidUpgrade": {
+        "title": "Android v1.5.0 Build 8 + Munnar WAV track",
+        "description": "Includes bundled Munnar Mist (Tea Hills Mix) lossless stereo demo alongside Neon Overdrive, Media3 ExoPlayer lockscreen controls, and pure #000000 OLED AOD."
+      },
+      "visualizerEdition": {
+        "title": "LyricXY Visualizer & Web Studio",
+        "description": "All 22 visualizers synced with Spotify via SMTC, AppleScript, and MPRIS, plus an interactive Kerala Munnar preset inside the Web Studio."
       }
     },
     "v1_4_0": {

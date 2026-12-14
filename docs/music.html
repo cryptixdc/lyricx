@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Aman &amp; Aaron">
 <title>LyricXY Tape Studio — Live 2D WebAudio Visualizer</title>
-<meta name="description" content="Test the interactive 2D LyricXY v1.4.0 Neon, Fisheye TV, Retro CRT, Nebbia, Classic, and Ring stages in Chrome or Safari. Upload local MP3/WAV + LRC or run the built-in synth.">
+<meta name="description" content="Test the interactive 2D LyricXY v1.5.0 Kerala Munnar, Neon, Fisheye TV, Retro CRT, Nebbia, Classic, and Ring stages in Chrome or Safari. Upload local MP3/WAV + LRC or run the built-in synth.">
 <link rel="canonical" href="https://lyricxy.github.io/music.html">
 <meta property="og:site_name" content="LyricXY">
 <meta property="og:type" content="website">
@@ -31,7 +31,7 @@
     <div class="hud-links" id="hudLinks">
       <a href="index.html">HOME</a>
       <a href="music.html" class="active">TAPE DECK</a>
-      <a href="about.html">21 ENGINES</a>
+      <a href="about.html">22 ENGINES</a>
       <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
@@ -42,15 +42,15 @@
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-glass btn-glass-primary btn-sm hud-cta-desktop">GET v1.4.0</a>
+      <a href="download.html" class="btn-glass btn-glass-primary btn-sm hud-cta-desktop">GET v1.5.0</a>
       <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </nav>
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="index.html">HOME // OVERVIEW</a>
     <a href="music.html">TAPE DECK // LIVE STUDIO</a>
-    <a href="about.html">21 ENGINES &amp; TECH</a>
-    <a href="download.html">DOWNLOAD v1.4.0 BUILDS</a>
+    <a href="about.html">22 ENGINES &amp; TECH</a>
+    <a href="download.html">DOWNLOAD v1.5.0 BUILDS</a>
   </div>
 </header>
 
@@ -58,11 +58,11 @@
   <div class="ticker-track">
     <span>◆ TAPE DECK STUDIO // REAL WEBAUDIO FFT</span>
     <span>◆ DROP LOCAL MP3 / WAV / FLAC + LRC</span>
-    <span>◆ NEON GAS-TUBE · FISHEYE TV · RETRO CRT · NEBBIA · CLASSIC · RING</span>
+    <span>◆ KERALA MUNNAR · NEON GAS-TUBE · FISHEYE TV · RETRO CRT · NEBBIA · CLASSIC · RING</span>
     <span>◆ ZERO SERVER UPLOADS</span>
     <span>◆ TAPE DECK STUDIO // REAL WEBAUDIO FFT</span>
     <span>◆ DROP LOCAL MP3 / WAV / FLAC + LRC</span>
-    <span>◆ NEON GAS-TUBE · FISHEYE TV · RETRO CRT · NEBBIA · CLASSIC · RING</span>
+    <span>◆ KERALA MUNNAR · NEON GAS-TUBE · FISHEYE TV · RETRO CRT · NEBBIA · CLASSIC · RING</span>
   </div>
 </div>
 
@@ -71,7 +71,7 @@
     <div class="wrap">
       <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> LIVE 2D WEBAUDIO DECK</span>
       <h1>INTERACTIVE <span class="chroma-text">TAPE STUDIO.</span></h1>
-      <p class="page-sub">Preview <strong>Neon Tube</strong>, <strong>Fisheye TV</strong>, <strong>Retro CRT</strong>, Nebbia, Classic, and Ring directly on a 2D analog deck. Drop your own audio track and timed LRC file inside Chrome or Safari.</p>
+      <p class="page-sub">Preview <strong>Kerala Munnar</strong>, <strong>Neon Tube</strong>, <strong>Fisheye TV</strong>, <strong>Retro CRT</strong>, Nebbia, Classic, and Ring directly on a 2D analog deck. Drop your own audio track and timed LRC file inside Chrome or Safari.</p>
       <div class="page-meta">
         <span>REAL ANALYSERNODE FFT</span>
         <span>LOCAL AUDIO + LRC PARSER</span>
@@ -85,7 +85,8 @@
       <div class="studio-shell">
         <div class="studio-topbar">
           <div class="studio-styles" role="group" aria-label="Visualizer preset">
-            <button type="button" class="ch-btn active" data-studio-mode="neon">Neon Tube</button>
+            <button type="button" class="ch-btn active" data-studio-mode="kerala">Kerala Munnar</button>
+            <button type="button" class="ch-btn" data-studio-mode="neon">Neon Tube</button>
             <button type="button" class="ch-btn" data-studio-mode="fisheye">Fisheye TV</button>
             <button type="button" class="ch-btn" data-studio-mode="crt">Retro CRT</button>
             <button type="button" class="ch-btn" data-studio-mode="nebbia">Nebbia Ink</button>
@@ -106,7 +107,7 @@
         <div class="studio-controls">
           <button type="button" class="btn btn-primary btn-sm" id="studioPlayBtn">▶ PLAY DEMO SYNTH</button>
           <div style="font-family:var(--mono);font-size:12px;color:var(--amber)" id="studioTrackLabel">BUILT-IN SYNTH DECK // READY</div>
-          <a href="download.html" class="btn btn-sm">GET ALL 21 ON DESKTOP / ANDROID</a>
+          <a href="download.html" class="btn btn-sm">GET ALL 22 ON DESKTOP / ANDROID</a>
         </div>
 
         <div class="studio-upload-bar">
@@ -139,18 +140,18 @@
       </div>
       <div class="deck-grid">
         <article class="tape-card reveal">
+          <div class="tape-head"><span>KERALA MUNNAR // CH-22</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
+          <div class="tape-screen"><img src="assets/kerala-preview.png" alt="Kerala Munnar Western Ghats tea hills output"></div>
+          <div class="tape-body"><h3>Kerala Munnar Tea Hills</h3><p>Layered Western Ghats ridges, Attukad cliff waterfall shimmer, mist &amp; Neelakurinji blooms.</p></div>
+        </article>
+        <article class="tape-card reveal">
           <div class="tape-head"><span>NEON TUBE // CH-21</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
           <div class="tape-screen"><img src="assets/neon-preview.png" alt="Neon gas-tube visualizer output"></div>
           <div class="tape-body"><h3>Neon Gas-Tube Engine</h3><p>Additive 2D bloom tubes, beat-synced laser fans, and twin edge EQ meters.</p></div>
         </article>
         <article class="tape-card reveal">
-          <div class="tape-head"><span>FISHEYE TV // CH-07</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
-          <div class="tape-screen"><img src="assets/fisheye-preview.png" alt="Fisheye TV curved convex output"></div>
-          <div class="tape-body"><h3>Fisheye Barrel Lens</h3><p>Convex glass curvature with RGB aberration halo and curved spectrum meters.</p></div>
-        </article>
-        <article class="tape-card reveal">
-          <div class="tape-head"><span>ANDROID // BUILD 7</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
-          <div class="tape-screen portrait"><img src="assets/mobile-stage.png" alt="LyricXY Android stage running Neon Overdrive"></div>
+          <div class="tape-head"><span>ANDROID // BUILD 8</span><span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span></div>
+          <div class="tape-screen portrait"><img src="assets/mobile-stage.png" alt="LyricXY Android v1.5.0 stage"></div>
           <div class="tape-body"><h3>Android Media3 Stage</h3><p>Full-screen GPU stage running natively inside Android WebView + MediaSession.</p></div>
         </article>
       </div>
@@ -165,13 +166,13 @@
       <h2>“THE EXPERIENCE ENDS.<br><span class="chroma-text">THE MUSIC DOESN'T.”</span></h2>
     </div>
     <div class="footer-grid">
-      <div><h4>BROADCAST DECKS</h4><a href="index.html">HOME // WORKSTATION</a><a href="music.html">TAPE DECK // STUDIO</a><a href="about.html">21 ENGINES CATALOG</a><a href="download.html">DOWNLOAD v1.4.0</a></div>
-      <div><h4>GITHUB &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.4.0" target="_blank" rel="noopener">RELEASE v1.4.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.4.0-visualizer" target="_blank" rel="noopener">RELEASE v1.4.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
+      <div><h4>BROADCAST DECKS</h4><a href="index.html">HOME // WORKSTATION</a><a href="music.html">TAPE DECK // STUDIO</a><a href="about.html">22 ENGINES CATALOG</a><a href="download.html">DOWNLOAD v1.5.0</a></div>
+      <div><h4>GITHUB &amp; RELEASES</h4><a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.5.0" target="_blank" rel="noopener">RELEASE v1.5.0 ↗</a><a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.5.0-visualizer" target="_blank" rel="noopener">RELEASE v1.5.0-visualizer ↗</a><a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a></div>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> LyricXY — OPEN SOURCE AUDIO ENGINE</span>
-    <span>DEVELOPED BY AMAN &amp; AARON · v1.4.0</span>
+    <span>DEVELOPED BY AMAN &amp; AARON · v1.5.0</span>
     <button type="button" class="back-top" id="backTop">▲ TOP</button>
   </div>
 </footer>

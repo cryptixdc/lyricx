@@ -79,4 +79,21 @@ export const OFFLINE_STUDIO_TRACKS: OfflineStudioTrack[] = [
             '[00:20.00]Warm harmonic chords drifting into late night hours',
         ].join('\n'),
     },
+    {
+        id: 'offline-kerala-munnar',
+        title: 'Munnar Mist (Tea Hills Mix)',
+        artist: 'LyricXY Western Ghats Lab',
+        album: 'Neelakurinji Sessions',
+        durationSec: 66,
+        uri: './offline-pack/munnar-mist.wav',
+        recommendedMode: 'kerala',
+        lrcText: [
+            '[00:00.00]<00:00.00>Silver <00:00.65>mist <00:01.30>drifts <00:01.95>across <00:02.60>Munnar <00:03.30>hills',
+            '[00:04.20]<00:04.20>Neelakurinji <00:05.00>blooms <00:05.70>glow <00:06.30>above <00:07.00>terraced <00:07.80>tea',
+            '[00:08.80]<00:08.80>മൂന്നാർ <00:09.60>മലനിരകളിൽ <00:10.50>തണുത്ത <00:11.30>മഞ്ഞും <00:12.10>അരുവിയും',
+            '[00:13.20]<00:13.20>Twenty <00:13.80>two <00:14.40>visualizers <00:15.20>including <00:16.00>Hanabi <00:16.80>and <00:17.40>Kerala',
+            '[00:18.40]<00:18.40>Attukad <00:19.20>waterfalls <00:20.00>shimmer <00:20.80>on <00:21.40>twilight <00:22.20>cliffs',
+            '[00:23.20]<00:23.20>Western <00:23.90>Ghats <00:24.60>evening <00:25.30>synced <00:26.00>to <00:26.70>every <00:27.40>beat',
+        ].join('\n'),
+    },
 ];

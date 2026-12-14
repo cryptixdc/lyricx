@@ -573,6 +573,7 @@ export default {
     "crtReset": "复古显像管参数已重置",
     "fisheyeReset": "鱼眼电视参数已重置",
     "neonReset": "霓虹灯管参数已重置",
+    "keralaReset": "喀拉拉慕那茶山参数已重置",
     "hanabiReset": "花火参数已重置",
     "machiReset": "町景参数已重置",
     "uploadEmojiFirst": "请先上传自定义表情包",
@@ -1160,6 +1161,7 @@ export default {
       "visualizer-crt": { "title": "切换到可视化：Retro CRT", "description": "切换到模拟荧光屏与转播叠字风格的动态歌词画面" },
       "visualizer-fisheye": { "title": "切换到可视化：Fisheye TV", "description": "切换到广角鱼眼电视凸面镜头与动态图形歌词画面" },
       "visualizer-neon": { "title": "切换到可视化：Neon", "description": "切换到霓虹灯管发光与声浪激光歌词画面" },
+      "visualizer-kerala": { "title": "切换到可视化：喀拉拉慕那茶山", "description": "切换到喀拉拉慕那云雾茶山、尼拉库林吉紫花与瀑布歌词画面" },
       "visualizer-hanabi": { "title": "切换到可视化：花火", "description": "切换到花火烟花歌词 PV 可视化" },
       "visualizer-machi": { "title": "切换到可视化：町景", "description": "切换到町景微缩街景可视化" },
       "desktop-toggle-remote-control": { "title": "切换遥控窗口", "description": "打开或关闭遥控窗口" },
@@ -1288,6 +1290,7 @@ export default {
     "visualizerCrt": "Retro CRT",
     "visualizerFisheye": "Fisheye TV",
     "visualizerNeon": "Neon",
+    "visualizerKerala": "喀拉拉茶山",
     "visualizerHanabi": "花火",
     "visualizerMachi": "町景",
     "cadenzeTuning": "心象参数",
@@ -3798,6 +3801,24 @@ export default {
     "neonTubeGlow": "灯管辉光强度",
     "neonPulseIntensity": "节拍脉冲强度",
     "neonLaserSpeed": "激光扫掠速度",
+    "keralaSettings": "喀拉拉茶山",
+    "keralaColorSection": "茶山配色与山脊画框",
+    "keralaPalette": "山地季节配色",
+    "keralaPaletteMist": "翡翠茶雾",
+    "keralaPaletteNeelakurinji": "蓝紫曲林吉",
+    "keralaPaletteSunrise": "高山日出",
+    "keralaPaletteMonsoon": "季风瀑布",
+    "keralaPaletteTheme": "跟随主题",
+    "keralaMountainFrame": "茶青等高线画框",
+    "keralaWaterfall": "西高止山瀑布倒影",
+    "keralaStageSection": "茶园、山雾与流萤",
+    "keralaFireflyAmount": "流萤与紫花光环",
+    "keralaMistDensity": "山谷流雾浓度",
+    "keralaBreezeSway": "山风与飘落花瓣",
+    "keralaTextMotion": "云雾唱词轻抬",
+    "keralaSkySection": "夜幕与山岚辉光",
+    "keralaSky": "高地夜空不透明度",
+    "keralaBloom": "副歌山岚辉光",
     "lyricRenderFollowGlobal": "跟随全局",
     "lyricRenderScaleStyleHint": "这个样式按几倍分辨率画，高于 1× 是超采样。跟随全局时用「动画与性能」里的挡位（现在是 {{value}}）。",
     "lyricAntialiasStyleHint": "跟随全局时用「动画与性能」里的挡位（现在是{{value}}）。",
@@ -4315,6 +4336,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "QQ 音乐不公开歌单",
         "description": "登录后，自己创建的不公开歌单也能读取歌曲，并支持真正的分页加载。自建后端需要升级到 qq-music-api 3.1.2 或更新版本；旧后端会自动回退，读不到时会明确提示「不是公开歌单」，不再静默显示为空。"
+      }
+    },
+    "v1_5_0": {
+      "intro": "欢迎来到 LyricXY 1.5.0「Munnar Update」：在完整保留 Hanabi 的同时，新增第 22 种「喀拉拉茶山（Kerala Munnar）」歌词视觉样式，将西高止山脉茶园梯田、山间瀑布、谷雾与十二年一遇的蓝花楹风铃花雨带到桌面端、独立视效版与 Android。",
+      "keralaMunnarStyle": {
+        "title": "新歌词样式：喀拉拉茶山（Kerala Munnar）",
+        "description": "基于时间纯函数确定的 Pixi WebGL 舞台：多层茶园梯田、阿图卡德瀑布微光、流动谷雾、Neelakurinji 花雨与萤火虫，以及支持马拉雅拉姆语/中日韩连字的高亮歌词。"
+      },
+      "hanabiPreserved": {
+        "title": "保留 Hanabi，共 22 种视觉引擎",
+        "description": "在保留原有 Hanabi 烟花样式的基础上新增喀拉拉茶山，全平台内置视觉样式扩充至 22 款。"
+      },
+      "munnarPalettes": {
+        "title": "慕那尔季节配色与快捷控制",
+        "description": "提供雾谷、Neelakurinji、日出、季风与跟随主题五种色调，可在快捷面板与命令面板即时调节谷雾、瀑布与花雨密度。"
+      },
+      "androidUpgrade": {
+        "title": "Android v1.5.0 Build 8 与茶山演示音轨",
+        "description": "新增 Munnar Mist 无损离线演播室音轨，结合 Media3 锁屏控制、零黑屏渲染与纯黑 OLED AOD。"
+      },
+      "visualizerEdition": {
+        "title": "LyricXY 视效版与网页演播室",
+        "description": "通过 SMTC、AppleScript 与 MPRIS 同步全部 22 款视觉样式，并在官网交互式演播室开放喀拉拉茶山预设。"
       }
     },
     "v1_4_0": {

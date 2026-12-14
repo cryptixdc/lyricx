@@ -22,6 +22,7 @@ describe('visualizer registry', () => {
             'tempera',
             'lumiere',
             'hanabi',
+            'kerala',
             'machi',
             'crt',
             'fisheye',

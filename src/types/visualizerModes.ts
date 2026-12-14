@@ -23,6 +23,7 @@ export const BUILTIN_VISUALIZER_MODES = [
     'nebbia',
     'fume',
     'hanabi',
+    'kerala',
     'lumiere',
     'machi',
     'metaphor',

@@ -6,7 +6,7 @@ on:
       tag:
         description: 'Release tag to upload APK into'
         required: false
-        default: 'v1.4.0'
+        default: 'v1.5.0'
         type: string
   push:
     tags:
@@ -61,7 +61,7 @@ jobs:
           elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v1.4.0"
+            TAG="v1.5.0"
           fi
           VERSION="${TAG#v}"
           VERSION="${VERSION%-visualizer}"
@@ -71,6 +71,6 @@ jobs:
           cp android/app/build/outputs/apk/ytm/debug/app-ytm-debug.apk "${APK_MAIN}"
           cp android/app/build/outputs/apk/visualizer/debug/app-visualizer-debug.apk "${APK_VIS}"
           if ! gh release view "${TAG}" --repo cryptixdc/lyricx >/dev/null 2>&1; then
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG}" --notes "LyricXY ${TAG} unified release (All 21 Visualizers inc. Neon, Fisheye TV, Retro CRT, Media3 ExoPlayer, Zero Black Screen & OLED AOD)."
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG}" --notes "LyricXY ${TAG} Munnar Update (22 Visualizers incl. Kerala Munnar + Hanabi, Media3 ExoPlayer & OLED AOD)."
           fi
           gh release upload "${TAG}" "${APK_MAIN}" "${APK_VIS}" --repo cryptixdc/lyricx --clobber

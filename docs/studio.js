@@ -5,10 +5,10 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var DEFAULT_LRC = [
-    '[00:00.00]Electric neon gas tubes ignite on beat',
+    '[00:00.00]Silver mist drifts across Kerala Munnar tea hills',
     '[00:03.20]Every syllable locks into the transient wave',
-    '[00:06.50]Twenty one visual engines synced in real time',
-    '[00:09.80]Neon · Fisheye TV · Retro CRT · OLED AOD',
+    '[00:06.50]Twenty two visual engines synced alongside Hanabi',
+    '[00:09.80]Kerala Munnar · Hanabi · Neon · Fisheye TV · OLED AOD',
     '[00:13.20]Rebuilt as LyricXY for Desktop Hi-Fi & Android',
     '[00:16.80]Load your own track and LRC in Live Studio'
   ].join('\n');
@@ -221,7 +221,69 @@
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, W, H);
 
-      if (mode === 'neon') {
+      if (mode === 'kerala') {
+        // Kerala Munnar misty tea-hills gradient, Attukad cascade & Neelakurinji fireflies
+        var skyG = ctx.createLinearGradient(0, 0, 0, H);
+        skyG.addColorStop(0, '#071411');
+        skyG.addColorStop(0.55, '#0d261f');
+        skyG.addColorStop(1, '#1a3f34');
+        ctx.fillStyle = skyG;
+        ctx.fillRect(0, 0, W, H);
+
+        var drawHill = function (baseF, ampF, fA, fB, ph, col, terrace) {
+          ctx.beginPath();
+          ctx.moveTo(0, H);
+          var ys = [];
+          for (var hi = 0; hi <= 32; hi++) {
+            var u = hi / 32;
+            var y = H * baseF - (Math.sin(u * Math.PI * fA + ph + songTime * 0.14) * 0.62 + Math.cos(u * Math.PI * fB - ph * 0.7) * 0.38) * H * ampF - bass * H * 0.015;
+            ys.push(y);
+            ctx.lineTo(u * W, y);
+          }
+          ctx.lineTo(W, H);
+          ctx.closePath();
+          ctx.fillStyle = col;
+          ctx.fill();
+          if (terrace) {
+            ctx.strokeStyle = 'rgba(110, 231, 183, 0.18)';
+            ctx.lineWidth = 1;
+            for (var tr = 1; tr <= 2; tr++) {
+              ctx.beginPath();
+              for (var ti = 0; ti <= 32; ti++) {
+                var tx = (ti / 32) * W;
+                var ty = ys[ti] + tr * 10;
+                if (ti === 0) ctx.moveTo(tx, ty);
+                else ctx.lineTo(tx, ty);
+              }
+              ctx.stroke();
+            }
+          }
+        };
+
+        drawHill(0.62, 0.12, 2.2, 4.1, 0.4, '#0c261f', false);
+        // Attukad waterfall
+        var wfX = W * 0.19;
+        var wfT = H * 0.56;
+        var wfB = H * 0.74;
+        ctx.fillStyle = 'rgba(167, 243, 208, ' + (0.28 + bass * 0.22).toFixed(2) + ')';
+        ctx.fillRect(wfX - 4, wfT, 8, wfB - wfT);
+        drawHill(0.72, 0.095, 2.8, 5.2, 1.9, '#10362a', true);
+        drawHill(0.84, 0.065, 3.1, 6.4, 3.3, '#081d16', true);
+
+        // Neelakurinji & firefly glow particles
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var kf = 0; kf < 16; kf++) {
+          var kfx = ((kf * 73 + songTime * 18) % Math.max(1, W));
+          var kfy = H * (0.28 + ((kf * 29) % 45) / 100) + Math.sin(songTime * 1.4 + kf) * 10;
+          var kr = 3 + ((kf % 3) * 1.5);
+          ctx.fillStyle = kf % 2 === 0 ? 'rgba(167, 139, 250, 0.42)' : 'rgba(253, 230, 138, 0.45)';
+          ctx.beginPath();
+          ctx.arc(kfx, kfy, kr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (mode === 'neon') {
         var nCx = W * 0.5;
         var nCy = H * 0.46;
         var neonAura = ctx.createRadialGradient(nCx, nCy, 16, nCx, nCy, Math.max(W, H) * 0.56);
@@ -402,9 +464,9 @@
         ctx.textAlign = 'left';
       }
 
-      // Retro CRT / Fisheye TV / Neon scanlines & Broadcast HUD
-      if (mode === 'crt' || mode === 'fisheye' || mode === 'neon') {
-        if (mode !== 'neon') {
+      // Retro CRT / Fisheye TV / Neon / Kerala Munnar HUD
+      if (mode === 'crt' || mode === 'fisheye' || mode === 'neon' || mode === 'kerala') {
+        if (mode !== 'neon' && mode !== 'kerala') {
           ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
           for (var sy = 0; sy < H; sy += 4) {
             ctx.fillRect(0, sy, W, 1);
@@ -414,10 +476,12 @@
         var ss = String(Math.floor(songTime % 60)).padStart(2, '0');
         var ff = String(Math.floor((songTime * 30) % 30)).padStart(2, '0');
         ctx.font = '700 11px Orbitron, monospace';
-        ctx.fillStyle = mode === 'neon' ? '#00f5d4' : (mode === 'fisheye' ? pal.trail : '#ff3cac');
+        ctx.fillStyle = mode === 'kerala' ? '#34d399' : (mode === 'neon' ? '#00f5d4' : (mode === 'fisheye' ? pal.trail : '#ff3cac'));
         ctx.fillRect(16, 16, 7, 7);
-        ctx.fillStyle = mode === 'neon' ? '#ffffff' : pal.accent;
-        var hudPrefix = mode === 'neon' ? 'NEON TUBE  //  LIVE  ' : (mode === 'fisheye' ? 'LIVE  CH-07  OPTIC  ' : 'REC  CH-04  ');
+        ctx.fillStyle = mode === 'kerala' ? '#a7f3d0' : (mode === 'neon' ? '#ffffff' : pal.accent);
+        var hudPrefix = mode === 'kerala'
+          ? 'KERALA // MUNNAR  CH-22  '
+          : (mode === 'neon' ? 'NEON TUBE  //  LIVE  ' : (mode === 'fisheye' ? 'LIVE  CH-07  OPTIC  ' : 'REC  CH-04  '));
         ctx.fillText(hudPrefix + mm + ':' + ss + ':' + ff, 30, 20);
         var dbVal = Math.round(-46 + Math.max(0.05, energy) * 44);
         ctx.textAlign = 'right';
@@ -454,7 +518,7 @@
   }
 
   /* Mount Hero Live Stage */
-  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'neon', defaultPalette: 'rgb' });
+  var heroStage = mountStage({ canvasSelector: '#heroVisCanvas', defaultMode: 'kerala', defaultPalette: 'rgb' });
   if (heroStage) {
     $$('[data-hero-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -475,7 +539,7 @@
   }
 
   /* Mount Full Studio Page (music.html) */
-  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'neon', defaultPalette: 'rgb' });
+  var studioStage = mountStage({ canvasSelector: '#studioCanvas', defaultMode: 'kerala', defaultPalette: 'rgb' });
   if (studioStage) {
     $$('[data-studio-mode]').forEach(function (btn) {
       btn.addEventListener('click', function () {

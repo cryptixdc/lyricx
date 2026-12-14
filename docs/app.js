@@ -138,24 +138,24 @@
     }
   }
 
-  /* OS Auto-Detection for Direct v1.3.0 Release Download */
+  /* OS Auto-Detection for Direct v1.5.0 Release Download */
   var osBtn = $('#heroOsBtn');
   var osLabel = $('#heroOsLabel');
   if (osBtn && osLabel) {
     var ua = (navigator.userAgent || '').toLowerCase();
-    var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.4.0/';
+    var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/';
     if (ua.indexOf('android') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.4.0-android.apk';
-      osLabel.textContent = 'GET ANDROID v1.4.0 APK';
+      osBtn.href = releaseBase + 'LyricXY-1.5.0-android.apk';
+      osLabel.textContent = 'GET ANDROID v1.5.0 APK';
     } else if (ua.indexOf('mac') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.4.0-arm64.dmg';
-      osLabel.textContent = 'GET macOS v1.4.0 (.DMG)';
+      osBtn.href = releaseBase + 'LyricXY-1.5.0-arm64.dmg';
+      osLabel.textContent = 'GET macOS v1.5.0 (.DMG)';
     } else if (ua.indexOf('linux') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.4.0-linux-x86_64.AppImage';
+      osBtn.href = releaseBase + 'LyricXY-1.5.0-linux-x86_64.AppImage';
       osLabel.textContent = 'GET LINUX AppImage';
     } else {
-      osBtn.href = releaseBase + 'LyricXY-Setup-1.4.0.exe';
-      osLabel.textContent = 'GET WINDOWS v1.4.0 (.EXE)';
+      osBtn.href = releaseBase + 'LyricXY-Setup-1.5.0.exe';
+      osLabel.textContent = 'GET WINDOWS v1.5.0 (.EXE)';
     }
   }
 

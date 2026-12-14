@@ -56,6 +56,18 @@ const TRACK_SPECS = [
         scaleIntervals: [0, 4, 7, 11, 14, 16],
         mode: 'aod',
     },
+    {
+        id: 'offline-kerala-munnar',
+        file: 'munnar-mist.wav',
+        title: 'Munnar Mist (Tea Hills Mix)',
+        artist: 'LyricXY Western Ghats Lab',
+        album: 'Neelakurinji Sessions',
+        bpm: 96,
+        durationSec: 66,
+        rootMidi: 45, // A2
+        scaleIntervals: [0, 2, 4, 7, 9, 12],
+        mode: 'kerala',
+    },
 ];
 
 const midiToFreq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);

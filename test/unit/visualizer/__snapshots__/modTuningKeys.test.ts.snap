@@ -355,6 +355,54 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "type": "boolean",
     },
   },
+  "kerala": {
+    "bloom": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "breezeSway": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "fireflyAmount": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "mistDensity": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "mountainFrame": {
+      "type": "boolean",
+    },
+    "palette": {
+      "options": [
+        "mist",
+        "neelakurinji",
+        "sunrise",
+        "monsoon",
+        "theme",
+      ],
+      "type": "choice",
+    },
+    "showWaterfall": {
+      "type": "boolean",
+    },
+    "sky": {
+      "max": 1,
+      "min": 0,
+      "type": "number",
+    },
+    "textMotion": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+  },
   "lumiere": {
     "audioResponse": {
       "max": 2,

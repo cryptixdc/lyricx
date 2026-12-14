@@ -1,4 +1,4 @@
-import { Disc3, Palette, Smartphone, Sparkles, Tv2 } from 'lucide-react';
+import { Disc3, Mountain, Palette, Smartphone, Sparkles } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 // src/components/modal/newFeaturesRelease.ts
@@ -18,13 +18,13 @@ type NewFeaturesRelease = {
 
 // Defines the current release's cards; their localized text lives under i18nKey in every locale.
 export const NEW_FEATURES_RELEASE: NewFeaturesRelease = {
-    i18nKey: 'releaseNotes.v1_4_0',
-    majorUpdate: { codename: 'Neon' },
+    i18nKey: 'releaseNotes.v1_5_0',
+    majorUpdate: { codename: 'Munnar' },
     features: [
-        { id: 'neonStyle', icon: Sparkles },
-        { id: 'lyricxyRebrand', icon: Palette },
+        { id: 'keralaMunnarStyle', icon: Mountain },
+        { id: 'hanabiPreserved', icon: Sparkles },
+        { id: 'munnarPalettes', icon: Palette },
         { id: 'androidUpgrade', icon: Smartphone },
-        { id: 'fisheyeTv', icon: Tv2 },
         { id: 'visualizerEdition', icon: Disc3 },
     ],
 };

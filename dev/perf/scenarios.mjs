@@ -32,6 +32,7 @@ const STYLES = [
     ['tempera', 'Tempera', 'Pixi'],
     ['lumiere', '绘光', 'Pixi'],
     ['hanabi', '花火', 'Pixi'],
+    ['kerala', 'Kerala Munnar', 'Pixi'],
     ['machi', '町景', 'three.js'],
     ['nebbia', '雾笺', 'WebGL2 + 2D 画布'],
     ['metaphor', '隐喻', 'three.js'],

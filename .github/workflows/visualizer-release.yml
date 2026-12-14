@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag for the Visualizer edition'
         required: true
-        default: 'v1.4.0-visualizer'
+        default: 'v1.5.0-visualizer'
         type: string
 
 permissions:
@@ -56,17 +56,17 @@ jobs:
 
           <br>
 
-          > **"Where Spotify background playback meets 21 full-screen lyric visualizers, including the new Neon, Fisheye TV, and zero-lag Retro CRT stages."** — Developed by **Aman & Aaron**
+          > **"Where Spotify background playback meets 22 full-screen lyric visualizers, including the new Kerala Munnar stage alongside Hanabi, Neon, Fisheye TV, and Retro CRT."** — Developed by **Aman & Aaron**
 
           <br>
 
-          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-visualizer-live.png" width="90%" alt="LyricXY Visualizer Live Preview">
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-kerala-preview.png" width="90%" alt="LyricXY Kerala Munnar Live Preview">
 
           </div>
 
           ---
 
-          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **21 lyric visualizer styles** (including the new **Neon** gas-tube stage, **Fisheye TV**, and **Retro CRT**) and **6 animated backgrounds**.
+          Spotify-driven desktop Visualizer edition ($TAG): automatically detects Spotify playing in the background (Windows SMTC + Spotify window fallback, macOS AppleScript, Linux MPRIS, or Now Playing WebSocket), fetches synced lyrics from LRCLIB and high-res album art, and renders all **22 lyric visualizer styles** (including the new **Kerala Munnar** Western Ghats tea hills, **Hanabi**, **Neon**, **Fisheye TV**, and **Retro CRT**) and **6 animated backgrounds**.
 
           ## Installers
 

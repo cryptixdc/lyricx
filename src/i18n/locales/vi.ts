@@ -573,6 +573,7 @@ export default {
     "crtReset": "Đã đặt lại thông số Retro CRT",
     "fisheyeReset": "Đã đặt lại thông số Fisheye TV",
     "neonReset": "Đã đặt lại thông số Neon",
+    "keralaReset": "Đã đặt lại thông số Kerala Munnar",
     "hanabiReset": "Đã đặt lại thông số Hanabi",
     "machiReset": "Đã đặt lại thông số Machi",
     "uploadEmojiFirst": "Cần tải lên gói biểu cảm tùy chỉnh trước",
@@ -1160,6 +1161,7 @@ export default {
       "visualizer-crt": { "title": "Hiệu ứng thị giác: Retro CRT", "description": "Chuyển sang kiểu hiển thị màn hình ống phóng điện tử hoài cổ" },
       "visualizer-fisheye": { "title": "Hiệu ứng thị giác: Fisheye TV", "description": "Chuyển sang hiệu ứng ống kính lồi Fisheye TV và đồ họa chuyển động" },
       "visualizer-neon": { "title": "Hiệu ứng thị giác: Neon", "description": "Chuyển sang hiệu ứng ống đèn Neon phát sáng và tia laser theo nhịp nhạc" },
+      "visualizer-kerala": { "title": "Hiệu ứng thị giác: Kerala Munnar", "description": "Chuyển sang đồi chè sương mù Kerala Munnar, hoa Neelakurinji & thác nước núi cao" },
       "visualizer-hanabi": { "title": "Hiệu ứng thị giác: Hanabi", "description": "Chuyển sang PV lời pháo hoa Hanabi" },
       "visualizer-machi": { "title": "Hiệu ứng thị giác: Machi", "description": "Chuyển sang mô hình phố thu nhỏ Machi" },
       "desktop-toggle-remote-control": { "title": "Bật/tắt cửa sổ điều khiển", "description": "Mở hoặc đóng cửa sổ điều khiển" },
@@ -1288,6 +1290,7 @@ export default {
     "visualizerCrt": "Retro CRT",
     "visualizerFisheye": "Fisheye TV",
     "visualizerNeon": "Neon",
+    "visualizerKerala": "Kerala Munnar",
     "visualizerHanabi": "Hanabi",
     "visualizerMachi": "Machi",
     "cadenzeTuning": "Hiệu chỉnh Tâm cảnh",
@@ -3805,6 +3808,24 @@ export default {
     "neonTubeGlow": "Cường độ phát sáng",
     "neonPulseIntensity": "Độ nảy theo nhịp beat",
     "neonLaserSpeed": "Tốc độ quét laser",
+    "keralaSettings": "Kerala Munnar",
+    "keralaColorSection": "Bảng màu Munnar & Khung viền",
+    "keralaPalette": "Mùa núi cao",
+    "keralaPaletteMist": "Sương đồi chè",
+    "keralaPaletteNeelakurinji": "Mùa hoa Neelakurinji",
+    "keralaPaletteSunrise": "Bình minh Kolukkumalai",
+    "keralaPaletteMonsoon": "Thác mùa mưa",
+    "keralaPaletteTheme": "Theo giao diện",
+    "keralaMountainFrame": "Khung đường đồng mức",
+    "keralaWaterfall": "Thác nước Western Ghats",
+    "keralaStageSection": "Đồi chè, Sương mù & Đom đóm",
+    "keralaFireflyAmount": "Hoa tím & Đom đóm thung lũng",
+    "keralaMistDensity": "Mật độ sương mù thung lũng",
+    "keralaBreezeSway": "Gió núi & Cánh hoa rơi",
+    "keralaTextMotion": "Nhịp nâng chữ nhẹ nhàng",
+    "keralaSkySection": "Bầu trời & Quầng sương",
+    "keralaSky": "Độ phủ bầu trời núi cao",
+    "keralaBloom": "Quầng sương điệp khúc",
     "lyricRenderFollowGlobal": "Theo cài đặt chung",
     "lyricRenderScaleStyleHint": "Kiểu này vẽ ở bao nhiêu lần độ phân giải; trên 1× là siêu lấy mẫu. Theo cài đặt chung dùng giá trị trong Hiệu năng & Hoạt họa (hiện là {{value}}).",
     "lyricAntialiasStyleHint": "Theo cài đặt chung dùng giá trị trong Hiệu năng & Hoạt họa (hiện là {{value}}).",
@@ -4322,6 +4343,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Danh sách phát QQ Music riêng tư",
         "description": "Sau khi đăng nhập, danh sách phát riêng tư của bạn nay có thể tải bài hát với phân trang thực tế. Máy chủ tự lưu trữ cần chạy qq-music-api 3.1.2 trở lên; phiên bản cũ hơn sẽ tự động quay về cơ chế dự phòng, và danh sách phát không đọc được sẽ báo rõ là danh sách không công khai thay vì hiển thị trống."
+      }
+    },
+    "v1_5_0": {
+      "intro": "Chào mừng đến với LyricXY 1.5.0, bản cập nhật Munnar—ra mắt bộ hiển thị thứ 22 Kerala Munnar song hành cùng Hanabi, mang đồi chè bậc thang Western Ghats, thác Attukad, sương mù thung lũng và hoa Neelakurinji lên Desktop, Visualizer Companion và Android.",
+      "keralaMunnarStyle": {
+        "title": "Kiểu lời mới: Kerala Munnar",
+        "description": "Sân khấu WebGL Pixi đồng bộ thời gian thực với đồi chè Munnar nhiều lớp, thác bạc lấp lánh, sương thung lũng trôi, hoa Neelakurinji và đom đóm cùng chữ hiển thị chuẩn chữ ghép Malayalam/CJK."
+      },
+      "hanabiPreserved": {
+        "title": "Giữ nguyên Hanabi · 22 bộ hiển thị",
+        "description": "Hanabi vẫn được giữ nguyên cạnh Kerala Munnar—nâng tổng số hiệu ứng đồng bộ lên 22 bộ cùng 6 nền động."
+      },
+      "munnarPalettes": {
+        "title": "Bảng màu Munnar theo mùa & điều khiển nhanh",
+        "description": "Chuyển đổi giữa Sương Thung Lũng, Hoa Neelakurinji, Bình Minh, Gió Mùa và Theo Chủ Đề ngay trong bảng điều khiển nhanh."
+      },
+      "androidUpgrade": {
+        "title": "Android v1.5.0 Build 8 + bản nhạc Munnar",
+        "description": "Tích hợp thêm bản nhạc phòng thu Munnar Mist (Tea Hills Mix) bên cạnh Neon Overdrive, điều khiển màn hình khóa Media3 và OLED AOD."
+      },
+      "visualizerEdition": {
+        "title": "LyricXY Visualizer & Web Studio",
+        "description": "Trọn bộ 22 hiệu ứng đồng bộ Spotify qua SMTC, AppleScript và MPRIS, kèm chế độ Kerala Munnar mới trên Web Studio."
       }
     },
     "v1_4_0": {

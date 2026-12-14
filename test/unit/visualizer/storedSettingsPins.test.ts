@@ -19,6 +19,7 @@ import {
     DEFAULT_TILT_TUNING,
 } from '@/types';
 import { DEFAULT_HANABI_TUNING } from '@/components/visualizer/hanabi/types';
+import { DEFAULT_KERALA_TUNING } from '@/components/visualizer/kerala/types';
 import { DEFAULT_MACHI_TUNING } from '@/components/visualizer/machi/types';
 import { DEFAULT_METAPHOR_TUNING } from '@/components/visualizer/metaphor/types';
 import { DEFAULT_CRT_TUNING } from '@/components/visualizer/crt/types';
@@ -162,6 +163,12 @@ const CURRENT: Record<string, unknown> = {
         colorMode: 'vivid', sparkAmount: 1.5, ornamentAmount: 0.5, textMotion: 1.2, blockOpacity: 0.7, riseSpeed: 0.6,
         launches: !DEFAULT_HANABI_TUNING.launches, overlayFrame: !DEFAULT_HANABI_TUNING.overlayFrame, sky: 0.4, collage: 1.5,
     },
+    kerala_tuning: {
+        ...DEFAULT_KERALA_TUNING,
+        palette: 'neelakurinji', fireflyAmount: 1.5, mistDensity: 1.4, breezeSway: 0.6, sky: 0.5, textMotion: 1.3, bloom: 1.2,
+        mountainFrame: !DEFAULT_KERALA_TUNING.mountainFrame, showWaterfall: !DEFAULT_KERALA_TUNING.showWaterfall,
+        render: { scale: 0.75, antialias: 'global' },
+    },
     machi_tuning: { ...DEFAULT_MACHI_TUNING, scene: 'konbini', timeOfDay: 'night', weather: 'snow', camera: 'custom', views: { ...DEFAULT_MACHI_TUNING.views, station: { azimuth: -20, elevation: 6, zoom: 1.6, panX: 1.5, panZ: -0.5 } }, motion: true, dof: 1.4, focus: 'lyrics', quality: { renderScale: 0.75, antialias: 'ssaa', shadows: 'low', reflections: 'off', glow: false, adaptive: false } },
     nebbia_tuning: { ...DEFAULT_NEBBIA_TUNING, appear: ['write'], fade: ['fingers'], layouts: ['ribbon', 'orbit'], jitter: 1.2, mist: 0.5, refog: 6, spot: 1.2, rainHit: 2, render: { scale: 0.75, antialias: 'global' } },
     metaphor_tuning: { ...DEFAULT_METAPHOR_TUNING, cutPace: 1.4, cameraMotion: 0.5, flow: 1.6, blobs: 0.4, halftone: 1.5, grain: 0.6, negative: !DEFAULT_METAPHOR_TUNING.negative, transitions: !DEFAULT_METAPHOR_TUNING.transitions, render: { scale: 0.75, antialias: 'global' } },
@@ -198,7 +205,7 @@ const DEFAULTS: Record<string, unknown> = {
     fume_tuning: DEFAULT_FUME_TUNING, claddagh_tuning: DEFAULT_CLADDAGH_TUNING, cappella_tuning: DEFAULT_CAPPELLA_TUNING,
     tilt_tuning: DEFAULT_TILT_TUNING, diorama_tuning: DEFAULT_DIORAMA_TUNING, monet_tuning: DEFAULT_MONET_TUNING,
     pendolo_tuning: DEFAULT_PENDOLO_TUNING, sonnet_tuning: DEFAULT_SONNET_TUNING, tempera_tuning: DEFAULT_TEMPERA_TUNING,
-    lumiere_tuning: DEFAULT_LUMIERE_TUNING, hanabi_tuning: DEFAULT_HANABI_TUNING, machi_tuning: DEFAULT_MACHI_TUNING, nebbia_tuning: DEFAULT_NEBBIA_TUNING,
+    lumiere_tuning: DEFAULT_LUMIERE_TUNING, hanabi_tuning: DEFAULT_HANABI_TUNING, kerala_tuning: DEFAULT_KERALA_TUNING, machi_tuning: DEFAULT_MACHI_TUNING, nebbia_tuning: DEFAULT_NEBBIA_TUNING,
     metaphor_tuning: DEFAULT_METAPHOR_TUNING,
     crt_tuning: DEFAULT_CRT_TUNING,
     fisheye_tuning: DEFAULT_FISHEYE_TUNING,
@@ -249,6 +256,7 @@ describe('what is read at start-up', () => {
             tempera_tuning: json({ colorMode: 'mono' }),
             lumiere_tuning: json({ renderQuality: 'balanced' }),
             hanabi_tuning: json({ colorMode: 'theme' }),
+            kerala_tuning: json({ palette: 'sunrise' }),
             machi_tuning: json({ weather: 'rain' }),
             nebbia_tuning: json({ fadeMode: 'mix' }),
             metaphor_tuning: json({ grain: 1.5 }),
@@ -349,6 +357,10 @@ describe('what is read at start-up', () => {
                 colorMode: 'neon', sparkAmount: 9, ornamentAmount: -1, textMotion: '1', blockOpacity: 4, riseSpeed: null,
                 launches: 0, overlayFrame: 'no', textOnly: 'yes', sky: -1, collage: 9,
             }),
+            kerala_tuning: json({
+                palette: 'invalid-kerala', fireflyAmount: 9, mistDensity: -1, breezeSway: 99, sky: -0.5, textMotion: 'bad', bloom: 8,
+                mountainFrame: 'no', showWaterfall: 1, render: { scale: 7, antialias: 'taa' },
+            }),
             machi_tuning: json({ scene: 'beach', timeOfDay: 7, weather: 'hail', camera: 'orbit', views: { konbini: { azimuth: 200, zoom: -1 } }, motion: 'on', dof: 9, focus: 'eyes', focusOffset: 'near', quality: { renderScale: 3, antialias: 'taa', shadows: 'ultra', reflections: 1, glow: 'yes' } }),
             nebbia_tuning: json({ appearMode: 'type', fadeMode: 7, mist: 9, hold: -1, refog: '4', spotX: 2, rainHit: null, resolution: 0 }),
             metaphor_tuning: json({ cutPace: 9, cameraMotion: -1, flow: '1', blobs: null, halftone: 0, grain: 99, negative: 'yes', transitions: 0, render: { scale: 7, antialias: 'taa' } }),
@@ -430,6 +442,7 @@ const UNITS: Array<{ key: string; field: string; set: string; reset: string; pat
     { key: 'tempera_tuning', field: 'temperaTuning', set: 'handleSetTemperaTuning', reset: 'handleResetTemperaTuning', patches: [{ glyphMotion: 1.3 }, { cameraIntensity: 9, layerImageFrequency: 4, textureResolution: 99 }, { colorMode: 'duo', layerImageDepth: 'front', wholeLineLyrics: true }, { layerImages: [{ id: 'p', name: 'P', align: 'free', verticalAlign: 'bottom', scale: 9, opacity: 0.5 }, { name: 'no id' }] }, { colorMode: 'rainbow', layerImageDepth: 'middle' }] },
     { key: 'lumiere_tuning', field: 'lumiereTuning', set: 'handleSetLumiereTuning', reset: 'handleResetLumiereTuning', patches: [{ lightIntensity: 1.4 }, { lightIntensity: 9, fogOctaves: 4.6, unlitOpacity: 0 }, { renderQuality: 'low', hideTrails: true, windowNeighbors: 2 }, { renderQuality: 'ultra', windowNeighbors: 3 }] },
     { key: 'hanabi_tuning', field: 'hanabiTuning', set: 'handleSetHanabiTuning', reset: 'handleResetHanabiTuning', patches: [{ sparkAmount: 1.4 }, { sparkAmount: 9, sky: -1, blockOpacity: 4 }, { colorMode: 'theme', launches: false, textOnly: true }, { colorMode: 'neon', riseSpeed: Number.NaN }] },
+    { key: 'kerala_tuning', field: 'keralaTuning', set: 'handleSetKeralaTuning', reset: 'handleResetKeralaTuning', patches: [{ fireflyAmount: 1.6 }, { fireflyAmount: 9, sky: -1, bloom: 5 }, { palette: 'monsoon', mountainFrame: false, showWaterfall: false }, { palette: 'invalid', mistDensity: Number.NaN }] },
     { key: 'machi_tuning', field: 'machiTuning', set: 'handleSetMachiTuning', reset: 'handleResetMachiTuning', patches: [{ weather: 'snow' }, { scene: 'beach', timeOfDay: 'noon' }, { scene: 'konbini', timeOfDay: 'dusk', weather: 'fog' }, { weather: 'hail' }, { camera: 'custom', views: { konbini: { azimuth: 30, elevation: -5, zoom: 1.2, panX: 0, panZ: 2 } } }, { motion: true }, { dof: 5, focus: 'manual', focusOffset: -3 }, { quality: { renderScale: 0.5, antialias: 'fxaa', shadows: 'off', reflections: 'low', glow: true, adaptive: false } }] },
     { key: 'nebbia_tuning', field: 'nebbiaTuning', set: 'handleSetNebbiaTuning', reset: 'handleResetNebbiaTuning', patches: [{ mist: 0.4 }, { mist: 9, refog: -1, spotX: 4 }, { appearMode: 'fade', fadeMode: 'fingers' }, { appearMode: 'type', busSpeed: Number.NaN }] },
     { key: 'metaphor_tuning', field: 'metaphorTuning', set: 'handleSetMetaphorTuning', reset: 'handleResetMetaphorTuning', patches: [{ grain: 0.4 }, { cutPace: 9, flow: -1, halftone: 0 }, { negative: false, transitions: false }, { negative: 'yes', blobs: Number.NaN }] },
@@ -473,7 +486,7 @@ describe('what is written', () => {
         fume_tuning: 'notifications.fumeReset', claddagh_tuning: 'notifications.claddaghReset', cappella_tuning: 'notifications.cappellaReset',
         tilt_tuning: 'notifications.tiltReset', diorama_tuning: 'notifications.dioramaReset', monet_tuning: 'notifications.monetReset',
         pendolo_tuning: 'notifications.pendoloReset', sonnet_tuning: 'notifications.sonnetReset', tempera_tuning: 'notifications.temperaReset',
-        lumiere_tuning: 'notifications.lumiereReset', hanabi_tuning: 'notifications.hanabiReset', machi_tuning: 'notifications.machiReset', nebbia_tuning: 'notifications.nebbiaReset',
+        lumiere_tuning: 'notifications.lumiereReset', hanabi_tuning: 'notifications.hanabiReset', kerala_tuning: 'notifications.keralaReset', machi_tuning: 'notifications.machiReset', nebbia_tuning: 'notifications.nebbiaReset',
         metaphor_tuning: 'notifications.metaphorReset',
         crt_tuning: 'notifications.crtReset',
         fisheye_tuning: 'notifications.fisheyeReset',

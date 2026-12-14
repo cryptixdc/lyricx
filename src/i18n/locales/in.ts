@@ -573,6 +573,7 @@ export default {
     "crtReset": "Setelan Retro CRT direset",
     "fisheyeReset": "Setelan Fisheye TV direset",
     "neonReset": "Setelan Neon direset",
+    "keralaReset": "Setelan Kerala Munnar direset",
     "hanabiReset": "Setelan Hanabi direset",
     "machiReset": "Setelan Machi direset",
     "uploadEmojiFirst": "Unggah dulu paket emoji kustom",
@@ -1160,6 +1161,7 @@ export default {
       "visualizer-crt": { "title": "Visualizer: Retro CRT", "description": "Alihkan ke visualizer layar tabung retro dengan HUD siaran" },
       "visualizer-fisheye": { "title": "Visualizer: Fisheye TV", "description": "Alihkan ke visualizer lensa cembung Fisheye TV dengan grafis gerak" },
       "visualizer-neon": { "title": "Visualizer: Neon", "description": "Alihkan ke visualizer tabung gas Neon dan sorotan laser reaktif" },
+      "visualizer-kerala": { "title": "Visualizer: Kerala Munnar", "description": "Alihkan ke bukit teh berkabut Kerala Munnar, mekar Neelakurinji & air terjun" },
       "visualizer-hanabi": { "title": "Visualizer: Hanabi", "description": "Alihkan ke PV lirik kembang api Hanabi" },
       "visualizer-machi": { "title": "Visualizer: Machi", "description": "Alihkan ke diorama kota Machi" },
       "desktop-toggle-remote-control": { "title": "Alihkan jendela remote control", "description": "Buka atau tutup jendela remote control" },
@@ -1288,6 +1290,7 @@ export default {
     "visualizerCrt": "Retro CRT",
     "visualizerFisheye": "Fisheye TV",
     "visualizerNeon": "Neon",
+    "visualizerKerala": "Kerala Munnar",
     "visualizerHanabi": "Hanabi",
     "visualizerMachi": "Machi",
     "cadenzeTuning": "Penyetelan Mindscape",
@@ -3805,6 +3808,24 @@ export default {
     "neonTubeGlow": "Kekuatan Pendar Neon",
     "neonPulseIntensity": "Lonjakan Denyut Ketukan",
     "neonLaserSpeed": "Kecepatan Sapuan Laser",
+    "keralaSettings": "Kerala Munnar",
+    "keralaColorSection": "Palet Munnar & Bingkai Kontur",
+    "keralaPalette": "Musim Pegunungan",
+    "keralaPaletteMist": "Kabut Kebun Teh",
+    "keralaPaletteNeelakurinji": "Mekar Neelakurinji",
+    "keralaPaletteSunrise": "Fajar Kolukkumalai",
+    "keralaPaletteMonsoon": "Air Terjun Monsun",
+    "keralaPaletteTheme": "Tema",
+    "keralaMountainFrame": "Bingkai Kontur Teh",
+    "keralaWaterfall": "Air Terjun Western Ghats",
+    "keralaStageSection": "Bukit Teh, Kabut & Kunang",
+    "keralaFireflyAmount": "Neelakurinji & Kunang Lembah",
+    "keralaMistDensity": "Kepadatan Kabut Lembah",
+    "keralaBreezeSway": "Angin Bukit & Kelopak",
+    "keralaTextMotion": "Angkat Lirik Lembut",
+    "keralaSkySection": "Langit Pegunungan & Pendar",
+    "keralaSky": "Opasitas Langit Tinggi",
+    "keralaBloom": "Pendar Kabut Chorus",
     "lyricRenderFollowGlobal": "Ikuti global",
     "lyricRenderScaleStyleHint": "Berapa kali resolusi gaya ini digambar; di atas 1× melakukan supersampling. Ikuti global memakai pengaturan di Performa & gerakan (sekarang {{value}}).",
     "lyricAntialiasStyleHint": "Ikuti global memakai pengaturan di Performa & gerakan (sekarang {{value}}).",
@@ -4322,6 +4343,29 @@ export default {
       "qqPrivatePlaylists": {
         "title": "Playlist Pribadi QQ Music",
         "description": "Setelah masuk, playlist pribadi buatan Anda kini dapat memuat lagu dengan paging sungguhan. Backend yang di-host sendiri harus memakai qq-music-api 3.1.2 atau lebih baru; backend lama beralih otomatis, dan playlist yang tidak dapat dibaca kini menjelaskan bahwa playlist itu tidak publik, alih-alih tampil kosong tanpa keterangan."
+      }
+    },
+    "v1_5_0": {
+      "intro": "Selamat datang di LyricXY 1.5.0, Munnar Update—menghadirkan visualisator ke-22 Kerala Munnar berdampingan dengan Hanabi, membawa lereng teh berundak Western Ghats, air terjun Attukad, kabut lembah, dan mekar Neelakurinji ke Desktop, Companion, dan Android.",
+      "keralaMunnarStyle": {
+        "title": "Gaya lirik baru: Kerala Munnar",
+        "description": "Panggung WebGL Pixi deterministik dengan perbukitan teh Munnar berlapis, kilau air terjun, kabut lembah, kunang-kunang Neelakurinji, dan sorotan lirik aman-grafem Malayalam/CJK."
+      },
+      "hanabiPreserved": {
+        "title": "Hanabi tetap hadir · 22 mesin visual",
+        "description": "Hanabi tetap utuh tepat di samping Kerala Munnar—melengkapi koleksi 22 visualisator tersinkronisasi dan 6 latar belakang prosedural."
+      },
+      "munnarPalettes": {
+        "title": "Palet musiman Munnar & QuickControls",
+        "description": "Pilih Tea Mist, Neelakurinji Bloom, Kolukkumalai Sunrise, Monsoon Waterfall, atau Tema dengan kontrol cepat untuk kabut, air terjun, dan bingkai puncak."
+      },
+      "androidUpgrade": {
+        "title": "Android v1.5.0 Build 8 + trek Munnar WAV",
+        "description": "Hadir dengan demo lossless Munnar Mist (Tea Hills Mix) di samping Neon Overdrive, kontrol layar kunci Media3 ExoPlayer, dan OLED AOD."
+      },
+      "visualizerEdition": {
+        "title": "LyricXY Visualizer & Web Studio",
+        "description": "Semua 22 visualisator tersinkron ke Spotify via SMTC, AppleScript, dan MPRIS, ditambah preset Kerala Munnar di Web Studio."
       }
     },
     "v1_4_0": {
