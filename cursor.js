@@ -9,8 +9,6 @@
   trailCanvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(trailCanvas);
 
-  var glowCanvas = document.createElement('canvas');
-  var glowCtx = glowCanvas.getContext('2d');
   var ctx = trailCanvas.getContext('2d');
 
   var lightEl = document.createElement('div');
@@ -28,10 +26,7 @@
     H = window.innerHeight;
     trailCanvas.width = Math.round(W * dpr);
     trailCanvas.height = Math.round(H * dpr);
-    glowCanvas.width = Math.round(W * dpr);
-    glowCanvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    glowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
   window.addEventListener('resize', resize);
@@ -75,7 +70,12 @@
   });
 
   var last = performance.now();
+  var hadTrail = false;
   function frame(now) {
+    if (document.hidden) {
+      requestAnimationFrame(frame);
+      return;
+    }
     var dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
     last = now;
 
@@ -102,13 +102,15 @@
       points.shift();
     }
 
-    ctx.clearRect(0, 0, W, H);
-    glowCtx.clearRect(0, 0, W, H);
+    if (points.length >= 2 || hadTrail) {
+      ctx.clearRect(0, 0, W, H);
+      hadTrail = points.length >= 2;
+    }
 
     if (points.length >= 2) {
       var isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      ctx.lineCap = 'square';
-      ctx.lineJoin = 'miter';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.globalCompositeOperation = 'lighter';
       for (var i = 0; i < points.length - 1; i++) {
         var a = points[i];
@@ -117,8 +119,8 @@
         var o = Math.max(0, Math.min(1, 1 - age));
         if (o <= 0.02) continue;
         var rgb = (i / Math.max(1, points.length - 1)) > 0.5
-          ? (isLight ? '0, 125, 143' : '0, 245, 212')
-          : (isLight ? '201, 24, 101' : '255, 176, 0');
+          ? (isLight ? '5, 150, 105' : '52, 211, 153')
+          : (isLight ? '109, 40, 217' : '167, 139, 250');
         ctx.strokeStyle = 'rgba(' + rgb + ',' + (Math.pow(o, 1.4) * 0.8).toFixed(3) + ')';
         ctx.lineWidth = 2.2 * o;
         ctx.beginPath();

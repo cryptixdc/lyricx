@@ -123,7 +123,7 @@
       synthPlaying = false;
       clearInterval(synthTimer);
       synthTimer = null;
-      if (btn) btn.textContent = '▶ PLAY LIVE DEMO SYNTH';
+      if (btn) btn.textContent = btn.getAttribute('data-idle-label') || '▶ PLAY LIVE DEMO SYNTH';
       return;
     }
 
@@ -509,8 +509,8 @@
       setMode: function (m) { mode = m; scheduleFrame(); },
       setPalette: function (p) { palette = p; scheduleFrame(); },
       setLrcText: function (txt) {
-        var parsed = parseLrc(txt);
-        if (parsed.length) lines = parsed;
+        var trimmed = (txt || '').trim();
+        lines = trimmed ? parseLrc(trimmed) : [];
         scheduleFrame();
       },
       kick: scheduleFrame
