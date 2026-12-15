@@ -10,10 +10,18 @@ import {
 import {
     createFireflySwarm,
     createKurinjiHeroSwarm,
+    createShootingStars,
     stepFireflies,
     stepKurinjiSwarm,
+    stepShootingStars,
     stepSpring,
 } from '../../../src/components/visualizer/kerala/keralaPhysics';
+import {
+    buildMunnarRidgeGeometry,
+    buildWaterfallCascadeGeometry,
+    createNeelakurinjiFlowerGeometry,
+    createWireStarGeometry,
+} from '../../../src/components/visualizer/kerala/keralaThreeGeometry';
 import { normalizeKeralaTuning } from '../../../src/components/visualizer/kerala/tuning';
 import {
     DEFAULT_KERALA_TUNING,
@@ -179,5 +187,43 @@ describe('Kerala Munnar deterministic mist, blossoms & Malayalam/CJK text prep',
         stepKurinjiSwarm(kurinji, 2, Number.NaN, 0.5, 0.2);
         expect(Number.isFinite(fireflies[0]!.x)).toBe(true);
         expect(Number.isFinite(kurinji[0]!.ry)).toBe(true);
+
+        const shooting = createShootingStars('munnar-3d-seed', 6);
+        const sx0 = shooting[0]!.x;
+        stepShootingStars(shooting, 0.016, 0.5);
+        expect(shooting[0]!.x).not.toBe(sx0);
+    });
+
+    it('builds valid 3D Three.js meshes for hills, 5-petal Neelakurinji flowers, waterfall & wire stars', () => {
+        const { terrain, contours } = buildMunnarRidgeGeometry({
+            width: 80,
+            depthSpan: 12,
+            baseY: -4,
+            bottomY: -20,
+            ampY: 3,
+            freqA: 2.5,
+            freqB: 5.0,
+            phase: 1,
+            terraceRows: 3,
+        });
+        expect(terrain.getAttribute('position').count).toBeGreaterThan(100);
+        expect(terrain.getIndex()?.count).toBeGreaterThan(100);
+        expect(contours.getAttribute('position').count).toBeGreaterThan(50);
+
+        const kurinji = createNeelakurinjiFlowerGeometry();
+        expect(kurinji.getAttribute('position').count).toBeGreaterThan(150);
+        expect(kurinji.getAttribute('color').count).toBe(kurinji.getAttribute('position').count);
+
+        const wf = buildWaterfallCascadeGeometry();
+        expect(wf.getAttribute('position').count).toBeGreaterThan(40);
+
+        const wireStar = createWireStarGeometry(1);
+        expect(wireStar.getAttribute('position').count).toBe(10);
+
+        terrain.dispose();
+        contours.dispose();
+        kurinji.dispose();
+        wf.dispose();
+        wireStar.dispose();
     });
 });

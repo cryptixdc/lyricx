@@ -4342,7 +4342,7 @@ export default {
       "intro": "欢迎来到 LyricXY 1.5.0「Munnar Update」：在完整保留 Hanabi 的同时，新增第 22 种「喀拉拉茶山（Kerala Munnar）」歌词视觉样式，将西高止山脉茶园梯田、山间瀑布、谷雾与十二年一遇的蓝花楹风铃花雨带到桌面端、独立视效版与 Android。",
       "keralaMunnarStyle": {
         "title": "新歌词样式：喀拉拉茶山（Kerala Munnar）",
-        "description": "基于时间纯函数确定的 Pixi WebGL 舞台：多层茶园梯田、阿图卡德瀑布微光、流动谷雾、Neelakurinji 花雨与萤火虫，以及支持马拉雅拉姆语/中日韩连字的高亮歌词。"
+        "description": "Three.js 3D WebGL 立体舞台：多层茶园梯田、3D 造型五瓣 Neelakurinji 花雨、体积丁达尔光束、240 只物理萤火虫、曲折瀑布、星线星座逐字动效与马拉雅拉姆语/中日韩连字高亮。"
       },
       "hanabiPreserved": {
         "title": "保留 Hanabi，共 22 种视觉引擎",

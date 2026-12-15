@@ -56,6 +56,7 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
     const reducedMotion = useReducedMotionFor('uiMicroMotion');
     const hostRef = useRef<HTMLDivElement>(null);
     const [runtimeFailed, setRuntimeFailed] = useState(false);
+    const [contextEpoch, setContextEpoch] = useState(0);
 
     const renderQuality = useLyricRenderQuality(keralaTuning.render);
     const renderScale = isPreviewMode ? 1 : renderQuality.scale;
@@ -112,7 +113,7 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
     const runtimeRef = useVisualizerPixiHost<KeralaThreeRuntime, KeralaSongContext>({
         hostRef,
         label: 'Kerala',
-        rebuildKey: [currentTime, antialias],
+        rebuildKey: [currentTime, antialias, contextEpoch],
         song: songContext,
         create: async (host, song, signal) => {
             const { KeralaThreeRuntime } = await import('./createKeralaThreeRuntime');
@@ -131,6 +132,10 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
                 antialias,
                 signal,
                 onContextLost: () => setRuntimeFailed(true),
+                onContextRestored: () => {
+                    setRuntimeFailed(false);
+                    setContextEpoch(epoch => epoch + 1);
+                },
             });
             runtime.setAudioSources(latestRef.current.audioPower, latestRef.current.audioBands);
             runtime.setLyrics(latestRef.current.lyricsFrame);

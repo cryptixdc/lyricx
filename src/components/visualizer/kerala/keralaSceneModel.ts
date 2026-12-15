@@ -155,14 +155,15 @@ const buildMotes = (kind: KeralaBloomKind, rng: () => number): { motes: KeralaMo
  */
 export const compileKeralaMunnarShow = (lines: readonly Line[], seed: string): KeralaMunnarProgram => {
     const safeSeed = seed || 'kerala-munnar';
-    const lastLineEnd = lines.length > 0 ? lines[lines.length - 1]!.endTime : 0;
+    const lastLine = lines.at(-1);
+    const lastLineEnd = lastLine ? lastLine.endTime : 0;
     const duration = Math.max(DEFAULT_PROGRAM_DURATION, lastLineEnd + 16);
     const rng = createKeralaRng(`${safeSeed}:munnar-show`);
 
     const triggerTimes: number[] = [];
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i]!;
-        if (triggerTimes.length === 0 || line.startTime - triggerTimes[triggerTimes.length - 1]! >= 1.85) {
+    for (const line of lines) {
+        const prevTime = triggerTimes.at(-1);
+        if (prevTime === undefined || line.startTime - prevTime >= 1.85) {
             triggerTimes.push(Math.max(0.4, line.startTime));
         }
     }
@@ -171,7 +172,7 @@ export const compileKeralaMunnarShow = (lines: readonly Line[], seed: string): K
     let cursor = 0.45;
     let idx = 0;
     while (cursor < duration) {
-        const nextLine = idx < triggerTimes.length ? triggerTimes[idx]! : Number.POSITIVE_INFINITY;
+        const nextLine = triggerTimes[idx] ?? Number.POSITIVE_INFINITY;
         if (nextLine - cursor <= 2.6) {
             scheduleTimes.push(nextLine);
             cursor = nextLine + 2.1;
@@ -184,7 +185,7 @@ export const compileKeralaMunnarShow = (lines: readonly Line[], seed: string): K
 
     const blooms: KeralaBloomEvent[] = scheduleTimes.map((at, bIdx) => {
         const bRng = createKeralaRng(`${safeSeed}:bloom:${bIdx}:${Math.round(at * 100)}`);
-        const kind = BLOOM_KINDS[Math.floor(bRng() * BLOOM_KINDS.length)]!;
+        const kind = BLOOM_KINDS[Math.floor(bRng() * BLOOM_KINDS.length)] ?? 'firefly';
         const { motes, duration: lifeDur } = buildMotes(kind, bRng);
         return {
             id: `munnar-bloom-${bIdx}`,

@@ -4349,7 +4349,7 @@ export default {
       "intro": "Selamat datang di LyricXY 1.5.0, Munnar Update—menghadirkan visualisator ke-22 Kerala Munnar berdampingan dengan Hanabi, membawa lereng teh berundak Western Ghats, air terjun Attukad, kabut lembah, dan mekar Neelakurinji ke Desktop, Companion, dan Android.",
       "keralaMunnarStyle": {
         "title": "Gaya lirik baru: Kerala Munnar",
-        "description": "Panggung WebGL Pixi deterministik dengan perbukitan teh Munnar berlapis, kilau air terjun, kabut lembah, kunang-kunang Neelakurinji, dan sorotan lirik aman-grafem Malayalam/CJK."
+        "description": "Panggung WebGL 3D Three.js dengan perbukitan teh Munnar berlapis, bunga Neelakurinji 3D 5 kelopak, sinar volumetrik, kunang-kunang fisika, air terjun, garis bintang Verci, dan sorotan lirik aman-grafem Malayalam/CJK."
       },
       "hanabiPreserved": {
         "title": "Hanabi tetap hadir · 22 mesin visual",

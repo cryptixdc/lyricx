@@ -4349,7 +4349,7 @@ export default {
       "intro": "Welcome to LyricXY 1.5.0, the Munnar Update—introducing our 22nd built-in visualizer Kerala Munnar alongside Hanabi, bringing Western Ghats terraced tea slopes, Attukad waterfall cascades, valley mist, and Neelakurinji blooms to Desktop, Visualizer Companion, and Android.",
       "keralaMunnarStyle": {
         "title": "New lyric style: Kerala Munnar",
-        "description": "Deterministic Pixi WebGL atmospheric stage with layered Munnar tea hills, Attukad waterfall shimmer, drifting valley mist, Neelakurinji & firefly blossoms, contour border, and Malayalam/CJK grapheme-safe highlights."
+        "description": "Three.js 3D WebGL stage with layered Munnar tea hills, sculpted 5-petal Neelakurinji blooms, volumetric god-rays, fireflies, Attukad waterfall cascade, Verci-inspired Constellation Line-Stars, and Malayalam/CJK grapheme-safe highlights."
       },
       "hanabiPreserved": {
         "title": "Hanabi & 22-engine lineup",

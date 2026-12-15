@@ -222,21 +222,61 @@
       ctx.fillRect(0, 0, W, H);
 
       if (mode === 'kerala') {
-        // Kerala Munnar misty tea-hills gradient, Attukad cascade & Neelakurinji fireflies
+        // 3D Perspective Kerala Munnar misty tea-hills, diagonal god-rays, curved cascade & 3D-projected Neelakurinji blooms
         var skyG = ctx.createLinearGradient(0, 0, 0, H);
-        skyG.addColorStop(0, '#071411');
-        skyG.addColorStop(0.55, '#0d261f');
-        skyG.addColorStop(1, '#1a3f34');
+        skyG.addColorStop(0, '#04120e');
+        skyG.addColorStop(0.55, '#09241b');
+        skyG.addColorStop(1, '#12392d');
         ctx.fillStyle = skyG;
         ctx.fillRect(0, 0, W, H);
+
+        // Volumetric diagonal crepuscular god-ray shafts
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var rg = 0; rg < 4; rg++) {
+          var rx0 = W * (0.14 + rg * 0.23) + Math.sin(songTime * 0.3 + rg) * 18;
+          var rGrad = ctx.createLinearGradient(rx0, 0, rx0 - 52, H * 0.85);
+          rGrad.addColorStop(0, 'rgba(253, 230, 138, 0.08)');
+          rGrad.addColorStop(0.5, 'rgba(110, 231, 183, ' + (0.08 + bass * 0.09).toFixed(3) + ')');
+          rGrad.addColorStop(1, 'rgba(167, 139, 250, 0)');
+          ctx.fillStyle = rGrad;
+          ctx.beginPath();
+          ctx.moveTo(rx0 - 18, 0);
+          ctx.lineTo(rx0 + 26, 0);
+          ctx.lineTo(rx0 - 34, H * 0.9);
+          ctx.lineTo(rx0 - 92, H * 0.9);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Diagonal Verci shooting line-stars across upper sky
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var ss = 0; ss < 4; ss++) {
+          var sp = ((songTime * 0.42 + ss * 0.27) % 1);
+          var sx0 = W * (0.1 + ss * 0.22) + sp * 110;
+          var sy0 = H * (0.08 + (ss % 2) * 0.09) + sp * 34;
+          var sa = Math.sin(sp * Math.PI) * 0.85;
+          var sg = ctx.createLinearGradient(sx0 - 46, sy0 - 14, sx0, sy0);
+          sg.addColorStop(0, 'rgba(167, 139, 250, 0)');
+          sg.addColorStop(1, 'rgba(253, 230, 138, ' + sa.toFixed(3) + ')');
+          ctx.strokeStyle = sg;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(sx0 - 46, sy0 - 14);
+          ctx.lineTo(sx0, sy0);
+          ctx.stroke();
+        }
+        ctx.restore();
 
         var drawHill = function (baseF, ampF, fA, fB, ph, col, terrace) {
           ctx.beginPath();
           ctx.moveTo(0, H);
           var ys = [];
-          for (var hi = 0; hi <= 32; hi++) {
-            var u = hi / 32;
-            var y = H * baseF - (Math.sin(u * Math.PI * fA + ph + songTime * 0.14) * 0.62 + Math.cos(u * Math.PI * fB - ph * 0.7) * 0.38) * H * ampF - bass * H * 0.015;
+          for (var hi = 0; hi <= 36; hi++) {
+            var u = hi / 36;
+            var y = H * baseF - (Math.sin(u * Math.PI * fA + ph + songTime * 0.16) * 0.62 + Math.cos(u * Math.PI * fB - ph * 0.7) * 0.38) * H * ampF - bass * H * 0.018;
             ys.push(y);
             ctx.lineTo(u * W, y);
           }
@@ -245,12 +285,12 @@
           ctx.fillStyle = col;
           ctx.fill();
           if (terrace) {
-            ctx.strokeStyle = 'rgba(110, 231, 183, 0.18)';
+            ctx.strokeStyle = 'rgba(110, 231, 183, 0.22)';
             ctx.lineWidth = 1;
             for (var tr = 1; tr <= 2; tr++) {
               ctx.beginPath();
-              for (var ti = 0; ti <= 32; ti++) {
-                var tx = (ti / 32) * W;
+              for (var ti = 0; ti <= 36; ti++) {
+                var tx = (ti / 36) * W;
                 var ty = ys[ti] + tr * 10;
                 if (ti === 0) ctx.moveTo(tx, ty);
                 else ctx.lineTo(tx, ty);
@@ -260,27 +300,58 @@
           }
         };
 
-        drawHill(0.62, 0.12, 2.2, 4.1, 0.4, '#0c261f', false);
-        // Attukad waterfall
-        var wfX = W * 0.19;
+        drawHill(0.62, 0.12, 2.2, 4.1, 0.4, '#0c2a21', false);
+        // Curved cascading Attukad cliff waterfall
+        var wfX = W * 0.18;
         var wfT = H * 0.56;
-        var wfB = H * 0.74;
-        ctx.fillStyle = 'rgba(167, 243, 208, ' + (0.28 + bass * 0.22).toFixed(2) + ')';
-        ctx.fillRect(wfX - 4, wfT, 8, wfB - wfT);
-        drawHill(0.72, 0.095, 2.8, 5.2, 1.9, '#10362a', true);
-        drawHill(0.84, 0.065, 3.1, 6.4, 3.3, '#081d16', true);
+        var wfB = H * 0.76;
+        var wfG = ctx.createLinearGradient(wfX, wfT, wfX + 6, wfB);
+        wfG.addColorStop(0, 'rgba(167, 243, 208, 0.55)');
+        wfG.addColorStop(1, 'rgba(209, 250, 229, 0.05)');
+        ctx.fillStyle = wfG;
+        ctx.beginPath();
+        ctx.moveTo(wfX - 3, wfT);
+        ctx.quadraticCurveTo(wfX + 2, (wfT + wfB) * 0.5, wfX + 9, wfB);
+        ctx.lineTo(wfX - 8, wfB);
+        ctx.quadraticCurveTo(wfX - 3, (wfT + wfB) * 0.5, wfX + 2, wfT);
+        ctx.closePath();
+        ctx.fill();
+        drawHill(0.73, 0.095, 2.8, 5.2, 1.9, '#0f382b', true);
+        drawHill(0.85, 0.065, 3.1, 6.4, 3.3, '#061a14', true);
 
-        // Neelakurinji & firefly glow particles
+        // Volumetric drifting mist & glowing 3D-projected 5-petal Neelakurinji blossoms + fireflies
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        for (var kf = 0; kf < 16; kf++) {
-          var kfx = ((kf * 73 + songTime * 18) % Math.max(1, W));
-          var kfy = H * (0.28 + ((kf * 29) % 45) / 100) + Math.sin(songTime * 1.4 + kf) * 10;
-          var kr = 3 + ((kf % 3) * 1.5);
-          ctx.fillStyle = kf % 2 === 0 ? 'rgba(167, 139, 250, 0.42)' : 'rgba(253, 230, 138, 0.45)';
-          ctx.beginPath();
-          ctx.arc(kfx, kfy, kr, 0, Math.PI * 2);
-          ctx.fill();
+        for (var kf = 0; kf < 26; kf++) {
+          var kfx = ((kf * 67 + songTime * (14 + (kf % 4) * 5)) % (W + 40)) - 20;
+          var kfy = H * (0.2 + ((kf * 31) % 62) / 100) + Math.sin(songTime * 1.4 + kf) * 12;
+          if (kf % 3 === 0) {
+            // Draw tumbling 5-petal 3D Neelakurinji blossom
+            var petR = 4.5 + (kf % 4) * 1.6;
+            var tilt = Math.cos(songTime * 1.2 + kf) * 0.55;
+            ctx.save();
+            ctx.translate(kfx, kfy);
+            ctx.rotate(songTime * 0.9 + kf);
+            ctx.scale(1, Math.max(0.45, Math.abs(tilt)));
+            ctx.fillStyle = 'rgba(167, 139, 250, 0.72)';
+            for (var p5 = 0; p5 < 5; p5++) {
+              var pa = (p5 / 5) * Math.PI * 2;
+              ctx.beginPath();
+              ctx.ellipse(Math.cos(pa) * petR * 0.55, Math.sin(pa) * petR * 0.55, petR * 0.55, petR * 0.25, pa, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.fillStyle = '#fde68a';
+            ctx.beginPath();
+            ctx.arc(0, 0, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            var kr = 2.2 + ((kf % 3) * 1.4);
+            ctx.fillStyle = kf % 2 === 0 ? 'rgba(110, 231, 183, 0.45)' : 'rgba(253, 230, 138, 0.55)';
+            ctx.beginPath();
+            ctx.arc(kfx, kfy, kr, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
         ctx.restore();
       } else if (mode === 'neon') {
@@ -430,27 +501,94 @@
       }
 
       var xCursor = Math.max(24, (W - totalWidth) / 2);
-      var yMid = H * 0.48;
-      var activeWordIdx = Math.floor(lineProgress * Math.max(1, words.length));
+      var yMid = H * 0.47;
+      var activeWordIdx = Math.min(Math.max(0, words.length - 1), Math.floor(lineProgress * Math.max(1, words.length)));
+
+      // Verci Constellation Line-Star anchors for Kerala Munnar
+      if (mode === 'kerala' && words.length > 0) {
+        var starPts = [];
+        var cWalk = xCursor;
+        for (var wi = 0; wi < words.length; wi++) {
+          var cxW = cWalk + wordWidths[wi] * 0.5;
+          var archY = yMid + Math.sin(wi * 1.2) * 8 + fontSize * 0.78;
+          starPts.push({ x: cxW, y: archY });
+          cWalk += wordWidths[wi] + spaceW;
+        }
+        ctx.save();
+        ctx.strokeStyle = 'rgba(110, 231, 183, 0.28)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        starPts.forEach(function (sp, idx) {
+          if (idx === 0) ctx.moveTo(sp.x, sp.y);
+          else ctx.quadraticCurveTo((starPts[idx - 1].x + sp.x) * 0.5, (starPts[idx - 1].y + sp.y) * 0.5 + 8, sp.x, sp.y);
+        });
+        ctx.stroke();
+
+        // Lit active Star-Line progression & 4-point starburst nodes
+        ctx.strokeStyle = '#fde68a';
+        ctx.shadowColor = '#a78bfa';
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (var si = 0; si <= activeWordIdx; si++) {
+          var pt = starPts[si];
+          if (si === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.quadraticCurveTo((starPts[si - 1].x + pt.x) * 0.5, (starPts[si - 1].y + pt.y) * 0.5 + 8, pt.x, pt.y);
+        }
+        ctx.stroke();
+
+        starPts.forEach(function (pt, idx) {
+          var isCur = idx === activeWordIdx;
+          var isLit = idx <= activeWordIdx;
+          var rStar = isCur ? (7.5 + bass * 4) : (isLit ? 4.5 : 2.8);
+          ctx.fillStyle = isCur ? '#fde68a' : (isLit ? '#6ee7b7' : 'rgba(196,181,253,0.45)');
+          ctx.beginPath();
+          ctx.moveTo(pt.x - rStar, pt.y);
+          ctx.lineTo(pt.x - 1.5, pt.y - 1.5);
+          ctx.lineTo(pt.x, pt.y - rStar);
+          ctx.lineTo(pt.x + 1.5, pt.y - 1.5);
+          ctx.lineTo(pt.x + rStar, pt.y);
+          ctx.lineTo(pt.x + 1.5, pt.y + 1.5);
+          ctx.lineTo(pt.x, pt.y + rStar);
+          ctx.lineTo(pt.x - 1.5, pt.y + 1.5);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      }
 
       words.forEach(function (w, idx) {
         var isCurrent = idx === activeWordIdx;
         var isDone = idx < activeWordIdx;
         var dxCenter = (xCursor + wordWidths[idx] * 0.5 - W * 0.5) / Math.max(1, W * 0.5);
-        var curveOffset = mode === 'fisheye' ? dxCenter * dxCenter * 18 : 0;
+        var curveOffset = mode === 'fisheye' ? dxCenter * dxCenter * 18 : (mode === 'kerala' ? Math.sin(idx * 1.2) * 8 - (isCurrent ? 6 + bass * 6 : 0) : 0);
         var yWord = yMid + curveOffset + (isCurrent && mode === 'fisheye' ? Math.sin(songTime * 11) * (2 + bass * 4) : 0);
-        if (isCurrent && (mode === 'crt' || mode === 'fisheye')) {
-          ctx.fillStyle = pal.trail;
-          ctx.globalAlpha = 0.72;
-          ctx.fillText(w, xCursor - (mode === 'fisheye' ? 3.5 : 2), yWord);
-          ctx.fillStyle = pal.accent;
-          ctx.fillText(w, xCursor + (mode === 'fisheye' ? 3.5 : 2), yWord);
+        ctx.save();
+        if (mode === 'kerala' && isCurrent) {
+          ctx.translate(xCursor + wordWidths[idx] * 0.5, yWord);
+          ctx.rotate(Math.sin(songTime * 4 + idx) * 0.04);
+          ctx.scale(1.14, 1.14);
+          ctx.fillStyle = '#7c3aed';
+          ctx.fillText(w, -wordWidths[idx] * 0.5 + 2.5, 2.5);
+          ctx.fillStyle = '#fde68a';
+          ctx.shadowColor = '#a78bfa';
+          ctx.shadowBlur = 18;
+          ctx.fillText(w, -wordWidths[idx] * 0.5, 0);
+        } else {
+          if (isCurrent && (mode === 'crt' || mode === 'fisheye')) {
+            ctx.fillStyle = pal.trail;
+            ctx.globalAlpha = 0.72;
+            ctx.fillText(w, xCursor - (mode === 'fisheye' ? 3.5 : 2), yWord);
+            ctx.fillStyle = pal.accent;
+            ctx.fillText(w, xCursor + (mode === 'fisheye' ? 3.5 : 2), yWord);
+          }
+          ctx.globalAlpha = isCurrent ? 1 : (isDone ? 0.88 : 0.38);
+          ctx.fillStyle = mode === 'kerala' ? (isDone ? '#6ee7b7' : '#ecfdf5') : (isCurrent ? pal.accent : pal.fg);
+          ctx.shadowColor = isCurrent ? pal.accent : 'transparent';
+          ctx.shadowBlur = isCurrent ? 16 : 0;
+          ctx.fillText(w, xCursor, yWord);
         }
-        ctx.globalAlpha = isCurrent ? 1 : (isDone ? 0.85 : 0.34);
-        ctx.fillStyle = isCurrent ? pal.accent : pal.fg;
-        ctx.shadowColor = isCurrent ? pal.accent : 'transparent';
-        ctx.shadowBlur = isCurrent ? 16 : 0;
-        ctx.fillText(w, xCursor, yWord);
+        ctx.restore();
         xCursor += wordWidths[idx] + spaceW;
       });
       ctx.shadowBlur = 0;
@@ -460,7 +598,7 @@
         ctx.font = '500 13px Inter, sans-serif';
         ctx.fillStyle = pal.sub;
         ctx.textAlign = 'center';
-        ctx.fillText(nextLine.text, W / 2, yMid + fontSize * 1.15);
+        ctx.fillText(nextLine.text, W / 2, yMid + fontSize * (mode === 'kerala' ? 1.65 : 1.15));
         ctx.textAlign = 'left';
       }
 
@@ -583,15 +721,18 @@
           externalSource = ctx.createMediaElementSource(externalAudio);
           externalSource.connect(analyser);
         }
-        externalLoaded = true;
         var p = externalAudio.play();
         if (p && typeof p.then === 'function') {
           p.then(function () {
+            externalLoaded = true;
             if (studioPlayBtn) studioPlayBtn.textContent = '■ PAUSE TRACK';
             studioStage.kick();
           }).catch(function () {
+            externalLoaded = false;
             if (studioPlayBtn) studioPlayBtn.textContent = '▶ PLAY TRACK';
           });
+        } else {
+          externalLoaded = true;
         }
         var label = $('#studioTrackLabel');
         if (label) label.textContent = file.name;

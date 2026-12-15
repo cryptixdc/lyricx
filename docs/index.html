@@ -48,7 +48,7 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
 
@@ -109,14 +109,15 @@
             <span class="tc-readout" id="tcClock">MUNNAR · 1600M WESTERN GHATS</span>
           </div>
 
-          <h1 class="glass-hero-title">NEELAKURINJI.<br><span class="neon-grad-text">MUNNAR MIST.</span></h1>
-          <p class="glass-hero-sub">The one and only <strong>Kerala Munnar</strong> experience—3D Neelakurinji flowers swirling through valley light fog, physics fireflies, terraced tea hills &amp; pro motion-graphics lyrics across all <strong>22 visualizers</strong> (including Hanabi).</p>
+          <h1 class="glass-hero-title">NEELAKURINJI.<br><span class="neon-grad-text">MUNNAR 3D.</span></h1>
+          <p class="glass-hero-sub">The one and only <strong>Kerala Munnar</strong> Three.js 3D experience—sculpted 5-petal Neelakurinji flowers swirling on physics, volumetric god-rays &amp; light fog, 240 fireflies, and <strong>Verci-style 3D Constellation Line-Stars</strong> across all <strong>22 visualizers</strong> (including Hanabi).</p>
 
           <div class="glass-ctas">
             <a id="heroOsBtn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-Setup-1.5.0.exe" class="btn-glass btn-glass-primary">
-              <span id="heroOsLabel">GET WINDOWS v1.5.0 (.EXE)</span>
+              <span id="heroOsLabel">WINDOWS YTM v1.5.0 (.EXE · 153 MB)</span>
             </a>
-            <a href="music.html" class="btn-glass">OPEN TAPE DECK ▶</a>
+            <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-android.apk" class="btn-glass">ANDROID APK (79.5 MB)</a>
+            <a href="music.html" class="btn-glass">3D STUDIO ▶</a>
             <a href="download.html" class="btn-glass">ALL 12 BUILDS</a>
           </div>
         </div>
@@ -124,36 +125,36 @@
         <div>
           <div class="vu-rack" style="border-radius:16px;margin-bottom:14px;">
             <div class="vu-header">
-              <span>MUNNAR + NEON // 60 FPS</span>
-              <span>HI-FI</span>
+              <span>MUNNAR 3D + LINE-STAR // 60 FPS</span>
+              <span>BLOOM</span>
             </div>
             <div class="vu-canvas-wrap" style="border-radius:10px;">
-              <canvas id="vuCanvas" aria-label="Animated retro VU equalizer spectrum"></canvas>
+              <canvas id="vuCanvas" aria-label="Animated Munnar VU equalizer spectrum"></canvas>
             </div>
           </div>
 
           <div class="glass-metrics">
             <div class="glass-stat"><b>22</b><span>Engines</span></div>
-            <div class="glass-stat"><b>60 FPS</b><span>Audio Clock</span></div>
-            <div class="glass-stat"><b>v1.5.0</b><span>Android B8</span></div>
-            <div class="glass-stat"><b>Pixi + 2D</b><span>Zero Lag</span></div>
+            <div class="glass-stat"><b>60 FPS</b><span>Physics Clock</span></div>
+            <div class="glass-stat"><b>153 MB</b><span>Win YTM .exe</span></div>
+            <div class="glass-stat"><b>Three.js 3D</b><span>Line-Star Bloom</span></div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT GLASS PANEL: LIVE STAGE MONITOR SWITCHER -->
+      <!-- RIGHT GLASS PANEL: LIVE 3D LINE-STAR & STAGE SWITCHER -->
       <div class="glass-panel">
         <div class="crt-top-strip">
-          <span class="crt-channel-badge" id="crtChTag" style="border-radius:999px;">CH-22 // KERALA MUNNAR</span>
+          <span class="crt-channel-badge" id="crtChTag" style="border-radius:999px;">CH-22 // 3D MUNNAR LINE-STAR</span>
           <button type="button" class="glass-pill" id="heroPlayBtn" data-idle-label="▶ SYNTH AUDIO">▶ SYNTH AUDIO</button>
         </div>
 
         <div class="glass-viewport">
           <div class="crt-static-wipe" id="crtWipe"></div>
-          <span class="crt-bezel-osd" id="crtOsdLabel">MUNNAR · CH-22</span>
+          <span class="crt-bezel-osd" id="crtOsdLabel">LIVE 3D LINE-STAR</span>
 
-          <div class="stage-layer active" data-layer="kerala">
-            <img src="assets/kerala-preview.png" alt="LyricXY Kerala Munnar terraced tea hills stage">
+          <div class="stage-layer" data-layer="kerala">
+            <img src="assets/kerala-preview.png" alt="LyricXY Kerala Munnar Three.js 3D Line-Star WebGL capture">
           </div>
 
           <div class="stage-layer" data-layer="neon">
@@ -181,8 +182,8 @@
             <img src="assets/mobile-stage.png" alt="LyricXY Android v1.5.0 mobile stage screenshot">
           </div>
 
-          <div class="stage-layer" data-layer="canvas">
-            <canvas id="heroVisCanvas" aria-label="Interactive 2D Canvas Visualizer"></canvas>
+          <div class="stage-layer active" data-layer="canvas">
+            <canvas id="heroVisCanvas" aria-label="Interactive Munnar 3D Line-Star Visualizer"></canvas>
           </div>
 
           <div class="stage-layer" data-layer="hardware">
@@ -192,17 +193,17 @@
 
         <div>
           <div class="glass-tabs" role="tablist" aria-label="Broadcast monitor channels">
-            <button type="button" class="glass-pill active" data-ch-view="kerala" data-osd="MUNNAR · CH-22" data-ch-code="CH-22 // KERALA MUNNAR">CH-22 MUNNAR</button>
+            <button type="button" class="glass-pill active" data-ch-view="canvas" data-osd="LIVE 3D LINE-STAR" data-ch-code="CH-22 // 3D MUNNAR LINE-STAR">LIVE 3D STAGE</button>
+            <button type="button" class="glass-pill" data-ch-view="kerala" data-osd="MUNNAR · 3D RENDER" data-ch-code="CH-22 // KERALA 3D CAPTURE">CH-22 3D RENDER</button>
             <button type="button" class="glass-pill" data-ch-view="neon" data-osd="NEON · CH-21" data-ch-code="CH-21 // NEON TUBE">CH-21 NEON</button>
             <button type="button" class="glass-pill" data-ch-view="fisheye" data-osd="FISHEYE · CH-07" data-ch-code="CH-07 // FISHEYE REEL">CH-07 FISHEYE</button>
             <button type="button" class="glass-pill" data-ch-view="crt" data-osd="TRINITRON · CH-04" data-ch-code="CH-04 // RETRO CRT">CH-04 CRT</button>
             <button type="button" class="glass-pill" data-ch-view="android" data-osd="ANDROID · BUILD 8" data-ch-code="CH-12 // ANDROID APK">ANDROID v1.5</button>
-            <button type="button" class="glass-pill" data-ch-view="canvas" data-osd="LIVE 2D DECK" data-ch-code="CH-02 // LIVE SYNTH">LIVE 2D CANVAS</button>
           </div>
 
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-            <span style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);margin-right:4px;">2D PRESETS:</span>
-            <button type="button" class="glass-pill active" data-hero-mode="kerala">Munnar</button>
+            <span style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);margin-right:4px;">LIVE PRESETS:</span>
+            <button type="button" class="glass-pill active" data-hero-mode="kerala">Munnar 3D</button>
             <button type="button" class="glass-pill" data-hero-mode="neon">Neon</button>
             <button type="button" class="glass-pill" data-hero-mode="fisheye">Fisheye</button>
             <button type="button" class="glass-pill" data-hero-mode="crt">CRT</button>
@@ -420,7 +421,7 @@
         <ul class="check-list">
           <li><strong>Lockscreen Controls:</strong> Scrub bar, artwork &amp; play/pause via Media3 MediaSession</li>
           <li><strong>App Sync Listener:</strong> Pulls Spotify or Apple Music playback straight onto Android Visualizer</li>
-          <li><strong>Zero Recovery Crash:</strong> Safe sync/async Capacitor listener bridge verified on Build 7</li>
+          <li><strong>Zero Recovery Crash:</strong> Safe sync/async Capacitor listener bridge verified on Build 8</li>
         </ul>
       </div>
     </div>
@@ -458,9 +459,10 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=23"></script>
-<script src="retroMotion.js?v=23"></script>
-<script src="studio.js?v=23"></script>
-<script src="app.js?v=23"></script>
+<script src="cursor.js?v=24"></script>
+<script type="module" src="munnar3dBg.js?v=24"></script>
+<script src="retroMotion.js?v=24"></script>
+<script src="studio.js?v=24"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
