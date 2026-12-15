@@ -197,8 +197,8 @@ import * as THREE from './vendor/three.module.min.js';
     scene.add(bMesh);
   }
 
-  /* 6. 140 Physics Fireflies & Upper Sky Verci Constellation Line-Stars */
-  var FCOUNT = 140;
+  /* 6. 160 Physics Fireflies & Sky Shooting Line-Stars + Verci Constellation */
+  var FCOUNT = 160;
   var fPos = new Float32Array(FCOUNT * 3);
   var fCol = new Float32Array(FCOUNT * 3);
   var fData = [];
@@ -212,6 +212,19 @@ import * as THREE from './vendor/three.module.min.js';
   var fPts = new THREE.Points(fGeom, fMat);
   fPts.frustumCulled = false;
   scene.add(fPts);
+
+  var SCOUNT = 8;
+  var shootPos = new Float32Array(SCOUNT * 6);
+  var shootData = [];
+  for (var sj = 0; sj < SCOUNT; sj++) {
+    shootData.push({ x: -24 + sj * 7, y: 6 + (sj % 3) * 3, z: -32 + (sj % 4) * 5, vx: 11 + sj * 1.3, vy: -3.2 - (sj % 3) * 0.7, ph: sj * 0.7 });
+  }
+  var shootGeom = new THREE.BufferGeometry();
+  shootGeom.setAttribute('position', new THREE.BufferAttribute(shootPos, 3));
+  var shootMat = new THREE.LineBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
+  var shootLines = new THREE.LineSegments(shootGeom, shootMat);
+  shootLines.frustumCulled = false;
+  scene.add(shootLines);
 
   /* Verci Star Nodes + Connecting Sky Constellation Filament + Shooting Streaks */
   var STAR_NODES = 12;
@@ -328,6 +341,21 @@ import * as THREE from './vendor/three.module.min.js';
       }
       fGeom.attributes.position.needsUpdate = true;
       fGeom.attributes.color.needsUpdate = true;
+
+      // Animate shooting Line-Stars across sky
+      for (var sj2 = 0; sj2 < SCOUNT; sj2++) {
+        var st = shootData[sj2];
+        var cyc = ((t * 0.38 + st.ph) % 1);
+        var sxNow = st.x + cyc * st.vx * 2.6;
+        var syNow = st.y + cyc * st.vy * 2.6;
+        shootPos[sj2 * 6] = sxNow;
+        shootPos[sj2 * 6 + 1] = syNow;
+        shootPos[sj2 * 6 + 2] = st.z;
+        shootPos[sj2 * 6 + 3] = sxNow - st.vx * 0.36;
+        shootPos[sj2 * 6 + 4] = syNow - st.vy * 0.36;
+        shootPos[sj2 * 6 + 5] = st.z;
+      }
+      shootGeom.attributes.position.needsUpdate = true;
 
       // Animate glowing Verci Line-Star Constellation in sky
       var wave = (Math.sin(t * 0.45) * 0.5 + 0.5);

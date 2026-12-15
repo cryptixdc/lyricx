@@ -134,6 +134,10 @@
   /* Scroll Reveal Choreography (Pure 2D translateY) */
   var reveals = $$('.reveal');
   if (reveals.length) {
+    var vh = window.innerHeight || 820;
+    reveals.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh + 40) el.classList.add('in');
+    });
     if ('IntersectionObserver' in window) {
       var obs = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -142,11 +146,14 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-      reveals.forEach(function (el) { obs.observe(el); });
+      }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' });
+      reveals.forEach(function (el) { if (!el.classList.contains('in')) obs.observe(el); });
     } else {
       reveals.forEach(function (el) { el.classList.add('in'); });
     }
+    setTimeout(function () {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }, 1200);
   }
 
   /* OS Auto-Detection for Direct v1.5.0 Release Download */
@@ -166,7 +173,7 @@
       osLabel.textContent = 'GET LINUX AppImage';
     } else {
       osBtn.href = releaseBase + 'LyricXY-Setup-1.5.0.exe';
-      osLabel.textContent = 'WINDOWS YTM v1.5.0 (.EXE · 153 MB)';
+      osLabel.textContent = 'WINDOWS YTM v1.5.0 (.EXE · 153.4 MB)';
     }
   }
 

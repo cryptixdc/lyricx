@@ -54,8 +54,8 @@
 | Platform | Package | Size | Direct Download |
 | :--- | :--- | :--- | :--- |
 | **Windows 10 / 11 YTM Core (x64 Installer)** | `LyricXY-Setup-1.5.0.exe` | `153.4 MB` | [Download Windows YTM .exe](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-Setup-1.5.0.exe) |
-| **Android (Full YTM Edition + Offline + AOD)** | `LyricXY-1.5.0-android.apk` | `79.5 MB` | [Download APK](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-android.apk) |
-| **Android (Spotify / System Companion)** | `LyricXY-VIS-1.5.0-android.apk` | `79.5 MB` | [Download Companion APK](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-VIS-1.5.0-android.apk) |
+| **Android (Full YTM Edition + Offline + AOD)** | `LyricXY-1.5.0-android.apk` | `78.5 MB` | [Download APK](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-android.apk) |
+| **Android (Spotify / System Companion)** | `LyricXY-VIS-1.5.0-android.apk` | `78.5 MB` | [Download Companion APK](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-VIS-1.5.0-android.apk) |
 | **macOS Apple Silicon (M1–M4)** | `LyricXY-1.5.0-arm64.dmg` | `176.1 MB` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-arm64.dmg) |
 | **macOS Intel (x64)** | `LyricXY-1.5.0-x64.dmg` | `180.1 MB` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-x64.dmg) |
 | **Linux Universal (AppImage)** | `LyricXY-1.5.0-linux-x86_64.AppImage` | `195.7 MB` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-linux-x86_64.AppImage) |
@@ -76,7 +76,7 @@ Standalone zero-login lyric visualizer that attaches directly to Spotify, Apple 
 | Platform | Package | Size | Direct Download |
 | :--- | :--- | :--- | :--- |
 | **Windows 10 / 11 (x64)** | `LyricXY-VIS-Setup-1.5.0.exe` | `107.3 MB` | [Download .exe](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0-visualizer/LyricXY-VIS-Setup-1.5.0.exe) |
-| **macOS Apple Silicon** | `LyricXY-VIS-1.5.0-arm64.dmg` | `124.6 MB` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0-visualizer/LyricXY-VIS-1.5.0-arm64.dmg) |
+| **macOS Apple Silicon** | `LyricXY-VIS-1.5.0-arm64.dmg` | `124.7 MB` | [Download arm64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0-visualizer/LyricXY-VIS-1.5.0-arm64.dmg) |
 | **macOS Intel (x64)** | `LyricXY-VIS-1.5.0-x64.dmg` | `128.6 MB` | [Download x64 .dmg](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0-visualizer/LyricXY-VIS-1.5.0-x64.dmg) |
 | **Linux AppImage** | `LyricXY-VIS-1.5.0-linux-x86_64.AppImage` | `132.3 MB` | [Download AppImage](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0-visualizer/LyricXY-VIS-1.5.0-linux-x86_64.AppImage) |
 | **Linux Ubuntu / Debian** | `LyricXY-VIS-1.5.0-linux-amd64.deb` | `105.3 MB` | [Download .deb](https://github.com/cryptixdc/lyricx/releases/download/v1.5.0-visualizer/LyricXY-VIS-1.5.0-linux-amd64.deb) |
