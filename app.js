@@ -118,11 +118,18 @@
     });
   }
 
-  $$('[data-hero-mode], #heroPlayBtn').forEach(function (el) {
+  $$('[data-hero-mode]').forEach(function (el) {
     el.addEventListener('click', function () {
-      activateChannel('canvas', 'LIVE 2D DECK', 'CH-02 // LIVE SYNTH');
+      var m = (el.getAttribute('data-hero-mode') || 'kerala').toUpperCase();
+      activateChannel('canvas', 'LIVE ' + m + ' DECK', 'CH-22 // LIVE ' + m);
     });
   });
+  var heroPlay = $('#heroPlayBtn');
+  if (heroPlay) {
+    heroPlay.addEventListener('click', function () {
+      activateChannel('canvas', 'LIVE 3D LINE-STAR', 'CH-22 // 3D MUNNAR LINE-STAR');
+    });
+  }
 
   /* Scroll Reveal Choreography (Pure 2D translateY) */
   var reveals = $$('.reveal');
@@ -159,7 +166,7 @@
       osLabel.textContent = 'GET LINUX AppImage';
     } else {
       osBtn.href = releaseBase + 'LyricXY-Setup-1.5.0.exe';
-      osLabel.textContent = 'GET WINDOWS v1.5.0 (.EXE)';
+      osLabel.textContent = 'WINDOWS YTM v1.5.0 (.EXE · 153 MB)';
     }
   }
 
