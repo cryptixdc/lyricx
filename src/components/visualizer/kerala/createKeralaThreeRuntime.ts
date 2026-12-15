@@ -123,9 +123,9 @@ interface RidgeLayer {
     baseZ: number;
 }
 
-const MAX_FIREFLIES = 240;
-const SLOPE_BLOSSOMS = 320;
-const HERO_BLOSSOMS = 76;
+const MAX_FIREFLIES = 280;
+const SLOPE_BLOSSOMS = 460;
+const HERO_BLOSSOMS = 112;
 const SKY_STARS = 160;
 const SHOOTING_STARS = 12;
 const CAMERA_FOV_DEG = 46;
@@ -926,7 +926,7 @@ export class KeralaThreeRuntime {
                 this.waitKey = wKey;
                 this.waitCtx.clearRect(0, 0, this.waitCanvas.width, this.waitCanvas.height);
                 const fontStack = resolveThemeFontStack(song.theme);
-                this.waitCtx.font = `700 56px "Baloo Chettan 2", "Space Grotesk", ${fontStack}`;
+                this.waitCtx.font = `700 56px "Cormorant Garamond", "Noto Serif Malayalam", "Plus Jakarta Sans", ${fontStack}`;
                 this.waitCtx.textAlign = 'center';
                 this.waitCtx.textBaseline = 'middle';
                 this.waitCtx.fillStyle = this.colors.unlitInk;
@@ -1343,7 +1343,7 @@ export class KeralaThreeRuntime {
         this.disposableGeometries = [];
         this.disposableMaterials = [];
 
-        this.bloomPass?.materialHighPassFilter?.dispose();
+        this.bloomPass?.materialHighPassFilter.dispose();
         this.bloomPass?.dispose();
         this.outputPass?.dispose();
         this.renderPass?.dispose();

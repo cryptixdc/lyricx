@@ -109,6 +109,27 @@ const paintWordTexture = (
     const isActive = state === 'active';
     const textW = Math.max(40, ctx.measureText(text).width);
 
+    if (isActive) {
+        // Luminous frosted-glass highlight capsule behind active word
+        const padX = fontPx * 0.42;
+        const padY = fontPx * 0.34;
+        const pillW = textW + padX * 2;
+        const pillH = fontPx * 1.14 + padY * 0.38;
+        const pillGrad = ctx.createLinearGradient(cx - pillW * 0.5, cy - pillH * 0.5, cx + pillW * 0.5, cy + pillH * 0.5);
+        pillGrad.addColorStop(0, 'rgba(124, 58, 237, 0.25)');
+        pillGrad.addColorStop(0.5, 'rgba(253, 230, 138, 0.22)');
+        pillGrad.addColorStop(1, 'rgba(52, 211, 153, 0.25)');
+        ctx.save();
+        ctx.fillStyle = pillGrad;
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.54)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cx - pillW * 0.5, cy - pillH * 0.5, pillW, pillH, 22);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+    }
+
     // 1. Deep shadow rim + crisp atmospheric optical stroke behind glyphs (keeps core razor-sharp)
     ctx.save();
     ctx.strokeStyle = 'rgba(3, 16, 12, 0.85)';
@@ -193,7 +214,7 @@ export const createConstellationRigForLine = (params: {
     if (line.tokens.length === 0) return null;
 
     const themeStack = resolveThemeFontStack(theme);
-    const fontFamily = `"Baloo Chettan 2", "Space Grotesk", "Plus Jakarta Sans", ${themeStack}`;
+    const fontFamily = `"Cormorant Garamond", "Plus Jakarta Sans", "Noto Serif Malayalam", "Manjari", ${themeStack}`;
     const weight = Math.max(700, resolveThemeFontWeight(theme, 800));
     const scaleFactor = Math.max(0.72, Math.min(1.5, lyricsFontScale));
     const baseFontPx = isPreviewMode ? 116 : Math.round(92 * scaleFactor);
@@ -327,6 +348,19 @@ export const createConstellationRigForLine = (params: {
             const backBevelMesh = new THREE.Mesh(planeGeom, backMat);
             backBevelMesh.position.set(0.06, -0.06, -0.18);
             backBevelMesh.renderOrder = 25;
+            const deepShadowMat = new THREE.MeshBasicMaterial({
+                map: texture,
+                color: colors.ridgeNearHex,
+                transparent: true,
+                opacity: 0.56,
+                depthWrite: false,
+                fog: false,
+                side: THREE.DoubleSide,
+            });
+            disposableMaterials.push(deepShadowMat);
+            const deepShadowMesh = new THREE.Mesh(planeGeom, deepShadowMat);
+            deepShadowMesh.position.set(0.12, -0.12, -0.34);
+            deepShadowMesh.renderOrder = 24;
 
             const starOffsetY = -currentFontPx * WORLD_UNITS_PER_PX * 0.68;
             const starWireMat = new THREE.LineBasicMaterial({
@@ -378,7 +412,7 @@ export const createConstellationRigForLine = (params: {
 
             const group = new THREE.Group();
             group.position.set(baseX, baseY, baseZ);
-            group.add(backBevelMesh, frontMesh, starWire, starSprite, ringMesh);
+            group.add(deepShadowMesh, backBevelMesh, frontMesh, starWire, starSprite, ringMesh);
             root.add(group);
 
             starWorldAnchors.push(new THREE.Vector3(baseX, baseY + starOffsetY, baseZ - 0.06));
@@ -588,13 +622,13 @@ export const updateConstellationRigFrame = (
             sp.tiltZ.x = targetTiltZ; sp.tiltZ.v = 0;
             sp.starScale.x = targetStarScale; sp.starScale.v = 0;
         } else {
-            stepSpring(sp.scale, targetScale, 240, 16, dt);
-            stepSpring(sp.lift, targetLift, 195, 15, dt);
-            stepSpring(sp.zPush, targetZPush, 175, 14, dt);
-            stepSpring(sp.tiltX, targetTiltX, 160, 14, dt);
-            stepSpring(sp.tiltY, targetTiltY, 150, 14, dt);
-            stepSpring(sp.tiltZ, targetTiltZ, 170, 15, dt);
-            stepSpring(sp.starScale, targetStarScale, 260, 13, dt);
+            stepSpring(sp.scale, targetScale, 260, 12, dt);
+            stepSpring(sp.lift, targetLift, 210, 13, dt);
+            stepSpring(sp.zPush, targetZPush, 185, 12.5, dt);
+            stepSpring(sp.tiltX, targetTiltX, 165, 13, dt);
+            stepSpring(sp.tiltY, targetTiltY, 155, 13, dt);
+            stepSpring(sp.tiltZ, targetTiltZ, 175, 13.5, dt);
+            stepSpring(sp.starScale, targetStarScale, 265, 12, dt);
         }
 
         const floatY = snapMotion ? 0 : Math.sin(timeSec * 1.6 + i * 0.9) * 0.08 * textMotion;

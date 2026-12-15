@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Aman &amp; Aaron">
 <title>LyricXY — Music Visualizer, Synced Lyrics &amp; Android AOD</title>
-<meta name="description" content="LyricXY v1.5.0 Munnar Update: Real-time 22 music visualizers led by Kerala Munnar, Hanabi, Neon Gas-Tube, Fisheye TV &amp; Retro CRT, Spotify Companion, and Android Media3 OLED Always-On Display.">
+<meta name="description" content="LyricXY v1.6.0 Munnar &amp; Alleppey Update: Real-time 20 music visualizers led by Kerala Munnar 3D, Alleppey Backwaters reflections, Hanabi &amp; Sonnet, Spotify Companion, and Android Media3 OLED Always-On Display.">
 <link rel="canonical" href="https://lyricxy.github.io/">
 <meta property="og:site_name" content="LyricXY">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lyricxy.github.io/">
 <meta property="og:title" content="LyricXY — Music Visualizer, Synced Lyrics &amp; Android AOD">
-<meta property="og:description" content="22 GPU &amp; 2D visualizers incl. Kerala Munnar + Hanabi + Neon, Fisheye TV + Retro CRT motion shaders, Android v1.5.0 Build 8 Media3 + OLED AOD.">
+<meta property="og:description" content="20 GPU &amp; 2D visualizers incl. Kerala Munnar 3D, Alleppey Backwaters reflection lagoon, Hanabi &amp; Sonnet, Android v1.6.0 Build 9 Media3 + OLED AOD.">
 <meta property="og:image" content="https://lyricxy.github.io/assets/og-banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
@@ -35,7 +35,7 @@
       "name": "LyricXY",
       "operatingSystem": "Windows, macOS, Linux, Android",
       "applicationCategory": "MultimediaApplication",
-      "softwareVersion": "1.5.0",
+      "softwareVersion": "1.6.0",
       "url": "https://lyricxy.github.io/",
       "downloadUrl": "https://lyricxy.github.io/download.html",
       "image": "https://lyricxy.github.io/assets/og-banner.png",
@@ -48,7 +48,11 @@
 }
 </script>
 <script>try{var t=localStorage.getItem('lyricx-site-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css?v=26">
+<link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
 
@@ -66,7 +70,7 @@
     <div class="hud-links" id="hudLinks">
       <a href="index.html" class="active">HOME</a>
       <a href="music.html">TAPE DECK</a>
-      <a href="about.html">22 ENGINES</a>
+      <a href="about.html">20 ENGINES</a>
       <a href="download.html">DOWNLOAD</a>
     </div>
     <div class="hud-actions">
@@ -77,7 +81,7 @@
         <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
         <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
       </button>
-      <a href="download.html" class="btn-glass btn-glass-primary btn-sm hud-cta-desktop">GET v1.5.0</a>
+      <a href="download.html" class="btn-glass btn-glass-primary btn-sm hud-cta-desktop">GET v1.6.0</a>
       <button class="hud-menu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -86,8 +90,8 @@
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="index.html">HOME // OVERVIEW</a>
     <a href="music.html">TAPE DECK // LIVE STUDIO</a>
-    <a href="about.html">22 ENGINES &amp; TECH</a>
-    <a href="download.html">DOWNLOAD v1.5.0 BUILDS</a>
+    <a href="about.html">20 ENGINES &amp; TECH</a>
+    <a href="download.html">DOWNLOAD v1.6.0 BUILDS</a>
   </div>
 </header>
 
@@ -105,27 +109,27 @@
       <div class="glass-panel">
         <div>
           <div class="hero-tc-bar">
-            <span class="glass-badge"><span class="rec-dot" aria-hidden="true"></span> LYRICXY · KERALA MUNNAR EDITION v1.5.0</span>
+            <span class="glass-badge"><span class="rec-dot" aria-hidden="true"></span> LYRICXY · KERALA MUNNAR THEME · v1.6.0</span>
             <span class="tc-readout" id="tcClock">MUNNAR · 1600M WESTERN GHATS</span>
           </div>
 
           <h1 class="glass-hero-title">NEELAKURINJI.<br><span class="neon-grad-text">MUNNAR 3D.</span></h1>
-          <p class="glass-hero-sub">The one and only <strong>Kerala Munnar</strong> Three.js 3D experience—sculpted 5-petal Neelakurinji flowers swirling on physics, volumetric god-rays &amp; light fog, 240 fireflies, and <strong>Verci-style 3D Constellation Line-Stars</strong> across all <strong>22 visualizers</strong> (including Hanabi).</p>
+          <p class="glass-hero-sub">Grounded in the misty <strong>Kerala Munnar</strong> Three.js 3D world—sculpted 5-petal Neelakurinji blooms on physics, volumetric god-rays &amp; fireflies, plus the new <strong>v1.6.0 Alleppey Backwaters</strong> planar reflection lagoon alongside <strong>Hanabi</strong> and <strong>Sonnet</strong> across all <strong>20 visualizers</strong>.</p>
 
           <div class="glass-ctas">
-            <a id="heroOsBtn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-Setup-1.5.0.exe" class="btn-glass btn-glass-primary">
-              <span id="heroOsLabel">WINDOWS YTM v1.5.0 (.EXE · 153.4 MB)</span>
+            <a id="heroOsBtn" href="https://github.com/cryptixdc/lyricx/releases/download/v1.6.0/LyricXY-Setup-1.6.0.exe" class="btn-glass btn-glass-primary">
+              <span id="heroOsLabel">WINDOWS YTM v1.6.0 (.EXE)</span>
             </a>
-            <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/LyricXY-1.5.0-android.apk" class="btn-glass">ANDROID APK (78.5 MB)</a>
+            <a href="https://github.com/cryptixdc/lyricx/releases/download/v1.6.0/LyricXY-1.6.0-android.apk" class="btn-glass">ANDROID v1.6.0 APK</a>
             <a href="music.html" class="btn-glass">3D STUDIO ▶</a>
-            <a href="download.html" class="btn-glass">ALL 12 BUILDS</a>
+            <a href="download.html" class="btn-glass">ALL BUILDS</a>
           </div>
         </div>
 
         <div>
           <div class="vu-rack" style="border-radius:16px;margin-bottom:14px;">
             <div class="vu-header">
-              <span>MUNNAR 3D + LINE-STAR // 60 FPS</span>
+              <span>MUNNAR 3D + ALLEPPEY // 60 FPS</span>
               <span>BLOOM</span>
             </div>
             <div class="vu-canvas-wrap" style="border-radius:10px;">
@@ -134,101 +138,85 @@
           </div>
 
           <div class="glass-metrics">
-            <div class="glass-stat"><b>22</b><span>Engines</span></div>
+            <div class="glass-stat"><b>20</b><span>Engines</span></div>
             <div class="glass-stat"><b>60 FPS</b><span>Physics Clock</span></div>
-            <div class="glass-stat"><b>153.4 MB</b><span>Win YTM .exe</span></div>
-            <div class="glass-stat"><b>Three.js 3D</b><span>Line-Star Bloom</span></div>
+            <div class="glass-stat"><b>Alleppey</b><span>v1.6.0 Water</span></div>
+            <div class="glass-stat"><b>Munnar 3D</b><span>Line-Star Bloom</span></div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT GLASS PANEL: LIVE 3D LINE-STAR & STAGE SWITCHER -->
+      <!-- RIGHT GLASS PANEL: LIVE 3D STAGE & ENGINE PREVIEW SWITCHER -->
       <div class="glass-panel">
         <div class="crt-top-strip">
-          <span class="crt-channel-badge" id="crtChTag" style="border-radius:999px;">CH-22 // 3D MUNNAR LINE-STAR</span>
+          <span class="crt-channel-badge" id="crtChTag" style="border-radius:999px;">CH-20 // KERALA MUNNAR 3D</span>
           <button type="button" class="glass-pill" id="heroPlayBtn" data-idle-label="▶ SYNTH AUDIO">▶ SYNTH AUDIO</button>
         </div>
 
         <div class="glass-viewport">
           <div class="crt-static-wipe" id="crtWipe"></div>
-          <span class="crt-bezel-osd" id="crtOsdLabel">LIVE 3D LINE-STAR</span>
+          <span class="crt-bezel-osd" id="crtOsdLabel">LIVE 3D MUNNAR</span>
+
+          <div class="stage-layer" data-layer="alleppey">
+            <img src="assets/alleppey-preview.png" alt="LyricXY Alleppey Backwaters planar reflection WebGL capture">
+          </div>
 
           <div class="stage-layer" data-layer="kerala">
             <img src="assets/kerala-preview.png" alt="LyricXY Kerala Munnar Three.js 3D Line-Star WebGL capture">
           </div>
 
-          <div class="stage-layer" data-layer="neon">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/neon-preview.png">
-              <source src="assets/media/neon-reel.mp4" type="video/mp4">
-              <source src="assets/media/neon-reel.webm" type="video/webm">
-            </video>
+          <div class="stage-layer" data-layer="hanabi">
+            <img src="assets/hanabi-preview.png" alt="LyricXY Hanabi choreographed fireworks stage capture">
           </div>
 
-          <div class="stage-layer" data-layer="fisheye">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/fisheye-preview.png">
-              <source src="assets/media/fisheye-reel.mp4" type="video/mp4">
-              <source src="assets/media/fisheye-reel.webm" type="video/webm">
-            </video>
-          </div>
-
-          <div class="stage-layer" data-layer="crt">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/crt-preview.png">
-              <source src="assets/media/crt-reel.mp4" type="video/mp4">
-              <source src="assets/media/crt-reel.webm" type="video/webm">
-            </video>
+          <div class="stage-layer" data-layer="sonnet">
+            <img src="assets/sonnet-preview.png" alt="LyricXY Sonnet editorial verse stage capture">
           </div>
 
           <div class="stage-layer" data-layer="android">
-            <img src="assets/mobile-stage.png" alt="LyricXY Android v1.5.0 mobile stage screenshot">
+            <img src="assets/mobile-stage.png" alt="LyricXY Android v1.6.0 mobile stage screenshot">
           </div>
 
           <div class="stage-layer active" data-layer="canvas">
-            <canvas id="heroVisCanvas" aria-label="Interactive Munnar 3D Line-Star Visualizer"></canvas>
-          </div>
-
-          <div class="stage-layer" data-layer="hardware">
-            <img src="assets/hero-fisheye-art.jpg" alt="LyricXY curved broadcast CRT studio artwork">
+            <canvas id="heroVisCanvas" aria-label="Interactive Munnar 3D &amp; Alleppey Backwaters Visualizer"></canvas>
           </div>
         </div>
 
         <div>
-          <div class="glass-tabs" role="tablist" aria-label="Broadcast monitor channels">
-            <button type="button" class="glass-pill active" data-ch-view="canvas" data-osd="LIVE 3D LINE-STAR" data-ch-code="CH-22 // 3D MUNNAR LINE-STAR">LIVE 3D STAGE</button>
-            <button type="button" class="glass-pill" data-ch-view="kerala" data-osd="MUNNAR · 3D RENDER" data-ch-code="CH-22 // KERALA 3D CAPTURE">CH-22 3D RENDER</button>
-            <button type="button" class="glass-pill" data-ch-view="neon" data-osd="NEON · CH-21" data-ch-code="CH-21 // NEON TUBE">CH-21 NEON</button>
-            <button type="button" class="glass-pill" data-ch-view="fisheye" data-osd="FISHEYE · CH-07" data-ch-code="CH-07 // FISHEYE REEL">CH-07 FISHEYE</button>
-            <button type="button" class="glass-pill" data-ch-view="crt" data-osd="TRINITRON · CH-04" data-ch-code="CH-04 // RETRO CRT">CH-04 CRT</button>
-            <button type="button" class="glass-pill" data-ch-view="android" data-osd="ANDROID · BUILD 8" data-ch-code="CH-12 // ANDROID APK">ANDROID v1.5</button>
+          <div class="glass-tabs" role="tablist" aria-label="Visualizer showcase channels">
+            <button type="button" class="glass-pill active" data-ch-view="canvas" data-osd="LIVE 3D MUNNAR" data-ch-code="CH-20 // KERALA MUNNAR 3D">LIVE 3D STAGE</button>
+            <button type="button" class="glass-pill" data-ch-view="alleppey" data-osd="ALLEPPEY · CH-19" data-ch-code="CH-19 // ALLEPPEY BACKWATERS">CH-19 ALLEPPEY</button>
+            <button type="button" class="glass-pill" data-ch-view="hanabi" data-osd="HANABI · CH-18" data-ch-code="CH-18 // HANABI FIREWORKS">CH-18 HANABI</button>
+            <button type="button" class="glass-pill" data-ch-view="sonnet" data-osd="SONNET · CH-17" data-ch-code="CH-17 // SONNET FOLIO">CH-17 SONNET</button>
+            <button type="button" class="glass-pill" data-ch-view="kerala" data-osd="MUNNAR · 3D STILL" data-ch-code="CH-20 // MUNNAR 3D CAPTURE">CH-20 MUNNAR</button>
+            <button type="button" class="glass-pill" data-ch-view="android" data-osd="ANDROID · BUILD 9" data-ch-code="CH-12 // ANDROID APK">ANDROID v1.6</button>
           </div>
 
           <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
             <span style="font-family:var(--mono);font-size:10.5px;color:var(--cyan);margin-right:4px;">LIVE PRESETS:</span>
             <button type="button" class="glass-pill active" data-hero-mode="kerala">Munnar 3D</button>
-            <button type="button" class="glass-pill" data-hero-mode="neon">Neon</button>
-            <button type="button" class="glass-pill" data-hero-mode="fisheye">Fisheye</button>
-            <button type="button" class="glass-pill" data-hero-mode="crt">CRT</button>
-            <button type="button" class="glass-pill" data-hero-mode="nebbia">Nebbia</button>
+            <button type="button" class="glass-pill" data-hero-mode="alleppey">Alleppey Backwaters</button>
+            <button type="button" class="glass-pill" data-hero-mode="hanabi">Hanabi</button>
+            <button type="button" class="glass-pill" data-hero-mode="sonnet">Sonnet</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TRANSITION INTO SECTION 2 ONWARD: RETRO BROADCAST TICKER & ANALOG CRT DECKS -->
+  <!-- SCENIC MUNNAR & ALLEPPEY TICKER -->
   <div class="ticker-bar" aria-hidden="true">
     <div class="ticker-track">
-      <span>◆ ON AIR: LYRICXY v1.5.0 MUNNAR UPDATE</span>
-      <span>◆ CH-22 KERALA MUNNAR TEA HILLS + HANABI PRESERVED</span>
-      <span>◆ CH-21 NEON GAS-TUBE + LASER STAGE</span>
-      <span>◆ CH-07 FISHEYE TV · CH-04 RETRO CRT</span>
-      <span>◆ ANDROID v1.5.0 BUILD 8 (MUNNAR MIST WAV + OLED AOD)</span>
-      <span>◆ 22 SYNCED LYRIC VISUALIZERS</span>
-      <span>◆ ON AIR: LYRICXY v1.5.0 MUNNAR UPDATE</span>
-      <span>◆ CH-22 KERALA MUNNAR TEA HILLS + HANABI PRESERVED</span>
-      <span>◆ CH-21 NEON GAS-TUBE + LASER STAGE</span>
-      <span>◆ CH-07 FISHEYE TV · CH-04 RETRO CRT</span>
-      <span>◆ ANDROID v1.5.0 BUILD 8 (MUNNAR MIST WAV + OLED AOD)</span>
-      <span>◆ 22 SYNCED LYRIC VISUALIZERS</span>
+      <span>◆ ON AIR: LYRICXY v1.6.0 MUNNAR &amp; ALLEPPEY UPDATE</span>
+      <span>◆ CH-20 KERALA MUNNAR TEA HILLS · CH-19 ALLEPPEY BACKWATERS REFLECTIONS</span>
+      <span>◆ CH-18 HANABI FIREWORKS · CH-17 SONNET VERSE FOLIO</span>
+      <span>◆ ANDROID v1.6.0 BUILD 9 (MEDIA3 + OLED AOD)</span>
+      <span>◆ 20 SYNCED LYRIC VISUALIZERS</span>
+      <span>◆ ON AIR: LYRICXY v1.6.0 MUNNAR &amp; ALLEPPEY UPDATE</span>
+      <span>◆ CH-20 KERALA MUNNAR TEA HILLS · CH-19 ALLEPPEY BACKWATERS REFLECTIONS</span>
+      <span>◆ CH-18 HANABI FIREWORKS · CH-17 SONNET VERSE FOLIO</span>
+      <span>◆ ANDROID v1.6.0 BUILD 9 (MEDIA3 + OLED AOD)</span>
+      <span>◆ 20 SYNCED LYRIC VISUALIZERS</span>
     </div>
   </div>
 
@@ -236,46 +224,43 @@
   <section id="reels">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> MUNNAR SECTION 02 // HIGHLAND GALLERY</span>
-        <h2>WESTERN GHATS <span class="chroma-text">STAGES.</span></h2>
-        <p>Scroll across the misty Munnar canopy—featuring 3D Neelakurinji blooms, fireflies in valley fog, Hanabi, Neon Gas-Tube, and Android v1.5.0.</p>
+        <span class="osd-pill"><span class="rec-dot" aria-hidden="true"></span> MUNNAR &amp; BACKWATERS // GALLERY</span>
+        <h2>KERALA <span class="chroma-text">STAGES.</span></h2>
+        <p>Explore the misty Munnar tea highlands alongside the new v1.6.0 Alleppey Backwaters water-reflection stage, Hanabi, Sonnet, and Android v1.6.0.</p>
       </div>
 
       <div class="deck-grid">
         <article class="tape-card reveal">
           <div class="tape-head">
-            <span>TAPE-A // KERALA MUNNAR CH-22</span>
+            <span>TAPE-A // KERALA MUNNAR CH-20</span>
             <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
           </div>
           <div class="tape-screen">
             <img src="assets/kerala-preview.png" alt="LyricXY Kerala Munnar terraced tea slopes stage">
           </div>
           <div class="tape-body">
-            <h3>Kerala Munnar 3D (Alongside Hanabi)</h3>
-            <p>Powered by Three.js 3D WebGL + UnrealBloomPass: sculpted 5-petal Neelakurinji blossoms on physics, volumetric god-rays &amp; drifting fog, 240 fireflies, and Verci-style 3D Constellation Line-Stars per sung word.</p>
+            <h3>Kerala Munnar 3D</h3>
+            <p>Powered by Three.js 3D WebGL + UnrealBloomPass: sculpted 5-petal Neelakurinji blossoms on physics, volumetric god-rays &amp; multi-depth fog, fireflies, and Verci-style 3D Line-Stars.</p>
           </div>
         </article>
 
         <article class="tape-card reveal">
           <div class="tape-head">
-            <span>TAPE-B // NEON GAS-TUBE CH-21</span>
+            <span>TAPE-B // ALLEPPEY BACKWATERS CH-19</span>
             <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
           </div>
           <div class="tape-screen">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/neon-preview.png">
-              <source src="assets/media/neon-reel.mp4" type="video/mp4">
-              <source src="assets/media/neon-reel.webm" type="video/webm">
-            </video>
+            <img src="assets/alleppey-preview.png" alt="LyricXY Alleppey Backwaters emerald reflection lagoon with houseboat and oil lanterns">
           </div>
           <div class="tape-body">
-            <h3>Additive 2D Neon Tubes</h3>
-            <p>Two-pass vector bloom neon signage, corner laser fans pulsing on bass peaks, twin EQ bars &amp; palette presets (Cyber / Synthwave / Toxic / Theme).</p>
+            <h3>Alleppey Backwaters (New v1.6.0)</h3>
+            <p>Dark-emerald GLSL reflection plane, swaying coconut palms, drifting Kettuvallam silhouette, bass raindrop ripple rings, bobbing oil-lanterns &amp; golden droplet shockwaves per active word.</p>
           </div>
         </article>
 
         <article class="tape-card reveal">
           <div class="tape-head">
-            <span>TAPE-C // ANDROID MEDIA3 v1.5</span>
+            <span>TAPE-C // ANDROID MEDIA3 v1.6</span>
             <span class="spools" aria-hidden="true"><span class="spool"></span><span class="spool fast"></span></span>
           </div>
           <div class="tape-screen portrait">
@@ -285,8 +270,8 @@
             </video>
           </div>
           <div class="tape-body">
-            <h3>Android v1.5.0 + OLED AOD</h3>
-            <p>Build 8 ships with <em>Munnar Mist</em> &amp; <em>Neon Overdrive</em> WAV demos, lockscreen Media3 controls, zero bridge crashes, and true #000000 OLED AOD.</p>
+            <h3>Android v1.6.0 + OLED AOD</h3>
+            <p>Build 9 ships with bundled offline stereo WAV demos, native Media3 lockscreen controls, safe Capacitor bridge, and pure #000000 OLED AOD.</p>
           </div>
         </article>
       </div>
@@ -298,21 +283,21 @@
     <div class="wrap">
       <div class="hardware-rack reveal">
         <div class="hardware-frame">
-          <img src="assets/crt-preview.png" alt="LyricXY Retro CRT phosphor output capture">
+          <img src="assets/alleppey-preview.png" alt="LyricXY Alleppey Backwaters planar reflection output capture">
           <div class="beam-line" aria-hidden="true"></div>
         </div>
         <div>
           <span class="card-tag">01 // ENGINE ARCHITECTURE</span>
           <h3 style="margin:0 0 12px;font-family:var(--display);font-size:clamp(1.6rem,2.7vw,2.2rem);text-transform:uppercase;line-height:1.08;">Built Like Hardware. Paced at 60 FPS.</h3>
-          <p style="margin:0 0 16px;color:var(--muted);font-size:15px;">A unified dual-channel audio clock interpolates playback frames smoothly between native Media3 or Electron ticks—so Neon tubes, CRT scanlines, and WebGL stages never hitch.</p>
+          <p style="margin:0 0 16px;color:var(--muted);font-size:15px;">A unified dual-channel audio clock interpolates playback frames smoothly between native Media3 or Electron ticks—so Three.js reflections, firework particles, and editorial lyric stages never hitch.</p>
           <ul class="check-list">
-            <li>22 Lyric Visualizers (Kerala Munnar + Hanabi + Neon + Fisheye + CRT + 17 more)</li>
+            <li>20 Lyric Visualizers (Kerala Munnar + Alleppey Backwaters + Hanabi + Sonnet + 16 more)</li>
             <li>6 Procedural Background Shaders &amp; Custom Video Loop</li>
             <li>Spotify SMTC / AppleScript / MPRIS Zero-Login Sync</li>
             <li>True #000000 OLED Always-On Display With Pixel Orbit</li>
           </ul>
           <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
-            <a href="about.html" class="btn btn-primary btn-sm">INSPECT ALL 22 ENGINES</a>
+            <a href="about.html" class="btn btn-primary btn-sm">INSPECT ALL 20 ENGINES</a>
             <a href="music.html" class="btn btn-sm">TEST IN BROWSER</a>
           </div>
         </div>
@@ -331,13 +316,13 @@
       <div class="grid-3">
         <article class="retro-card reveal">
           <div>
-            <span class="card-tag">DECK 01 // DESKTOP FLAGSHIP v1.5.0</span>
+            <span class="card-tag">DECK 01 // DESKTOP FLAGSHIP v1.6.0</span>
             <h3>LyricXY Core Suite</h3>
-            <p>Full Electron desktop client with streaming catalog playback, EQ, offline library cache, and all 22 visualizers.</p>
+            <p>Full Electron desktop client with streaming catalog playback, EQ, offline library cache, and all 20 visualizers.</p>
             <ul class="check-list">
               <li>Windows .exe, macOS arm64/x64 .dmg</li>
               <li>Linux AppImage &amp; .deb native packages</li>
-              <li>Includes Kerala Munnar, Hanabi, Neon &amp; CRT</li>
+              <li>Includes Kerala Munnar, Alleppey Backwaters, Hanabi &amp; Sonnet</li>
             </ul>
           </div>
           <div style="margin-top:20px;">
@@ -347,13 +332,13 @@
 
         <article class="retro-card reveal">
           <div>
-            <span class="card-tag">DECK 02 // COMPANION v1.5.0-visualizer</span>
+            <span class="card-tag">DECK 02 // COMPANION v1.6.0-visualizer</span>
             <h3>LyricXY Visualizer</h3>
             <p>Zero-login companion hooking directly into Spotify, Apple Music, or system audio playback across Windows, macOS, Linux.</p>
             <ul class="check-list">
               <li>SMTC, AppleScript &amp; MPRIS native listeners</li>
               <li>Compact lightweight companion footprint</li>
-              <li>All 22 GPU &amp; 2D WebGL engines included</li>
+              <li>All 20 GPU &amp; 2D WebGL engines included</li>
             </ul>
           </div>
           <div style="margin-top:20px;">
@@ -363,11 +348,11 @@
 
         <article class="retro-card reveal">
           <div>
-            <span class="card-tag">DECK 03 // ANDROID APK v1.5.0 (BUILD 8)</span>
+            <span class="card-tag">DECK 03 // ANDROID APK v1.6.0 (BUILD 9)</span>
             <h3>Pocket Media3 + AOD</h3>
             <p>Android 10–15 builds for both Full &amp; Companion editions with MediaSession lockscreen controls and burn-in safe AOD.</p>
             <ul class="check-list">
-              <li>5 bundled WAV demo tracks incl. Munnar Mist</li>
+              <li>Bundled lossless offline WAV demo tracks</li>
               <li>Native Media3 lockscreen &amp; external sync</li>
               <li>Charging dock + pocket proximity dim</li>
             </ul>
@@ -421,7 +406,7 @@
         <ul class="check-list">
           <li><strong>Lockscreen Controls:</strong> Scrub bar, artwork &amp; play/pause via Media3 MediaSession</li>
           <li><strong>App Sync Listener:</strong> Pulls Spotify or Apple Music playback straight onto Android Visualizer</li>
-          <li><strong>Zero Recovery Crash:</strong> Safe sync/async Capacitor listener bridge verified on Build 8</li>
+          <li><strong>Zero Recovery Crash:</strong> Safe sync/async Capacitor listener bridge verified on Build 9</li>
         </ul>
       </div>
     </div>
@@ -439,30 +424,30 @@
         <h4>BROADCAST DECKS</h4>
         <a href="index.html">HOME // WORKSTATION</a>
         <a href="music.html">TAPE DECK // STUDIO</a>
-        <a href="about.html">22 ENGINES CATALOG</a>
-        <a href="download.html">DOWNLOAD v1.5.0</a>
+        <a href="about.html">20 ENGINES CATALOG</a>
+        <a href="download.html">DOWNLOAD v1.6.0</a>
       </div>
       <div>
         <h4>GITHUB &amp; RELEASES</h4>
         <a href="https://github.com/cryptixdc/lyricx" target="_blank" rel="noopener">GITHUB REPOSITORY ↗</a>
-        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.5.0" target="_blank" rel="noopener">RELEASE v1.5.0 ↗</a>
-        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.5.0-visualizer" target="_blank" rel="noopener">RELEASE v1.5.0-visualizer ↗</a>
+        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.6.0" target="_blank" rel="noopener">RELEASE v1.6.0 ↗</a>
+        <a href="https://github.com/cryptixdc/lyricx/releases/tag/v1.6.0-visualizer" target="_blank" rel="noopener">RELEASE v1.6.0-visualizer ↗</a>
         <a href="https://github.com/cryptixdc/lyricx/issues" target="_blank" rel="noopener">SUPPORT &amp; ISSUES ↗</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> LyricXY — OPEN SOURCE AUDIO ENGINE</span>
-    <span>DEVELOPED BY AMAN &amp; AARON · KERALA MUNNAR v1.5.0</span>
+    <span>DEVELOPED BY AMAN &amp; AARON · KERALA MUNNAR v1.6.0</span>
     <button type="button" class="back-top" id="backTop">▲ TOP</button>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="cursor.js?v=25"></script>
-<script type="module" src="munnar3dBg.js?v=25"></script>
-<script src="retroMotion.js?v=25"></script>
-<script src="studio.js?v=25"></script>
-<script src="app.js?v=25"></script>
+<script src="cursor.js?v=26"></script>
+<script type="module" src="munnar3dBg.js?v=26"></script>
+<script src="retroMotion.js?v=26"></script>
+<script src="studio.js?v=26"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

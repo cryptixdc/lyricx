@@ -1,8 +1,14 @@
 // LYRICX Visualizer desktop host — follows Spotify/system media in the background and fetches lyrics.
-const { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, shell, Tray } = require('electron');
+const { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, Tray } = require('electron');
 const { execFile, spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
+
+const { createExternalUrlOpener } = require('../externalUrlPolicy.cjs');
+
+const openExternalUrl = createExternalUrlOpener({
+    onBlocked: (url) => log('Blocked unsafe external URL:', url),
+});
 
 const WS_URL = process.env.LYRICX_VIS_WS_URL || 'ws://localhost:9863/api/ws/lyric';
 const RECONNECT_MS = 2500;
@@ -160,7 +166,7 @@ function applyWsMessage(raw) {
             const progress = Number(data.seekbarCurrentPosition);
             wsTrack = {
                 ...wsTrack,
-                playing: !Boolean(data.isPaused),
+                playing: !data.isPaused,
                 progressMs: Number.isFinite(progress)
                     ? (progress <= wsTrack.durationMs / 1000 + 1 ? Math.floor(progress * 1000) : Math.floor(progress))
                     : (Number(data.statePercent) > 0 && Number(data.statePercent) < 1
@@ -682,7 +688,7 @@ async function checkVisualizerUpdates() {
                 const candidateUrl = typeof release?.html_url === 'string' && /^https:\/\//i.test(release.html_url)
                     ? release.html_url
                     : RELEASES_PAGE_URL;
-                await shell.openExternal(candidateUrl);
+                await openExternalUrl(candidateUrl);
             }
             return;
         }

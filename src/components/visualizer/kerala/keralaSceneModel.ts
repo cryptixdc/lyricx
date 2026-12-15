@@ -75,14 +75,14 @@ const RISE_LEAD_SEC = 0.55;
 const DEFAULT_PROGRAM_DURATION = 240;
 const GOLDEN_ANGLE = 2.399963229728653;
 const CJK_CHAR_RE = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
-const OPENING_SPACELESS_RE = /[(\[{\u201c\u2018\u300c\u300e\u300a\u3008\uff08\u3010]$/;
+const OPENING_SPACELESS_RE = /[([{“‘「『《〈（【]$/;
 const CLOSING_PUNCT_RE = /^[,.!?;:)\]}\u201d\u2019\u300d\u300f\u300b\u3009\uff09\u3011\u3002\uff0c\uff1f\uff01\uff1b\uff1a\u3001]/;
 
 const shouldInsertJoinSpace = (prevText: string, nextText: string): boolean => {
     if (!prevText || OPENING_SPACELESS_RE.test(prevText)) return false;
     if (/^\s/.test(nextText) || CLOSING_PUNCT_RE.test(nextText)) return false;
-    const prevLast = prevText[prevText.length - 1] ?? '';
-    const nextFirst = nextText[0] ?? '';
+    const prevLast = prevText.charAt(prevText.length - 1);
+    const nextFirst = nextText.charAt(0);
     if (CJK_CHAR_RE.test(prevLast) && CJK_CHAR_RE.test(nextFirst)) return false;
     return true;
 };
@@ -122,7 +122,7 @@ const buildMotes = (kind: KeralaBloomKind, rng: () => number): { motes: KeralaMo
         let speed = 0.1 + rng() * 0.18;
         let drag = 1.6 + rng() * 0.7;
         // Fireflies float slowly upward into mountain mist; dewdrops drift gently downward
-        let driftYNorm = kind === 'firefly' ? -0.045 : kind === 'dewdrop' ? 0.08 : -0.02;
+        const driftYNorm = kind === 'firefly' ? -0.045 : kind === 'dewdrop' ? 0.08 : -0.02;
         let life = 1.7 + rng() * 0.9;
 
         if (kind === 'kurinji') {
@@ -276,14 +276,14 @@ export const sampleMunnarRiseTrail = (
 /** Breaks a lyric line safely into grapheme-preserving timed tokens (supports Malayalam ligatures & CJK/Latin). */
 export const prepareKeralaLine = (line: Line | null | undefined): KeralaPreparedLine | null => {
     if (!line) return null;
-    if (line.words && line.words.length > 0) {
+    if (line.words.length > 0) {
         const tokens: KeralaPreparedToken[] = [];
         for (const word of line.words as readonly Word[]) {
             const rawText = word.text;
             const trimmed = rawText.trim();
             if (!trimmed) continue;
-            const prev = tokens[tokens.length - 1];
-            const spaceBefore = prev !== undefined && (/\s$/.test(prev.text) || /^\s/.test(rawText) || shouldInsertJoinSpace(prev.text, trimmed));
+            const prev = tokens.length > 0 ? tokens[tokens.length - 1] : null;
+            const spaceBefore = prev !== null && (/\s$/.test(prev.text) || /^\s/.test(rawText) || shouldInsertJoinSpace(prev.text, trimmed));
             tokens.push({
                 text: trimmed,
                 spaceBefore,
@@ -301,8 +301,8 @@ export const prepareKeralaLine = (line: Line | null | undefined): KeralaPrepared
     let latinWord = '';
     let pendingSpace = false;
     const pushWord = (word: string, explicitSpace: boolean) => {
-        const prev = rawTokens[rawTokens.length - 1];
-        const spaceBefore = prev !== undefined && (explicitSpace || shouldInsertJoinSpace(prev.text, word));
+        const prev = rawTokens.length > 0 ? rawTokens[rawTokens.length - 1] : null;
+        const spaceBefore = prev !== null && (explicitSpace || shouldInsertJoinSpace(prev.text, word));
         rawTokens.push({ text: word, spaceBefore });
         pendingSpace = false;
     };

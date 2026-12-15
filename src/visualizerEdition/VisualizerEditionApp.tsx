@@ -21,7 +21,7 @@ import VisualizerStyleDrawer from './VisualizerStyleDrawer';
 
 // src/visualizerEdition/VisualizerEditionApp.tsx
 // Root shell for the standalone Spotify-driven LYRICX Visualizer Edition, mounting
-// VisualizerRenderer with all 19 styles, animated backgrounds, and a floating style HUD.
+// VisualizerRenderer with all 20 styles, animated backgrounds, and a floating style HUD.
 
 const HUD_IDLE_HIDE_MS = 3500;
 
@@ -141,12 +141,12 @@ const VisualizerEditionApp: React.FC = () => {
 
     const toggleAlwaysOnTop = useCallback(() => {
         if (!bridge?.setAlwaysOnTop) return;
-        void bridge.setAlwaysOnTop(!alwaysOnTop).then(next => setAlwaysOnTop(Boolean(next))).catch(() => {});
+        void bridge.setAlwaysOnTop(!alwaysOnTop).then(next => setAlwaysOnTop(next)).catch(() => {});
     }, [alwaysOnTop, bridge]);
 
     const toggleFullscreen = useCallback(() => {
         if (bridge?.toggleFullscreen) {
-            void bridge.toggleFullscreen().then(next => setFullScreen(Boolean(next))).catch(() => {});
+            void bridge.toggleFullscreen().then(next => setFullScreen(next)).catch(() => {});
             return;
         }
         if (document.fullscreenElement) {

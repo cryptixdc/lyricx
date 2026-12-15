@@ -3,6 +3,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { installGlobalVisualizerFrameRateLimiter } from '../utils/frameRateLimiter';
 import { ensureMalayalamFontsLoaded } from '../utils/malayalamFonts';
+import { clearStoredStorage } from '../stores/storagePrimitives';
 import '../i18n/config';
 import '../index.css';
 import '../stores/useMotionSettingsStore';
@@ -49,7 +50,7 @@ class MobileErrorBoundary extends React.Component<
                         <button
                             type="button"
                             onClick={() => {
-                                try { window.localStorage.clear(); } catch { /* ignore */ }
+                                try { clearStoredStorage(); } catch { /* ignore */ }
                                 window.location.reload();
                             }}
                             className="px-4 py-2 rounded-xl border border-white/20 text-zinc-200 text-xs font-semibold"

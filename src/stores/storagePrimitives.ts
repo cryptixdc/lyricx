@@ -38,3 +38,9 @@ export const removeStoredKey = (key: string) => {
         localStorage.removeItem(key);
     }
 };
+
+export const clearStoredStorage = () => {
+    if (typeof window !== 'undefined') {
+        localStorage.clear();
+    }
+};

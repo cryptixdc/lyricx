@@ -37,7 +37,7 @@ const resolveExternalUrl = (url) => {
  * 测试里是个 spy，这样「非法协议没有真的去开东西」这件事能被直接断言）。
  * 返回 true 表示已交给系统，false 表示被拒绝。
  */
-const createExternalUrlOpener = ({ openExternal, onBlocked }) => async (url) => {
+const createExternalUrlOpener = ({ openExternal, onBlocked } = {}) => async (url) => {
   const resolved = resolveExternalUrl(url);
   if (resolved === null) {
     if (typeof onBlocked === 'function') {
@@ -45,7 +45,8 @@ const createExternalUrlOpener = ({ openExternal, onBlocked }) => async (url) => 
     }
     return false;
   }
-  await openExternal(resolved);
+  const opener = openExternal ?? ((target) => require('electron').shell.openExternal(target));
+  await opener(resolved);
   return true;
 };
 

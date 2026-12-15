@@ -490,8 +490,8 @@ export const useMobileEngine = (langCode: string) => {
             playing?: boolean;
         } | null | undefined) => {
             if (disposed || sourceMode !== 'companion' || !payload) return;
-            const title = String(payload.title || '').trim();
-            const artist = String(payload.artist || '').trim();
+            const title = (payload.title || '').trim();
+            const artist = (payload.artist || '').trim();
             if (!title) return;
             const trackId = `comp-${artist}-${title}`.toLowerCase().replace(/\s+/g, '-');
             companionClockRef.current = {
@@ -746,7 +746,7 @@ export const useMobileEngine = (langCode: string) => {
         }
         // Silently scan local MediaStore only if permission was already granted; avoid eager prompt on boot.
         void refreshLocalLibrary(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- trigger initial catalog search and MediaStore scan once on mount
     }, []);
 
     return {

@@ -41,8 +41,8 @@ const makeTrackKey = (artist: string, title: string): string => (
 
 const normalizeTrack = (raw: VisualizerBridgeTrack | null | undefined): SpotifyFeedTrack | null => {
     if (!raw) return null;
-    const title = String(raw.title || '').trim();
-    const artist = String(raw.artist || '').trim();
+    const title = (raw.title || '').trim();
+    const artist = (raw.artist || '').trim();
     if (!title && !artist) return null;
     const resolvedTitle = title || 'Now Playing';
     const resolvedArtist = artist || 'Unknown Artist';
@@ -50,10 +50,10 @@ const normalizeTrack = (raw: VisualizerBridgeTrack | null | undefined): SpotifyF
         key: makeTrackKey(resolvedArtist, resolvedTitle),
         title: resolvedTitle,
         artist: resolvedArtist,
-        album: String(raw.album || '').trim(),
+        album: (raw.album || '').trim(),
         coverUrl: raw.coverUrl || null,
         durationSec: raw.durationMs > 0 ? raw.durationMs / 1000 : 0,
-        playing: Boolean(raw.playing),
+        playing: raw.playing,
         source: raw.source ?? 'system-media',
     };
 };

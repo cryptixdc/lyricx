@@ -2,6 +2,54 @@
 
 exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible change 1`] = `
 {
+  "alleppey": {
+    "backwaterFrame": {
+      "type": "boolean",
+    },
+    "bloom": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "lanternGlow": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "palette": {
+      "options": [
+        "monsoon",
+        "lantern",
+        "emerald",
+        "midnight",
+        "theme",
+      ],
+      "type": "choice",
+    },
+    "rainAmount": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "showHouseboat": {
+      "type": "boolean",
+    },
+    "sky": {
+      "max": 1,
+      "min": 0,
+      "type": "number",
+    },
+    "textMotion": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+    "waveMotion": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
+  },
   "cappella": {
     "avatarSource": {
       "options": [
@@ -84,40 +132,6 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "type": "number",
     },
   },
-  "crt": {
-    "chromaticAberration": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "curvature": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "glitchReactivity": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "palette": {
-      "options": [
-        "green",
-        "amber",
-        "rgb-broadcast",
-        "theme",
-      ],
-      "type": "choice",
-    },
-    "scanlineIntensity": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "showBroadcastHud": {
-      "type": "boolean",
-    },
-  },
   "diorama": {
     "audioReactivity": {
       "max": 1.5,
@@ -197,43 +211,6 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "max": 1.5,
       "min": 0.1,
       "type": "number",
-    },
-  },
-  "fisheye": {
-    "chromaticSplit": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "lensStrength": {
-      "max": 1.6,
-      "min": 0,
-      "type": "number",
-    },
-    "motionBounce": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "palette": {
-      "options": [
-        "broadcast",
-        "vapor",
-        "emerald",
-        "theme",
-      ],
-      "type": "choice",
-    },
-    "scanlineDepth": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "showChannelHud": {
-      "type": "boolean",
-    },
-    "tvFrame": {
-      "type": "boolean",
     },
   },
   "fume": {
@@ -815,38 +792,6 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "max": 2.5,
       "min": 0.4,
       "type": "number",
-    },
-  },
-  "neon": {
-    "laserHorizon": {
-      "type": "boolean",
-    },
-    "laserSpeed": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "palette": {
-      "options": [
-        "cyber",
-        "synthwave",
-        "toxic",
-        "theme",
-      ],
-      "type": "choice",
-    },
-    "pulseIntensity": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "tubeGlow": {
-      "max": 2,
-      "min": 0,
-      "type": "number",
-    },
-    "tubeOutline": {
-      "type": "boolean",
     },
   },
   "partita": {

@@ -79,7 +79,7 @@ jobs:
 
           <br>
 
-          > **Three.js 3D Kerala Munnar misty tea hills, sculpted 5-petal Neelakurinji blooms, volumetric god-rays, fireflies &amp; Verci-style 3D Constellation Line-Stars—alongside Hanabi &amp; Neon.** All **22 synchronized visualizers** across Windows YTM, Visualizer Companion, macOS, Linux &amp; Android OLED AOD. Developed by **Aman &amp; Aaron**.
+          > **Three.js 3D Kerala Munnar misty tea hills, Alleppey Backwaters real-time reflection lagoon &amp; floating oil-lanterns, sculpted 5-petal Neelakurinji blooms, fireflies &amp; Verci-style 3D Line-Stars—alongside Hanabi &amp; Sonnet.** All **20 synchronized visualizers** across Windows YTM, Visualizer Companion, macOS, Linux &amp; Android OLED AOD. Developed by **Aman &amp; Aaron**.
 
           </div>
 
@@ -91,7 +91,7 @@ jobs:
           - **Linux:** \`LyricXY-${VERSION}-linux-x86_64.AppImage\` / \`LyricXY-${VERSION}-linux-amd64.deb\`
           - **Android APKs:** \`LyricXY-${VERSION}-android.apk\` &amp; \`LyricXY-VIS-${VERSION}-android.apk\`
           EOF
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG} — The Kerala Munnar 3D Update" --notes-file release-notes.md
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG} — Kerala Munnar & Alleppey 3D Update" --notes-file release-notes.md
           fi
           for file in release/LyricXY* release/latest*.yml; do
             [ -f "$file" ] && gh release upload "${TAG}" "$file" --repo cryptixdc/lyricx --clobber

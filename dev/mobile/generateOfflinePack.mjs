@@ -11,38 +11,38 @@ const TRACK_SPECS = [
     {
         id: 'offline-neon-overdrive',
         file: 'neon-overdrive.wav',
-        title: 'Neon Overdrive (Studio Mix)',
+        title: 'Hanabi Burst (Studio Mix)',
         artist: 'LyricXY Synth Labs',
-        album: 'Gas-Tube Session',
+        album: 'Festival Pyro Session',
         bpm: 128,
         durationSec: 65,
         rootMidi: 43, // G2
         scaleIntervals: [0, 3, 5, 7, 10, 12],
-        mode: 'neon',
+        mode: 'hanabi',
     },
     {
         id: 'offline-fisheye-midnight',
         file: 'fisheye-midnight.wav',
-        title: 'Fisheye Midnight (Studio Mix)',
+        title: 'Backwater Midnight (Alleppey Mix)',
         artist: 'LyricXY Audio Engine',
-        album: 'Optic Channel CH-07',
+        album: 'Alleppey Channel CH-19',
         bpm: 124,
         durationSec: 68,
         rootMidi: 45, // A2
         scaleIntervals: [0, 3, 5, 7, 10, 12],
-        mode: 'fisheye',
+        mode: 'alleppey',
     },
     {
         id: 'offline-neon-signal',
         file: 'neon-signal.wav',
-        title: 'Neon Signal (Phosphor Mix)',
-        artist: 'LyricXY Broadcast',
-        album: 'CRT Session Vol. 1',
+        title: 'Sonnet Signal (Verse Mix)',
+        artist: 'LyricXY Editorial',
+        album: 'Sonnet Session Vol. 1',
         bpm: 116,
         durationSec: 68,
         rootMidi: 40, // E2
         scaleIntervals: [0, 2, 3, 7, 9, 12],
-        mode: 'crt',
+        mode: 'sonnet',
     },
     {
         id: 'offline-ambient-drift',
@@ -54,7 +54,7 @@ const TRACK_SPECS = [
         durationSec: 68,
         rootMidi: 48, // C3
         scaleIntervals: [0, 4, 7, 11, 14, 16],
-        mode: 'aod',
+        mode: 'nebbia',
     },
     {
         id: 'offline-kerala-munnar',
@@ -141,17 +141,17 @@ function synthesizeStereoWav(spec) {
             const noteDeg = arpPattern[step16 % arpPattern.length];
             const interval = spec.scaleIntervals[noteDeg % spec.scaleIntervals.length];
             const leadFreq = midiToFreq(spec.rootMidi + 24 + interval);
-            const leadEnv = Math.exp(-stepFrac * (spec.mode === 'aod' ? 2.4 : 5.2));
+            const leadEnv = Math.exp(-stepFrac * (spec.mode === 'nebbia' ? 2.4 : 5.2));
             const pan = 0.5 + 0.35 * Math.sin(t * 1.7 + step16);
             const osc = Math.sin(twoPi * leadFreq * t) + 0.32 * Math.sin(twoPi * leadFreq * 2 * t);
-            const amp = osc * leadEnv * (spec.mode === 'aod' ? 0.12 : 0.18);
+            const amp = osc * leadEnv * (spec.mode === 'nebbia' ? 0.12 : 0.18);
             leadL = amp * (1 - pan * 0.5);
             leadR = amp * (0.5 + pan * 0.5);
         }
 
         // Crisp offbeat hi-hat pulse
         let hat = 0;
-        if (spec.mode !== 'aod' && step16 % 2 === 1) {
+        if (spec.mode !== 'nebbia' && step16 % 2 === 1) {
             const hash = Math.sin((i * 12.9898) % 1000) * 43758.5453;
             const noise = (hash - Math.floor(hash)) * 2 - 1;
             hat = noise * Math.exp(-stepFrac * 18) * 0.08;

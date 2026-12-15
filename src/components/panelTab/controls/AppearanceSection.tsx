@@ -25,7 +25,6 @@ import RandomPoolPicker from '../../visualizer/random/RandomPoolPicker';
 import { useRandomPool } from '../../visualizer/random/useRandomPool';
 import { usePreviewClock } from '../../visualizer/preview/usePreviewClock';
 import { backgroundTuningActions, getVisualizerTuning } from '../../visualizer/tuningRegistry';
-import type { VisualizerTuningSettings } from '../../visualizer/tuningDefinition';
 import { useVisualizerBackgroundConfig } from '../../visualizer/useVisualizerBackgroundConfig';
 import { useVisualizerTunings } from '../../visualizer/useVisualizerTunings';
 import { useTypographySettingsStore } from '../../../stores/useTypographySettingsStore';
@@ -150,7 +149,7 @@ const AppearanceSection: React.FC<AppearanceSectionProps> = ({
     const setLyricsCustomFont = useTypographySettingsStore(state => state.handleSetLyricsCustomFont);
     const fontChoices = useMemo(() => [
         { family: null as string | null, shortLabel: t('options.malayalamFontBuiltin'), label: t('options.malayalamFontBuiltin') },
-        ...MALAYALAM_FONTS.map(font => ({ family: font.family as string | null, shortLabel: font.shortLabel, label: font.label })),
+        ...MALAYALAM_FONTS.map(font => ({ family: font.family, shortLabel: font.shortLabel, label: font.label })),
     ], [t]);
     const currentFontChoice = fontChoices.find(choice => choice.family === (lyricsCustomFont?.family ?? null)) ?? fontChoices[0];
     const cycleFont = () => {
@@ -215,7 +214,7 @@ const AppearanceSection: React.FC<AppearanceSectionProps> = ({
                 save(patch);
             }
         },
-        settings: useVisualizerSettingsStore.getState() as unknown as VisualizerTuningSettings,
+        settings: useVisualizerSettingsStore.getState(),
         onClosePanel,
     });
     const hasStyleQuickControls = styleQuickControls !== null && styleQuickControls !== undefined && styleQuickControls !== false;

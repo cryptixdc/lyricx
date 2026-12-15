@@ -6,6 +6,7 @@ extraMetadata:
 files:
   - dist-visualizer/**/*
   - electron/visualizer/**/*
+  - electron/externalUrlPolicy.cjs
   - package.json
   - "!node_modules/**"
 asarUnpack:

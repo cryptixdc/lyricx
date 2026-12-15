@@ -4,7 +4,7 @@ import type { VisualizerSettingsPanelProps } from '../definition';
 import { SliderRow, ToggleRow } from '../panelRows';
 import LyricRenderQualityRows from '../renderQuality/LyricRenderQualityRows';
 import { normalizeKeralaTuning } from './tuning';
-import { DEFAULT_KERALA_TUNING, KERALA_LIMITS, type KeralaPalette, type KeralaTuning } from './types';
+import { KERALA_LIMITS, type KeralaPalette, type KeralaTuning } from './types';
 
 // src/components/visualizer/kerala/KeralaSettingsPanel.tsx
 // Settings controls for Kerala Munnar palette, tea hills, valley mist, waterfall, Neelakurinji blooms & WebGL quality.
@@ -19,7 +19,7 @@ const formatPct = (v: number) => `${Math.round(v * 100)}%`;
 
 const KeralaSettingsPanel: React.FC<VisualizerSettingsPanelProps<KeralaTuning>> = ({
     t,
-    tuning = DEFAULT_KERALA_TUNING,
+    tuning,
     onTuningChange,
     onSliderPointerDown,
     onSliderCommit,

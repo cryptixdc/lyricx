@@ -13,13 +13,12 @@ import type { VisualizerBackgroundMode, VisualizerMode } from '../types';
 // 悄悄少两个。
 
 export const BUILTIN_VISUALIZER_MODES = [
+    'alleppey',
     'cadenza',
     'cappella',
     'claddagh',
     'classic',
-    'crt',
     'diorama',
-    'fisheye',
     'nebbia',
     'fume',
     'hanabi',
@@ -28,7 +27,6 @@ export const BUILTIN_VISUALIZER_MODES = [
     'machi',
     'metaphor',
     'monet',
-    'neon',
     'partita',
     'pendolo',
     'sonnet',

@@ -1,4 +1,5 @@
 import type { AodBatteryState } from './aod/aodModel';
+import { openOutsideLink } from '../utils/system/outsideLink';
 
 // src/mobile/nativeBridge.ts
 // Typed bridge for Android Capacitor plugins (LyricHttp, MediaLibrary, AlwaysOnDisplay, NowPlayingSync)
@@ -127,7 +128,7 @@ export const openExternalUrl = async (url: string): Promise<void> => {
         await httpPlugin.openExternal({ url });
         return;
     }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    await openOutsideLink(url);
 };
 
 export interface PluginListenerHandle {
@@ -177,15 +178,15 @@ export const readNativeCapabilities = async (): Promise<NativeAodCapabilities> =
     const media = getMediaLibraryPlugin();
     const companion = getCompanionPlugin();
     const [aodCaps, audioPerm, listenerPerm] = await Promise.all([
-        Promise.resolve(aod?.getCapabilities?.()).catch(() => ({})),
+        Promise.resolve(aod?.getCapabilities?.()).catch((): Partial<NativeAodCapabilities> => ({})),
         Promise.resolve(media?.hasAudioPermission?.()).catch(() => ({ granted: false })),
         Promise.resolve(companion?.isListening?.()).catch(() => ({ value: false })),
     ]);
     return {
         available: Boolean(aod),
         canKeepScreenOn: Boolean(aod || (typeof navigator !== 'undefined' && 'wakeLock' in navigator)),
-        hasProximitySensor: Boolean((aodCaps as Partial<NativeAodCapabilities> | undefined)?.hasProximitySensor),
-        supportsDreamSettings: Boolean((aodCaps as Partial<NativeAodCapabilities> | undefined)?.supportsDreamSettings),
+        hasProximitySensor: Boolean(aodCaps?.hasProximitySensor),
+        supportsDreamSettings: Boolean(aodCaps?.supportsDreamSettings),
         hasAudioPermission: Boolean((audioPerm as { granted?: boolean } | undefined)?.granted),
         hasNotificationListener: Boolean((listenerPerm as { value?: boolean } | undefined)?.value),
     };

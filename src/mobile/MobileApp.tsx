@@ -26,10 +26,10 @@ import { useVisualizerStyleAssets } from '../components/visualizer/useVisualizer
 import { useVisualizerTunings } from '../components/visualizer/useVisualizerTunings';
 import { buildVisualizerTheme } from '../components/app/presentation/buildVisualizerTheme';
 import { buildBuiltinDualTheme } from '../hooks/themeControllerState';
+import { getStoredString } from '../stores/storagePrimitives';
 import { useThemeSettingsStore } from '../stores/useThemeSettingsStore';
 import { useTypographySettingsStore } from '../stores/useTypographySettingsStore';
 import { useVisualizerSettingsStore } from '../stores/useVisualizerSettingsStore';
-import type { VisualizerMode } from '../types';
 import { NO_LYRIC_LINES } from '../utils/lyrics/noLyricLines';
 import AodSetupPanel from './aod/AodSetupPanel';
 import AodStage from './aod/AodStage';
@@ -112,16 +112,16 @@ const MobileApp: React.FC = () => {
         visualizerMode,
     }), [dualTheme.dark, visualizerMode]);
 
-    // Default initial mobile launch onto Retro CRT if user has not picked a style yet
+    // Default initial mobile launch onto Kerala Munnar if user has not picked a style yet
     useEffect(() => {
         try {
-            if (!window.localStorage.getItem('visualizer_mode')) {
-                handleSetVisualizerMode('crt');
+            if (!getStoredString('visualizer_mode', '')) {
+                handleSetVisualizerMode('kerala');
             }
         } catch {
             // Ignore restricted storage environments.
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- initialize Kerala Munnar once on mount when no mode is stored
     }, []);
 
     const aodOpenRef = useRef(aodOpen);
@@ -392,7 +392,7 @@ const MobileApp: React.FC = () => {
                                         Offline Hi-Fi Studio Pack · Instant 60fps Stage
                                     </p>
                                     <p className="text-[11px] text-zinc-400">
-                                        Zero-network lossless audio + word-timed lyrics (Fisheye TV, Retro CRT &amp; AOD)
+                                        Zero-network lossless audio + word-timed lyrics (Munnar 3D, Alleppey, Hanabi &amp; Sonnet)
                                     </p>
                                 </div>
                             </div>

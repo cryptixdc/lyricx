@@ -33,6 +33,7 @@ const STYLES = [
     ['lumiere', '绘光', 'Pixi'],
     ['hanabi', '花火', 'Pixi'],
     ['kerala', 'Kerala Munnar', 'three.js'],
+    ['alleppey', 'Alleppey Backwaters', 'three.js'],
     ['machi', '町景', 'three.js'],
     ['nebbia', '雾笺', 'WebGL2 + 2D 画布'],
     ['metaphor', '隐喻', 'three.js'],
@@ -45,9 +46,6 @@ const STYLES = [
     ['pendolo', 'Pendolo', 'DOM + 2D 画布'],
     ['cappella', 'Cappella', 'DOM'],
     ['diorama', '镜台', 'three.js'],
-    ['crt', 'Retro CRT', 'WebGL2 + 2D 画布'],
-    ['fisheye', 'Fisheye TV', 'WebGL2 + 2D 画布'],
-    ['neon', 'Neon', '2D 加法发光画布'],
     ['still', 'Still', 'DOM，不画背景'],
 ];
 

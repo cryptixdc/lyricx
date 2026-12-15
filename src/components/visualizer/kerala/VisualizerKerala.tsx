@@ -69,7 +69,6 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
         readyGraceMs: 2500,
     });
     const committedSeed = committedSong.seed ? String(committedSong.seed) : 'kerala';
-    const committedLines = committedSong.isInstrumental ? [] : committedSong.lines;
 
     const { activeLine, recentCompletedLine, nextLines } = useVisualizerRuntime({
         currentTime,
@@ -78,9 +77,10 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
         getLineEndTime: getLineRenderEndTime,
     });
 
+    const lineForStage = currentLineIndex >= 0 && currentLineIndex < lines.length ? activeLine : recentCompletedLine;
     const preparedActive = useMemo(
-        () => prepareKeralaLine(activeLine ?? recentCompletedLine),
-        [activeLine, recentCompletedLine],
+        () => prepareKeralaLine(lineForStage),
+        [lineForStage],
     );
     const preparedNext = useMemo(() => prepareKeralaLine(nextLines[0]), [nextLines]);
 
@@ -105,10 +105,10 @@ const VisualizerKerala: React.FC<VisualizerKeralaProps> = (props) => {
     const latestRef = useRef({ tuning: keralaTuning, lyricsFrame, flags, renderScale, audioPower, audioBands });
     latestRef.current = { tuning: keralaTuning, lyricsFrame, flags, renderScale, audioPower, audioBands };
 
-    const songContext = useMemo<KeralaSongContext>(
-        () => ({ seed: committedSeed, lines: committedLines, theme }),
-        [committedLines, committedSeed, theme],
-    );
+    const songContext = useMemo<KeralaSongContext>(() => {
+        const committedLines = committedSong.isInstrumental ? [] : committedSong.lines;
+        return { seed: committedSeed, lines: committedLines, theme };
+    }, [committedSeed, committedSong.isInstrumental, committedSong.lines, theme]);
 
     const runtimeRef = useVisualizerPixiHost<KeralaThreeRuntime, KeralaSongContext>({
         hostRef,

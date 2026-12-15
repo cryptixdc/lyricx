@@ -43,14 +43,15 @@ export const DEFAULT_AOD_CONFIG: AodConfig = {
     showOverLockscreen: true,
 };
 
-const VALID_FACES = new Set<AodFace>(['crt', 'oled', 'orbit']);
+const VALID_FACES = new Set<string>(['crt', 'oled', 'orbit']);
+const isAodFace = (value: string): value is AodFace => VALID_FACES.has(value);
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 export const normalizeAodConfig = (raw: unknown): AodConfig => {
     const data = (raw && typeof raw === 'object' ? raw : {}) as Partial<AodConfig>;
-    const face: AodFace = typeof data.face === 'string' && VALID_FACES.has(data.face as AodFace)
-        ? (data.face as AodFace)
+    const face: AodFace = typeof data.face === 'string' && isAodFace(data.face)
+        ? data.face
         : DEFAULT_AOD_CONFIG.face;
     const brightness = typeof data.brightness === 'number' && Number.isFinite(data.brightness)
         ? clamp(data.brightness, 0.01, 0.45)
@@ -108,9 +109,7 @@ export const computeLissajousOrbit = (
 /** Evaluates whether AOD should auto-engage under charging and battery floor safeguards. */
 export const shouldAutoEnterAod = (config: AodConfig, battery: AodBatteryState): boolean => {
     if (!config.autoOnCharging) return false;
-    if (!battery.charging) return false;
-    if (!battery.charging && battery.levelPct < config.batteryCutoffPct) return false;
-    return true;
+    return battery.charging;
 };
 
 /** Returns true when AOD visuals should actively illuminate pixels (not pocket-blocked or critically drained). */

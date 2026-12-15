@@ -3,6 +3,7 @@
 exports[`store contract > keeps every localStorage key the stores read or write 1`] = `
 [
   "active_online_provider_id",
+  "alleppey_tuning",
   "audio_output_device_id",
   "auto_hide_player_chrome",
   "background_opacity",
@@ -13,7 +14,6 @@ exports[`store contract > keeps every localStorage key the stores read or write 
   "claddagh_tuning",
   "classic_tuning",
   "close_to_tray",
-  "crt_tuning",
   "custom_shortcut_command",
   "custom_shortcut_letter",
   "default_audio_quality",
@@ -21,7 +21,6 @@ exports[`store contract > keeps every localStorage key the stores read or write 
   "disable_home_dynamic_background",
   "enable_home_dynamic_background",
   "enable_media_cache",
-  "fisheye_tuning",
   "folia.dailyRecommendations.mode",
   "folia.personalFm.providerSelections",
   "folia.personalFm.selection",
@@ -126,7 +125,6 @@ exports[`store contract > keeps every localStorage key the stores read or write 
   "monet_background_tuning",
   "monet_tuning",
   "nebbia_tuning",
-  "neon_tuning",
   "nomand_background_tuning",
   "open_player_on_launch",
   "partita_tuning",

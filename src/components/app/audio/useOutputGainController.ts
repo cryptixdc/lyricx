@@ -1,4 +1,4 @@
-import { useCallback, type MutableRefObject } from 'react';
+import { useCallback, type RefObject } from 'react';
 import { previewExternalPlaybackVolume } from '../../../services/onlineMusic/externalPlayback';
 import { isHifiRoute } from '../../../services/hifi/hifiPlayback';
 import { hifiEngine } from '../../../services/hifi/hifiEngine';
@@ -9,11 +9,11 @@ import { clampMediaVolume } from '../../../utils/appPlaybackHelpers';
 // Synchronizes Web Audio output gain, native element fallback volume, and live HiFi/external volume previews.
 
 export interface OutputGainControllerParams {
-    audioRef: MutableRefObject<HTMLAudioElement | null>;
-    audioContextRef: MutableRefObject<AudioContext | null>;
-    gainNodeRef: MutableRefObject<GainNode | null>;
-    volumePreviewFrameRef: MutableRefObject<number | null>;
-    pendingVolumePreviewRef: MutableRefObject<number | null>;
+    audioRef: RefObject<HTMLAudioElement | null>;
+    audioContextRef: RefObject<AudioContext | null>;
+    gainNodeRef: RefObject<GainNode | null>;
+    volumePreviewFrameRef: RefObject<number | null>;
+    pendingVolumePreviewRef: RefObject<number | null>;
     isMuted: boolean;
 }
 

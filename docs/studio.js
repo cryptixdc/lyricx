@@ -5,11 +5,11 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var DEFAULT_LRC = [
-    '[00:00.00]Silver mist drifts across Kerala Munnar tea hills',
-    '[00:03.20]Every syllable locks into the transient wave',
-    '[00:06.50]Twenty two visual engines synced alongside Hanabi',
-    '[00:09.80]Kerala Munnar · Hanabi · Neon · Fisheye TV · OLED AOD',
-    '[00:13.20]Rebuilt as LyricXY for Desktop Hi-Fi & Android',
+    '[00:00.00]Lanterns drift across emerald Alleppey backwaters',
+    '[00:03.20]Silver mist floats over Kerala Munnar tea hills',
+    '[00:06.50]Fireworks bloom like Hanabi while Sonnet verse glows',
+    '[00:09.80]Twenty synced engines in LyricXY v1.6.0 Munnar & Alleppey',
+    '[00:13.20]Word-locked lantern reflections and monsoon ripples',
     '[00:16.80]Load your own track and LRC in Live Studio'
   ].join('\n');
 
@@ -140,15 +140,44 @@
     if (!canvas) return null;
     var ctx = canvas.getContext('2d');
     var lines = parseLrc(DEFAULT_LRC);
-    var mode = config.defaultMode || 'crt';
+    var mode = config.defaultMode || 'kerala';
     var palette = config.defaultPalette || 'rgb';
     var clockSec = 0;
     var lastNow = performance.now();
     var freqData = new Uint8Array(64);
+    var lastAlleppeyKey = '';
+    var lastBassPulse = 0;
+    var ripples = [];
+    var hanabiShells = [];
+    var lastHanabiKey = '';
+
+    for (var ri = 0; ri < 18; ri++) {
+      ripples.push({
+        x: (ri + 0.5) / 18,
+        y: 0.62 + ((ri * 37) % 34) / 100,
+        age: (ri % 6) * 0.32,
+        maxAge: 1.9,
+        gold: ri % 4 === 0,
+      });
+    }
 
     var stageW = 640;
     var stageH = 360;
     var rafScheduled = false;
+    var munnar3d = null;
+
+    if (typeof window !== 'undefined' && canvas.parentNode) {
+      import('./munnarStudio3d.js?v=26').then(function (mod) {
+        if (mod && typeof mod.createMunnarStudio3D === 'function') {
+          munnar3d = mod.createMunnarStudio3D(canvas.parentNode, palette);
+          if (munnar3d) {
+            munnar3d.setSize(stageW, stageH);
+            munnar3d.setVisible(mode === 'kerala');
+            scheduleFrame();
+          }
+        }
+      }).catch(function () { munnar3d = null; });
+    }
 
     function resize() {
       var rect = canvas.getBoundingClientRect();
@@ -158,6 +187,7 @@
       canvas.width = Math.max(320, Math.round(stageW * dpr));
       canvas.height = Math.max(200, Math.round(stageH * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (munnar3d) munnar3d.setSize(stageW, stageH);
       if (reduced) drawFrame(performance.now());
     }
     window.addEventListener('resize', resize);
@@ -217,11 +247,32 @@
       var nextT = lines[lineIdx + 1] ? lines[lineIdx + 1].t : curLine.t + 3.4;
       var lineProgress = Math.max(0, Math.min(1, (songTime - curLine.t) / Math.max(0.5, nextT - curLine.t)));
 
-      // Clear background per visualizer style
-      ctx.fillStyle = pal.bg;
-      ctx.fillRect(0, 0, W, H);
+      // If 3D Three.js Munnar stage is active, render full 3D WebGL stage and draw transparent HUD badge only
+      if (mode === 'kerala' && munnar3d) {
+        munnar3d.setVisible(true);
+        munnar3d.setPalette(palette);
+        var glWords = curLine.words || [];
+        var glActiveIdx = Math.min(Math.max(0, glWords.length - 1), Math.floor(lineProgress * Math.max(1, glWords.length)));
+        munnar3d.update({
+          dt: dt,
+          songTime: songTime,
+          bass: bass,
+          energy: energy,
+          reduced: reduced,
+          words: glWords,
+          activeWordIdx: glActiveIdx,
+          lineProgress: lineProgress,
+          nextText: (nextLine && nextLine.text !== curLine.text) ? nextLine.text : ''
+        });
+        ctx.clearRect(0, 0, W, H);
+      } else {
+        if (munnar3d) munnar3d.setVisible(false);
+        // Clear background per visualizer style
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, W, H);
+      }
 
-      if (mode === 'kerala') {
+      if (mode === 'kerala' && !munnar3d) {
         // 3D Perspective Kerala Munnar misty tea-hills, diagonal god-rays, curved cascade & 3D-projected Neelakurinji blooms
         var skyG = ctx.createLinearGradient(0, 0, 0, H);
         skyG.addColorStop(0, '#04120e');
@@ -354,80 +405,301 @@
           }
         }
         ctx.restore();
-      } else if (mode === 'neon') {
-        var nCx = W * 0.5;
-        var nCy = H * 0.46;
-        var neonAura = ctx.createRadialGradient(nCx, nCy, 16, nCx, nCy, Math.max(W, H) * 0.56);
-        neonAura.addColorStop(0, 'rgba(0, 245, 212, ' + (0.16 + bass * 0.24).toFixed(2) + ')');
-        neonAura.addColorStop(0.55, 'rgba(255, 42, 133, ' + (0.10 + energy * 0.16).toFixed(2) + ')');
-        neonAura.addColorStop(1, 'rgba(4, 6, 14, 0)');
-        ctx.fillStyle = neonAura;
-        ctx.fillRect(0, 0, W, H);
+      } else if (mode === 'alleppey') {
+        // Dark-emerald Alleppey Backwaters sky, horizon reflection lagoon, palms, Kettuvallam, rain ripples & floating oil-lanterns
+        var horizonY = H * 0.54;
+        var aSky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        aSky.addColorStop(0, '#020810');
+        aSky.addColorStop(0.65, '#072226');
+        aSky.addColorStop(1, '#0d3632');
+        ctx.fillStyle = aSky;
+        ctx.fillRect(0, 0, W, horizonY + 2);
 
-        // Sweeping 2D laser beams + bottom spectrum rails
+        // Soft moon halo behind monsoon clouds
+        var moonX = W * 0.72;
+        var moonY = H * 0.21;
+        var mHalo = ctx.createRadialGradient(moonX, moonY, 4, moonX, moonY, H * 0.26);
+        mHalo.addColorStop(0, 'rgba(253, 230, 138, 0.36)');
+        mHalo.addColorStop(0.4, 'rgba(110, 231, 183, 0.14)');
+        mHalo.addColorStop(1, 'rgba(7, 34, 38, 0)');
+        ctx.fillStyle = mHalo;
+        ctx.fillRect(0, 0, W, horizonY);
+
+        // Dark-emerald backwater plane
+        var waterG = ctx.createLinearGradient(0, horizonY, 0, H);
+        waterG.addColorStop(0, '#092e28');
+        waterG.addColorStop(0.45, '#041d19');
+        waterG.addColorStop(1, '#020c0b');
+        ctx.fillStyle = waterG;
+        ctx.fillRect(0, horizonY, W, H - horizonY);
+
+        // Drifting Kettuvallam (houseboat) silhouette & water reflection
+        var boatX = ((W * 0.16 + songTime * 14) % (W + 160)) - 80;
+        var boatBob = Math.sin(songTime * 1.9) * 2.2;
+        var boatY = horizonY - 2 + boatBob;
+        ctx.save();
+        ctx.translate(boatX, boatY);
+        ctx.fillStyle = '#030d0b';
+        // Hull
+        ctx.beginPath();
+        ctx.moveTo(-42, 0);
+        ctx.quadraticCurveTo(0, 6, 46, -1);
+        ctx.lineTo(36, 7);
+        ctx.lineTo(-34, 7);
+        ctx.closePath();
+        ctx.fill();
+        // Arched thatched canopy
+        ctx.beginPath();
+        ctx.moveTo(-26, 0);
+        ctx.quadraticCurveTo(0, -24, 24, 0);
+        ctx.closePath();
+        ctx.fill();
+        // Warm lantern cabin glow + mirrored shimmer
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(-6, -8, 12, 5);
+        ctx.restore();
+
+        // Reflected amber houseboat column in backwaters
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
-        for (var side = 0; side < 2; side++) {
-          var ox = side === 0 ? W * 0.08 : W * 0.92;
-          var oy = H * 0.96;
-          for (var lb = 0; lb < 4; lb++) {
-            var phi = songTime * (0.8 + lb * 0.15) + side * 1.9 + lb * 0.8;
-            var ang = side === 0 ? (-Math.PI * 0.4 + Math.sin(phi) * 0.34) : (-Math.PI * 0.6 + Math.sin(phi) * 0.34);
-            var reach = Math.hypot(W, H);
-            ctx.strokeStyle = lb % 2 === 0 ? '#00f5d4' : '#ff2a85';
-            ctx.globalAlpha = 0.09 + bass * 0.16;
-            ctx.lineWidth = 1.6 + bass * 1.5;
-            ctx.beginPath();
-            ctx.moveTo(ox, oy);
-            ctx.lineTo(ox + Math.cos(ang) * reach, oy + Math.sin(ang) * reach);
-            ctx.stroke();
-          }
-        }
-        var nBars = 24;
-        var nStep = (W * 0.72) / nBars;
-        var nStart = W * 0.14;
-        for (var nb = 0; nb < nBars; nb++) {
-          var nMag = freqData[nb % freqData.length] / 255;
-          var nBh = Math.max(4, nMag * H * 0.14);
-          ctx.fillStyle = nb % 2 === 0 ? '#00f5d4' : '#ff2a85';
-          ctx.globalAlpha = 0.45 + nMag * 0.4;
-          ctx.fillRect(nStart + nb * nStep + 2, H * 0.88 - nBh, Math.max(3, nStep - 5), nBh);
+        for (var rs = 0; rs < 6; rs++) {
+          var rw = 12 - rs * 1.4;
+          var rxOff = Math.sin(songTime * 4.5 + rs * 0.9) * (3 + bass * 4);
+          ctx.fillStyle = 'rgba(251, 191, 36, ' + (0.24 - rs * 0.032).toFixed(3) + ')';
+          ctx.fillRect(boatX - rw * 0.5 + rxOff, horizonY + 6 + rs * 7, rw, 3);
         }
         ctx.restore();
-      } else if (mode === 'fisheye') {
-        var fCx = W / 2;
-        var fCy = H / 2;
-        var rad = Math.min(W, H) * 0.44;
-        var glow = ctx.createRadialGradient(fCx, fCy, 12, fCx, fCy, rad * 1.18);
-        glow.addColorStop(0, 'rgba(56, 189, 248, ' + (0.22 + bass * 0.25).toFixed(2) + ')');
-        glow.addColorStop(0.65, 'rgba(255, 60, 172, ' + (0.08 + energy * 0.14).toFixed(2) + ')');
-        glow.addColorStop(1, 'rgba(4, 6, 14, 0)');
-        ctx.fillStyle = glow;
+
+        // Silhouetted swaying coconut palms (left & right shore + mirrored reflection)
+        var drawPalm = function (px, baseY, lean, scale, flipY, ph) {
+          var sway = Math.sin(songTime * 1.45 + ph) * (0.09 + bass * 0.08);
+          ctx.save();
+          ctx.translate(px, baseY);
+          if (flipY) {
+            ctx.scale(1, -0.58);
+            ctx.globalAlpha = 0.28;
+          }
+          ctx.fillStyle = '#020b09';
+          ctx.strokeStyle = '#020b09';
+          var topX = lean * 24 * scale + sway * 18 * scale;
+          var topY = -88 * scale;
+          ctx.lineWidth = 4.6 * scale;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(lean * 10 * scale, -44 * scale, topX, topY);
+          ctx.stroke();
+          for (var fr = 0; fr < 7; fr++) {
+            var fa = -Math.PI + (fr / 6) * Math.PI + sway * 1.3;
+            var fl = (32 + (fr % 2) * 8) * scale;
+            ctx.lineWidth = 2.1 * scale;
+            ctx.beginPath();
+            ctx.moveTo(topX, topY);
+            ctx.quadraticCurveTo(
+              topX + Math.cos(fa) * fl * 0.55,
+              topY + Math.sin(fa) * fl * 0.35 - 6 * scale,
+              topX + Math.cos(fa) * fl,
+              topY + Math.sin(fa) * fl * 0.72 + 12 * scale
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+        drawPalm(W * 0.09, horizonY + 4, 0.85, 0.95, false, 0.2);
+        drawPalm(W * 0.16, horizonY + 8, 0.65, 0.75, false, 1.4);
+        drawPalm(W * 0.91, horizonY + 4, -0.85, 1.0, false, 2.5);
+        drawPalm(W * 0.84, horizonY + 8, -0.6, 0.72, false, 3.8);
+        drawPalm(W * 0.09, horizonY + 4, 0.85, 0.95, true, 0.2);
+        drawPalm(W * 0.91, horizonY + 4, -0.85, 1.0, true, 2.5);
+
+        // Horizontal shimmering wave scan lines on water surface
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.16)';
+        ctx.lineWidth = 1;
+        for (var wl = 0; wl < 11; wl++) {
+          var wt = wl / 10;
+          var wy = horizonY + 10 + wt * (H - horizonY - 14);
+          var wxOff = Math.sin(songTime * 2.4 + wl * 1.1) * 18;
+          ctx.beginPath();
+          ctx.moveTo(W * 0.08 + wxOff, wy);
+          ctx.lineTo(W * 0.92 + wxOff, wy);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Bass-triggered raindrops + expanding water-ripple rings
+        if (bass > 0.43 && lastBassPulse <= 0.43) {
+          ripples.push({
+            x: 0.2 + ((Math.sin(songTime * 19.3) + 1) * 0.3),
+            y: 0.61 + ((Math.cos(songTime * 13.7) + 1) * 0.16),
+            age: 0,
+            maxAge: 2.1,
+            gold: false,
+          });
+          if (ripples.length > 36) ripples.shift();
+        }
+        lastBassPulse = bass;
+
+        var activeWordIdxPreview = Math.min(Math.max(0, (curLine.words || []).length - 1), Math.floor(lineProgress * Math.max(1, (curLine.words || []).length)));
+        var aWordKey = lineIdx + ':' + activeWordIdxPreview;
+        if (aWordKey !== lastAlleppeyKey) {
+          lastAlleppeyKey = aWordKey;
+          var wCount = Math.max(1, (curLine.words || []).length);
+          var wNormX = wCount > 1 ? 0.25 + (activeWordIdxPreview / (wCount - 1)) * 0.5 : 0.5;
+          ripples.push({ x: wNormX, y: 0.62, age: 0, maxAge: 1.6, gold: true });
+          if (ripples.length > 36) ripples.shift();
+        }
+
+        ctx.save();
+        for (var rp = ripples.length - 1; rp >= 0; rp--) {
+          var rObj = ripples[rp];
+          rObj.age += dt;
+          if (rObj.age >= rObj.maxAge) {
+            rObj.age = 0;
+            rObj.x = 0.12 + ((rp * 53 + songTime * 11) % 76) / 100;
+            rObj.y = 0.60 + ((rp * 29 + songTime * 7) % 34) / 100;
+            rObj.gold = rp % 4 === 0;
+          }
+          var p01 = rObj.age / rObj.maxAge;
+          var radX = (rObj.gold ? 54 : 38) * p01;
+          var radY = radX * 0.32;
+          var rAlp = (1 - p01) * (rObj.gold ? 0.72 : 0.42);
+          ctx.strokeStyle = rObj.gold
+            ? 'rgba(253, 230, 138, ' + rAlp.toFixed(3) + ')'
+            : 'rgba(110, 231, 183, ' + rAlp.toFixed(3) + ')';
+          ctx.lineWidth = rObj.gold ? 2.0 : 1.3;
+          ctx.beginPath();
+          ctx.ellipse(rObj.x * W, rObj.y * H, Math.max(2, radX), Math.max(1, radY), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Monsoon raindrop streaks
+        ctx.strokeStyle = 'rgba(167, 243, 208, 0.26)';
+        ctx.lineWidth = 1;
+        for (var dr = 0; dr < 24; dr++) {
+          var rx = ((dr * 79 + songTime * 28) % (W + 40)) - 20;
+          var ry = ((dr * 113 + songTime * (260 + (dr % 4) * 40)) % horizonY);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 4, ry + 14);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Floating oil-lanterns bobbing on water physics + golden fireflies
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var ln = 0; ln < 9; ln++) {
+          var lx = W * (0.1 + ln * 0.1) + Math.sin(songTime * 0.55 + ln) * 14;
+          var ly = H * (0.68 + ((ln * 17) % 24) / 100) + Math.sin(songTime * 2.1 + ln * 1.3) * 3.5;
+          var lGlow = ctx.createRadialGradient(lx, ly - 3, 1, lx, ly - 3, 16 + bass * 8);
+          lGlow.addColorStop(0, 'rgba(254, 240, 138, 0.92)');
+          lGlow.addColorStop(0.38, 'rgba(245, 158, 11, 0.35)');
+          lGlow.addColorStop(1, 'rgba(245, 158, 11, 0)');
+          ctx.fillStyle = lGlow;
+          ctx.beginPath();
+          ctx.arc(lx, ly - 3, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fde68a';
+          ctx.beginPath();
+          ctx.arc(lx, ly - 2, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (var ff = 0; ff < 18; ff++) {
+          var ffx = ((ff * 61 + songTime * (12 + (ff % 3) * 4)) % (W + 20)) - 10;
+          var ffy = H * (0.28 + ((ff * 23) % 58) / 100) + Math.sin(songTime * 1.8 + ff) * 10;
+          var fAlpha = 0.35 + 0.5 * Math.sin(songTime * 4.2 + ff * 1.7);
+          ctx.fillStyle = 'rgba(253, 230, 138, ' + Math.max(0.08, fAlpha).toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(ffx, ffy, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (mode === 'hanabi') {
+        // Hanabi night festival fireworks bursts synced to songTime & bass peaks
+        var hSky = ctx.createLinearGradient(0, 0, 0, H);
+        hSky.addColorStop(0, '#040614');
+        hSky.addColorStop(0.75, '#0b1029');
+        hSky.addColorStop(1, '#12183a');
+        ctx.fillStyle = hSky;
         ctx.fillRect(0, 0, W, H);
 
-        // Convex reticle rings + rotating optic ticks
+        var hWordIdx = Math.min(Math.max(0, (curLine.words || []).length - 1), Math.floor(lineProgress * Math.max(1, (curLine.words || []).length)));
+        var hKey = lineIdx + ':' + hWordIdx;
+        if (hKey !== lastHanabiKey || hanabiShells.length < 3) {
+          lastHanabiKey = hKey;
+          var paletteCols = ['#fde68a', '#34d399', '#a78bfa', '#f472b6', '#38bdf8'];
+          hanabiShells.push({
+            x: 0.14 + ((songTime * 0.37 + hanabiShells.length * 0.31) % 0.72),
+            y: 0.14 + ((hanabiShells.length * 0.13) % 0.18),
+            age: 0,
+            maxAge: 2.0,
+            col: paletteCols[hanabiShells.length % paletteCols.length],
+            rays: 24 + (hanabiShells.length % 3) * 6,
+          });
+          if (hanabiShells.length > 7) hanabiShells.shift();
+        }
+
         ctx.save();
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
-        ctx.lineWidth = 1.2;
-        for (var ring = 1; ring <= 3; ring++) {
-          ctx.beginPath();
-          ctx.arc(fCx, fCy, rad * (0.34 + ring * 0.24), 0, Math.PI * 2);
-          ctx.stroke();
+        ctx.globalCompositeOperation = 'lighter';
+        for (var hs = hanabiShells.length - 1; hs >= 0; hs--) {
+          var sh = hanabiShells[hs];
+          sh.age += dt;
+          if (sh.age >= sh.maxAge) {
+            sh.age = 0;
+            sh.x = 0.18 + ((hs * 0.23 + songTime * 0.13) % 0.64);
+          }
+          var u = sh.age / sh.maxAge;
+          var ease = 1 - Math.pow(1 - u, 2.6);
+          var cxH = sh.x * W;
+          var cyH = sh.y * H + u * u * 26;
+          var radH = ease * Math.min(W, H) * (0.21 + bass * 0.08);
+          var fade = Math.max(0, 1 - Math.pow(u, 1.5));
+          ctx.strokeStyle = sh.col;
+          for (var ray = 0; ray < sh.rays; ray++) {
+            var ra = (ray / sh.rays) * Math.PI * 2 + hs * 0.4;
+            var rInH = radH * 0.35;
+            ctx.globalAlpha = fade * 0.72;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cxH + Math.cos(ra) * rInH, cyH + Math.sin(ra) * rInH);
+            ctx.lineTo(cxH + Math.cos(ra) * radH, cyH + Math.sin(ra) * radH);
+            ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.globalAlpha = fade * 0.9;
+            ctx.beginPath();
+            ctx.arc(cxH + Math.cos(ra) * radH, cyH + Math.sin(ra) * radH, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
         }
-        // Curved stereo VU equalizer bars along lower lens horizon
-        for (var fb = 0; fb < 32; fb++) {
-          var theta = Math.PI * (0.16 + (fb / 31) * 0.68);
-          var fMag = freqData[fb % freqData.length] / 255;
-          var rIn = rad * 0.84;
-          var rOut = rIn + 6 + fMag * rad * 0.28;
-          ctx.strokeStyle = fb % 2 === 0 ? pal.accent : pal.trail;
-          ctx.globalAlpha = 0.65;
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          ctx.moveTo(fCx + Math.cos(theta) * rIn, fCy + Math.sin(theta) * rIn * 0.72);
-          ctx.lineTo(fCx + Math.cos(theta) * rOut, fCy + Math.sin(theta) * rOut * 0.72);
-          ctx.stroke();
-        }
+        ctx.restore();
+      } else if (mode === 'sonnet') {
+        // Editorial Sonnet poetic book-page substrate with warm candle bokeh & filigree frame
+        var sBg = ctx.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.68);
+        sBg.addColorStop(0, '#18141c');
+        sBg.addColorStop(0.55, '#0e0c13');
+        sBg.addColorStop(1, '#06050a');
+        ctx.fillStyle = sBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Warm editorial vignette halo reacting gently to vocal loudness
+        var sGlow = ctx.createRadialGradient(W * 0.5, H * 0.47, 12, W * 0.5, H * 0.47, W * 0.42);
+        sGlow.addColorStop(0, 'rgba(253, 230, 138, ' + (0.08 + energy * 0.14).toFixed(3) + ')');
+        sGlow.addColorStop(1, 'rgba(253, 230, 138, 0)');
+        ctx.fillStyle = sGlow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Editorial double hairline margin frame
+        ctx.save();
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.24)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(22, 34, W - 44, H - 68);
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.10)';
+        ctx.strokeRect(28, 40, W - 56, H - 80);
+        // Subtle stanza divider rule
+        ctx.beginPath();
+        ctx.moveTo(W * 0.32, H * 0.67);
+        ctx.lineTo(W * 0.68, H * 0.67);
+        ctx.stroke();
         ctx.restore();
       } else if (mode === 'nebbia') {
         var g1 = ctx.createRadialGradient(W * 0.3 + Math.sin(songTime) * 40, H * 0.4, 20, W * 0.4, H * 0.5, W * 0.65);
@@ -458,24 +730,28 @@
         }
         ctx.restore();
       } else {
-        // Retro CRT / Classic spectrum horizon bars
+        // Classic spectrum horizon bars
         var barCount = 32;
         var gap = W / barCount;
         ctx.save();
         for (var sb = 0; sb < barCount; sb++) {
           var mag = freqData[sb % freqData.length] / 255;
-          var bh = Math.max(4, mag * H * (mode === 'classic' ? 0.16 : 0.24));
+          var bh = Math.max(4, mag * H * 0.16);
           ctx.fillStyle = sb % 3 === 0 ? pal.trail : pal.accent;
-          ctx.globalAlpha = mode === 'classic' ? 0.25 : 0.45;
+          ctx.globalAlpha = 0.28;
           ctx.fillRect(sb * gap + 2, H - bh, Math.max(2, gap - 4), bh);
         }
         ctx.restore();
       }
 
+      if (!(mode === 'kerala' && munnar3d)) {
       // Draw kinetic word-locked lyric line
       var words = curLine.words || [];
       var fontSize = Math.max(18, Math.min(34, Math.round(W * 0.044)));
-      ctx.font = '800 ' + fontSize + 'px Orbitron, sans-serif';
+      var lineFont = (mode === 'kerala' || mode === 'alleppey' || mode === 'sonnet')
+        ? '"Cormorant Garamond", "Malayalam", "Plus Jakarta Sans", Georgia, serif'
+        : '"Space Grotesk", "Plus Jakarta Sans", sans-serif';
+      ctx.font = (mode === 'sonnet' ? '600 italic ' : '800 ') + fontSize + 'px ' + lineFont;
       ctx.textBaseline = 'middle';
       var totalWidth = 0;
       var spaceW = ctx.measureText(' ').width;
@@ -489,7 +765,7 @@
       var fitScale = totalWidth > W - 48 && totalWidth > 0 ? Math.max(0.45, (W - 48) / totalWidth) : 1;
       if (fitScale < 1) {
         fontSize = Math.max(12, Math.floor(fontSize * fitScale));
-        ctx.font = '800 ' + fontSize + 'px Orbitron, sans-serif';
+        ctx.font = (mode === 'sonnet' ? '600 italic ' : '800 ') + fontSize + 'px ' + lineFont;
         spaceW = ctx.measureText(' ').width;
         totalWidth = 0;
         wordWidths = words.map(function (w) {
@@ -501,7 +777,7 @@
       }
 
       var xCursor = Math.max(24, (W - totalWidth) / 2);
-      var yMid = H * 0.47;
+      var yMid = mode === 'alleppey' ? H * 0.44 : H * 0.47;
       var activeWordIdx = Math.min(Math.max(0, words.length - 1), Math.floor(lineProgress * Math.max(1, words.length)));
 
       // Verci Constellation Line-Star anchors for Kerala Munnar
@@ -560,10 +836,21 @@
       words.forEach(function (w, idx) {
         var isCurrent = idx === activeWordIdx;
         var isDone = idx < activeWordIdx;
-        var dxCenter = (xCursor + wordWidths[idx] * 0.5 - W * 0.5) / Math.max(1, W * 0.5);
-        var curveOffset = mode === 'fisheye' ? dxCenter * dxCenter * 18 : (mode === 'kerala' ? Math.sin(idx * 1.2) * 8 - (isCurrent ? 6 + bass * 6 : 0) : 0);
-        var yWord = yMid + curveOffset + (isCurrent && mode === 'fisheye' ? Math.sin(songTime * 11) * (2 + bass * 4) : 0);
+        var curveOffset = mode === 'kerala'
+          ? Math.sin(idx * 1.2) * 8 - (isCurrent ? 6 + bass * 6 : 0)
+          : (mode === 'alleppey' ? Math.sin(songTime * 1.6 + idx * 0.9) * 3.5 - (isCurrent ? 5 + bass * 4 : 0) : 0);
+        var yWord = yMid + curveOffset;
         ctx.save();
+        if (mode === 'alleppey') {
+          // Mirror reflection on emerald backwater ripples below the floating lantern words
+          ctx.save();
+          ctx.translate(xCursor + wordWidths[idx] * 0.5, H * 0.63 + Math.sin(songTime * 3 + idx) * 2.5);
+          ctx.scale(1, -0.58);
+          ctx.globalAlpha = isCurrent ? 0.34 : 0.12;
+          ctx.fillStyle = isCurrent ? '#fde68a' : '#6ee7b7';
+          ctx.fillText(w, -wordWidths[idx] * 0.5, 0);
+          ctx.restore();
+        }
         if (mode === 'kerala' && isCurrent) {
           ctx.translate(xCursor + wordWidths[idx] * 0.5, yWord);
           ctx.rotate(Math.sin(songTime * 4 + idx) * 0.04);
@@ -575,17 +862,24 @@
           ctx.shadowBlur = 18;
           ctx.fillText(w, -wordWidths[idx] * 0.5, 0);
         } else {
-          if (isCurrent && (mode === 'crt' || mode === 'fisheye')) {
-            ctx.fillStyle = pal.trail;
-            ctx.globalAlpha = 0.72;
-            ctx.fillText(w, xCursor - (mode === 'fisheye' ? 3.5 : 2), yWord);
-            ctx.fillStyle = pal.accent;
-            ctx.fillText(w, xCursor + (mode === 'fisheye' ? 3.5 : 2), yWord);
+          ctx.globalAlpha = isCurrent ? 1 : (isDone ? 0.88 : (mode === 'sonnet' ? 0.46 : 0.38));
+          if (mode === 'alleppey') {
+            ctx.fillStyle = isCurrent ? '#fde68a' : (isDone ? '#a7f3d0' : '#d1fae5');
+            ctx.shadowColor = isCurrent ? '#f59e0b' : 'transparent';
+            ctx.shadowBlur = isCurrent ? 20 : 0;
+          } else if (mode === 'sonnet') {
+            ctx.fillStyle = isCurrent ? '#fde68a' : (isDone ? '#f5efe6' : '#c9c2d1');
+            ctx.shadowColor = isCurrent ? 'rgba(253, 230, 138, 0.5)' : 'transparent';
+            ctx.shadowBlur = isCurrent ? 14 : 0;
+          } else if (mode === 'hanabi') {
+            ctx.fillStyle = isCurrent ? '#fef08a' : (isDone ? '#6ee7b7' : '#e0f2fe');
+            ctx.shadowColor = isCurrent ? '#f472b6' : 'transparent';
+            ctx.shadowBlur = isCurrent ? 18 : 0;
+          } else {
+            ctx.fillStyle = mode === 'kerala' ? (isDone ? '#6ee7b7' : '#ecfdf5') : (isCurrent ? pal.accent : pal.fg);
+            ctx.shadowColor = isCurrent ? pal.accent : 'transparent';
+            ctx.shadowBlur = isCurrent ? 16 : 0;
           }
-          ctx.globalAlpha = isCurrent ? 1 : (isDone ? 0.88 : 0.38);
-          ctx.fillStyle = mode === 'kerala' ? (isDone ? '#6ee7b7' : '#ecfdf5') : (isCurrent ? pal.accent : pal.fg);
-          ctx.shadowColor = isCurrent ? pal.accent : 'transparent';
-          ctx.shadowBlur = isCurrent ? 16 : 0;
           ctx.fillText(w, xCursor, yWord);
         }
         ctx.restore();
@@ -595,31 +889,27 @@
       ctx.globalAlpha = 1;
 
       if (nextLine && nextLine.text !== curLine.text) {
-        ctx.font = '500 13px Inter, sans-serif';
+        ctx.font = '500 13px "Plus Jakarta Sans", Inter, sans-serif';
         ctx.fillStyle = pal.sub;
         ctx.textAlign = 'center';
-        ctx.fillText(nextLine.text, W / 2, yMid + fontSize * (mode === 'kerala' ? 1.65 : 1.15));
+        var nextY = mode === 'alleppey' ? H * 0.88 : yMid + fontSize * (mode === 'kerala' || mode === 'sonnet' ? 1.65 : 1.15);
+        ctx.fillText(nextLine.text, W / 2, nextY);
         ctx.textAlign = 'left';
       }
+      }
 
-      // Retro CRT / Fisheye TV / Neon / Kerala Munnar HUD
-      if (mode === 'crt' || mode === 'fisheye' || mode === 'neon' || mode === 'kerala') {
-        if (mode !== 'neon' && mode !== 'kerala') {
-          ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
-          for (var sy = 0; sy < H; sy += 4) {
-            ctx.fillRect(0, sy, W, 1);
-          }
-        }
+      // Scenic stage telemetry HUD (Munnar / Alleppey / Hanabi / Sonnet)
+      if (mode === 'kerala' || mode === 'alleppey' || mode === 'hanabi' || mode === 'sonnet') {
         var mm = String(Math.floor(songTime / 60)).padStart(2, '0');
         var ss = String(Math.floor(songTime % 60)).padStart(2, '0');
         var ff = String(Math.floor((songTime * 30) % 30)).padStart(2, '0');
-        ctx.font = '700 11px Orbitron, monospace';
-        ctx.fillStyle = mode === 'kerala' ? '#34d399' : (mode === 'neon' ? '#00f5d4' : (mode === 'fisheye' ? pal.trail : '#ff3cac'));
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillStyle = mode === 'alleppey' ? '#fbbf24' : (mode === 'hanabi' ? '#f472b6' : (mode === 'sonnet' ? '#fde68a' : '#34d399'));
         ctx.fillRect(16, 16, 7, 7);
-        ctx.fillStyle = mode === 'kerala' ? '#a7f3d0' : (mode === 'neon' ? '#ffffff' : pal.accent);
-        var hudPrefix = mode === 'kerala'
-          ? 'KERALA // MUNNAR  CH-22  '
-          : (mode === 'neon' ? 'NEON TUBE  //  LIVE  ' : (mode === 'fisheye' ? 'LIVE  CH-07  OPTIC  ' : 'REC  CH-04  '));
+        ctx.fillStyle = mode === 'sonnet' ? '#fef3c7' : '#a7f3d0';
+        var hudPrefix = mode === 'alleppey'
+          ? 'ALLEPPEY // BACKWATERS  CH-19  '
+          : (mode === 'hanabi' ? 'HANABI // PYRO STAGE  CH-18  ' : (mode === 'sonnet' ? 'SONNET // VERSE FOLIO  CH-17  ' : 'KERALA // MUNNAR  CH-20  '));
         ctx.fillText(hudPrefix + mm + ':' + ss + ':' + ff, 30, 20);
         var dbVal = Math.round(-46 + Math.max(0.05, energy) * 44);
         ctx.textAlign = 'right';
@@ -768,10 +1058,10 @@
     var aodOrbitStatus = $('#aodOrbitStatus');
     var aodLyric = $('#aodSimLyric');
     var aodLines = [
+      'Lanterns drift on emerald Alleppey waters',
       'Silver mist drifts across Munnar hills',
       'Pure #000000 OLED canvas (<10% pixel duty)',
-      'Lissajous anti-burn-in pixel orbit active',
-      'Proximity pocket shield saves battery'
+      'Lissajous anti-burn-in pixel orbit active'
     ];
     var aodIdx = 0;
 

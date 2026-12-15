@@ -5,6 +5,7 @@ import ml from './locales/ml.ts';
 import ind from './locales/in.ts';
 import vi from './locales/vi.ts';
 import { resolveMissingTranslation } from './missingTranslation';
+import { getStoredString, removeStoredKey, setStoredString } from '../stores/storagePrimitives';
 import { isPerfCheckSurface } from '../utils/appSurface';
 
 export function flattenLocale(obj: Record<string, any>, prefix = ''): Record<string, string> {
@@ -41,25 +42,28 @@ const normalizeSupportedLanguage = (value: string | null | undefined): Exclude<A
   return 'en';
 };
 
+if (typeof window !== 'undefined') {
+  try {
+    removeStoredKey('i18nextLng');
+    const legacy = getStoredString('folia_app_language', '');
+    if (legacy && !getStoredString(APP_LANGUAGE_STORAGE_KEY, '')) {
+      const mapped = legacy === 'zh-CN' || legacy === 'zh-TW' ? 'en' : legacy;
+      setStoredString(APP_LANGUAGE_STORAGE_KEY, mapped);
+    }
+  } catch { /* storage unavailable */ }
+}
+
 export const readStoredAppLanguagePreference = (): AppLanguagePreference => {
-  if (typeof window === 'undefined') return 'system';
-  const saved = localStorage.getItem(APP_LANGUAGE_STORAGE_KEY);
-  if (saved === 'system' || isSupportedManualLanguage(saved)) return saved;
+  try {
+    const saved = getStoredString(APP_LANGUAGE_STORAGE_KEY, 'system');
+    if (saved === 'system' || isSupportedManualLanguage(saved)) return saved;
+  } catch {
+    // Private mode or restricted storage falls back to system language.
+  }
   return 'system';
 };
 
 const initialLanguagePreference = readStoredAppLanguagePreference();
-
-if (typeof window !== 'undefined') {
-  try {
-    localStorage.removeItem('i18nextLng');
-    const legacy = localStorage.getItem('folia_app_language');
-    if (legacy && !localStorage.getItem(APP_LANGUAGE_STORAGE_KEY)) {
-      const mapped = legacy === 'zh-CN' || legacy === 'zh-TW' ? 'en' : legacy;
-      localStorage.setItem(APP_LANGUAGE_STORAGE_KEY, mapped);
-    }
-  } catch { /* storage unavailable */ }
-}
 
 const syncDocumentLanguage = (value: string | null | undefined) => {
   if (typeof document === 'undefined') return;
@@ -104,8 +108,10 @@ pushLocaleToMainProcess(i18n.resolvedLanguage ?? i18n.language);
 export const applyAppLanguagePreference = async (
   preference: AppLanguagePreference
 ): Promise<Exclude<AppLanguagePreference, 'system'>> => {
-  if (typeof window !== 'undefined') {
-    localStorage.setItem(APP_LANGUAGE_STORAGE_KEY, preference);
+  try {
+    setStoredString(APP_LANGUAGE_STORAGE_KEY, preference);
+  } catch {
+    // Storage unavailable; apply for the current session only.
   }
   const nextLanguage = preference === 'system' ? detectSystemLanguage() : preference;
   await i18n.changeLanguage(nextLanguage);

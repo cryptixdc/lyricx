@@ -22,16 +22,15 @@ exports[`what is read at start-up > from a JSON list under an older key, and bes
 
 exports[`what is read at start-up > from a JSON list under every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"0":1,"1":2,"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true,"render":{"scale":"global","antialias":"global"}}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1,"render":{"scale":"global","antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -44,12 +43,11 @@ exports[`what is read at start-up > from a JSON list under every key 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":"","render":{"scale":"global","antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -86,16 +84,15 @@ exports[`what is read at start-up > from a JSON number under an older key, and b
 
 exports[`what is read at start-up > from a JSON number under every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true,"render":{"scale":"global","antialias":"global"}}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1,"render":{"scale":"global","antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -108,12 +105,11 @@ exports[`what is read at start-up > from a JSON number under every key 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":"","render":{"scale":"global","antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -150,16 +146,15 @@ exports[`what is read at start-up > from a JSON text under an older key, and bes
 
 exports[`what is read at start-up > from a JSON text under every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"0":"w","1":"o","2":"r","3":"d","4":"s","render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true,"render":{"scale":"global","antialias":"global"}}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1,"render":{"scale":"global","antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -172,12 +167,11 @@ exports[`what is read at start-up > from a JSON text under every key 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":"","render":{"scale":"global","antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -194,16 +188,15 @@ exports[`what is read at start-up > from a JSON text under every key 1`] = `
 
 exports[`what is read at start-up > from a stored object that holds one field only: the rest are the defaults 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"lantern","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":0.5,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"builtin"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":10,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":1.5,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1.4,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":false,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true,"render":{"scale":"global","antialias":"global"}}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.4,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":0.9,"render":{"scale":"global","antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"theme","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -216,12 +209,11 @@ exports[`what is read at start-up > from a stored object that holds one field on
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":10,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":0.8,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":"","render":{"scale":"global","antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog","fingers"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.5,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":100,"staggerMax":150,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"none","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -258,16 +250,15 @@ exports[`what is read at start-up > from an empty text under an older key, and b
 
 exports[`what is read at start-up > from an empty text under every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"render":{"scale":"global","antialias":"global"},"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"render":{"scale":"global","antialias":"global"},"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -280,12 +271,11 @@ exports[`what is read at start-up > from an empty text under every key 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"render":{"scale":"global","antialias":"global"},"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":""}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -322,16 +312,15 @@ exports[`what is read at start-up > from text that is not JSON under an older ke
 
 exports[`what is read at start-up > from text that is not JSON under every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"render":{"scale":"global","antialias":"global"},"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"render":{"scale":"global","antialias":"global"},"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -344,12 +333,11 @@ exports[`what is read at start-up > from text that is not JSON under every key 1
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"render":{"scale":"global","antialias":"global"},"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":""}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -386,16 +374,15 @@ exports[`what is read at start-up > from the JSON null under an older key, and b
 
 exports[`what is read at start-up > from the JSON null under every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"render":{"scale":"global","antialias":"global"},"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"render":{"scale":"global","antialias":"global"},"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -408,12 +395,11 @@ exports[`what is read at start-up > from the JSON null under every key 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"render":{"scale":"global","antialias":"global"},"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":""}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -430,16 +416,15 @@ exports[`what is read at start-up > from the JSON null under every key 1`] = `
 
 exports[`what is read at start-up > from the current shape of every key 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","rainAmount":1.5,"lanternGlow":1.4,"waveMotion":0.7,"sky":0.5,"textMotion":1.2,"bloom":1.1,"backwaterFrame":false,"showHouseboat":false}",
   "backgroundOpacity": "0.4",
   "cadenzaTuning": "{"render":{"scale":1.5,"antialias":"global"},"fontScale":1.3,"widthRatio":0.6,"motionAmount":0.8,"glowIntensity":1.4,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":false,"emojiPackSource":"custom","avatarSource":"color"}",
   "claddaghTuning": "{"focusScaleRatio":0.9,"radiusScale":1.2,"ellipseTiltDeg":30,"showAxisLine":false,"letterSpacingOffset":4,"positionX":-12,"positionY":8,"showTranslation":true,"translationScale":1.3,"translationLetterSpacingOffset":2}",
   "classicTuning": "{"enableWordRotation":false,"breathingFloatMultiplier":1.6,"useLegacyLayout":true,"wordSpacing":1.2,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":0.75,"antialias":"global"},"palette":"amber","scanlineIntensity":1.4,"curvature":0.6,"chromaticAberration":1.5,"glitchReactivity":0.5,"showBroadcastHud":false}",
   "dioramaTuning": "{"cameraSpeed":1.3,"motionAmount":0.9,"audioReactivity":0.5,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":false},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":false,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":0.8,"soulEnabled":true,"soulIntensity":1.2,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":0.4,"keywordColoringEnabled":true,"render":{"scale":2,"antialias":"off"}}",
   "disableVisualizerGeometricBackground": "true",
   "disableVisualizerVignette": "true",
-  "fisheyeTuning": "{"render":{"scale":0.75,"antialias":"global"},"palette":"vapor","lensStrength":1.35,"chromaticSplit":1.4,"scanlineDepth":1.2,"motionBounce":1.5,"tvFrame":false,"showChannelHud":false}",
   "fumeTuning": "{"hidePrintSymbols":true,"disableGeometricBackground":false,"backgroundObjectOpacity":0.3,"textHoldRatio":0.7,"cameraTrackingMode":"stepped","cameraSpeed":1.4,"glowIntensity":0.6,"heroScale":1.2,"render":{"scale":0.75,"antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"vivid","sparkAmount":1.5,"ornamentAmount":0.5,"textMotion":1.2,"blockOpacity":0.7,"riseSpeed":0.6,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":false,"overlayFrame":false,"textOnly":false,"sky":0.4,"collage":1.5,"renderQuality":"full"}",
@@ -452,12 +437,11 @@ exports[`what is read at start-up > from the current shape of every key 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"uploaded-global","backgroundLayout":"half-pane-gradient","backgroundBlurPx":24,"backgroundOverlayOpacity":0.3,"backgroundGrayscale":0,"backgroundSaturation":1.4,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":-12,"backgroundWashColorMode":"custom","backgroundWashCustomColor":"#aabbcc","backgroundDriftEnabled":false,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":false,"showDescription":false,"descriptionVisibility":"hidden","showAudioVisualization":true,"audioStyle":"line","fontScale":1.2,"portraitSource":"custom","portraitOffsetX":-40,"portraitStyle":"rectangular","showPortraitDragHanger":true,"portraitHangerVisibility":"always","mirrorLayout":true,"customDescription":"Late night","render":{"scale":0.5,"antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":0.75,"antialias":"global"},"appear":["write"],"fade":["fingers"],"layouts":["ribbon","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":1.2,"warp":0.6,"mist":0.5,"hold":1.2,"refog":6,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":1.2,"spotX":0.8,"rainHit":2,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":0.75,"antialias":"global"},"palette":"synthwave","tubeGlow":1.6,"pulseIntensity":1.4,"laserSpeed":1.5,"tubeOutline":false,"laserHorizon":false}",
   "nomandBackgroundTuning": "{"imageSource":"uploaded-global","effect":"halftone-dots","ditheringType":"8x8","size":6,"colorSteps":5,"originalColors":false,"inverted":true,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.5,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":-0.5,"lensDistortionDispersion":0.65,"overlayEnabled":false,"overlayOpacity":0.3}",
   "partitaTuning": "{"showGuideLines":false,"useSemanticLayout":false,"staggerMin":40,"staggerMax":150,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.6,"arcAngleDeg":120,"wheelCenterX":0.1,"wheelCenterY":0.4,"tickSnappiness":1.5,"activeScale":1.3,"showGearDecor":"full","showCenterGradient":false,"showCoverOnWatchFace":false,"enableLineGlow":true,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "true",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1.4,"typographyMotion":0.6,"mgDensity":1.8,"showOnlyText":true,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"frame","textureResolution":2,"postProcessEnabled":false,"postProcessGrain":0.3,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":1.5,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":true}",
@@ -474,16 +458,15 @@ exports[`what is read at start-up > from the current shape of every key 1`] = `
 
 exports[`what is read at start-up > from the old shapes still on disks 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.4,"widthRatio":0.5,"motionAmount":1.2,"glowIntensity":0.7,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":false,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":false,"breathingFloatMultiplier":0.5,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"cameraSpeed":1.1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":false,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":false,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true,"render":{"scale":"global","antialias":"global"}}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"hidePrintSymbols":true,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":0.5,"cameraTrackingMode":"smooth","cameraSpeed":1.2,"glowIntensity":1,"heroScale":1,"render":{"scale":"global","antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -496,12 +479,11 @@ exports[`what is read at start-up > from the old shapes still on disks 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"uploaded-global","backgroundLayout":"full-overlay","backgroundBlurPx":30,"backgroundOverlayOpacity":0.5,"backgroundGrayscale":0.2,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":false,"showDescription":false,"descriptionVisibility":"hidden","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.1,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":"","render":{"scale":"global","antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":1.5,"antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.5,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"uploaded-global","effect":"dithering","ditheringType":"2x2","size":4,"colorSteps":3,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":false,"useSemanticLayout":true,"staggerMin":30,"staggerMax":120,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.5,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1.2,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":false,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -518,16 +500,15 @@ exports[`what is read at start-up > from the old shapes still on disks 1`] = `
 
 exports[`what is read at start-up > from values out of range, of the wrong kind, and of no known name 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":0,"waveMotion":2,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":99,"widthRatio":"wide","motionAmount":null,"glowIntensity":-1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":0,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.8,"radiusScale":1.5,"ellipseTiltDeg":0,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":"yes","breathingFloatMultiplier":2,"useLegacyLayout":1,"wordSpacing":0,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":2,"curvature":0,"chromaticAberration":2,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"cameraSpeed":1.85,"motionAmount":0.4,"audioReactivity":0,"geometryVisibility":{"enabled":true,"mode":"corridor","strands":true,"blobs":true,"ribbons":true,"rings":false},"particleDensity":96,"particleScale":1.6,"particleGlowEnabled":true,"particleGlowIntensity":1.5,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":0.1,"soulEnabled":true,"soulIntensity":1.5,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":0.1,"keywordColoringEnabled":true,"render":{"scale":"global","antialias":"global"}}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.6,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"hidePrintSymbols":"x","disableGeometricBackground":true,"backgroundObjectOpacity":1,"textHoldRatio":0,"cameraTrackingMode":"smooth","cameraSpeed":0.55,"glowIntensity":1.8,"heroScale":0.82,"render":{"scale":"global","antialias":"global"}}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":2,"ornamentAmount":0,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0,"collage":2,"renderQuality":"full"}",
@@ -540,12 +521,11 @@ exports[`what is read at start-up > from values out of range, of the wrong kind,
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":60,"backgroundOverlayOpacity":0,"backgroundGrayscale":1,"backgroundSaturation":2,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":-40,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#aabbcc","backgroundDriftEnabled":true,"backgroundDriftStrength":1,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.5,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":"","render":{"scale":"global","antialias":"global"}}",
   "nebbiaTuning": "{"render":{"scale":0.5,"antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":1,"hold":0,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":1,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":2,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":20,"colorSteps":5,"originalColors":false,"inverted":false,"flutedGlassSize":0.1,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":2,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":-1,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":1}",
   "partitaTuning": "{"showGuideLines":0,"useSemanticLayout":"no","staggerMin":0,"staggerMax":180,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.8,"arcAngleDeg":100,"wheelCenterX":-0.3,"wheelCenterY":0.5,"tickSnappiness":0.5,"activeScale":1.6,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":2,"typographyMotion":0,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":0.5,"postProcessEnabled":false,"postProcessGrain":1,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":2,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -571,16 +551,15 @@ exports[`what is read at start-up > prefers the new key where an old one is ther
 
 exports[`what is read at start-up > with nothing stored 1`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"render":{"scale":"global","antialias":"global"},"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true}",
   "disableVisualizerGeometricBackground": "false",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"render":{"scale":"global","antialias":"global"},"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -593,12 +572,11 @@ exports[`what is read at start-up > with nothing stored 1`] = `
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"render":{"scale":"global","antialias":"global"},"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":""}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",
@@ -611,6 +589,61 @@ exports[`what is read at start-up > with nothing stored 1`] = `
   "visualizerMode": ""classic"",
   "visualizerOpacity": "1",
 }
+`;
+
+exports[`what is written > by a change and by a reset of 'alleppey_tuning' 1`] = `
+[
+  {
+    "from": "nothing stored",
+    "patch": "{"rainAmount":1.6}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.6,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  },
+  {
+    "from": "nothing stored",
+    "patch": "{"rainAmount":9,"sky":-1,"bloom":5}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":1.1,"waveMotion":1,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":true,"showHouseboat":true}",
+  },
+  {
+    "from": "nothing stored",
+    "patch": "{"palette":"emerald","backwaterFrame":false,"showHouseboat":false}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"emerald","rainAmount":2,"lanternGlow":1.1,"waveMotion":1,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+  },
+  {
+    "from": "nothing stored",
+    "patch": "{"palette":"invalid","waveMotion":null}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":1.1,"waveMotion":1,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+  },
+  {
+    "from": "nothing stored",
+    "reset": true,
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  },
+  {
+    "from": "the current shape",
+    "patch": "{"rainAmount":1.6}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","rainAmount":1.6,"lanternGlow":1.4,"waveMotion":0.7,"sky":0.5,"textMotion":1.2,"bloom":1.1,"backwaterFrame":false,"showHouseboat":false}",
+  },
+  {
+    "from": "the current shape",
+    "patch": "{"rainAmount":9,"sky":-1,"bloom":5}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","rainAmount":2,"lanternGlow":1.4,"waveMotion":0.7,"sky":0,"textMotion":1.2,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+  },
+  {
+    "from": "the current shape",
+    "patch": "{"palette":"emerald","backwaterFrame":false,"showHouseboat":false}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"emerald","rainAmount":2,"lanternGlow":1.4,"waveMotion":0.7,"sky":0,"textMotion":1.2,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+  },
+  {
+    "from": "the current shape",
+    "patch": "{"palette":"invalid","waveMotion":null}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":1.4,"waveMotion":1,"sky":0,"textMotion":1.2,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+  },
+  {
+    "from": "the current shape",
+    "reset": true,
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  },
+]
 `;
 
 exports[`what is written > by a change and by a reset of 'cadenza_tuning' 1`] = `
@@ -803,61 +836,6 @@ exports[`what is written > by a change and by a reset of 'classic_tuning' 1`] = 
 ]
 `;
 
-exports[`what is written > by a change and by a reset of 'crt_tuning' 1`] = `
-[
-  {
-    "from": "nothing stored",
-    "patch": "{"scanlineIntensity":1.4}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1.4,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"curvature":9,"chromaticAberration":-1,"glitchReactivity":5}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1.4,"curvature":2,"chromaticAberration":0,"glitchReactivity":2,"showBroadcastHud":true}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"palette":"amber","showBroadcastHud":false}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"amber","scanlineIntensity":1.4,"curvature":2,"chromaticAberration":0,"glitchReactivity":2,"showBroadcastHud":false}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"palette":"plasma","scanlineIntensity":null}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":2,"chromaticAberration":0,"glitchReactivity":2,"showBroadcastHud":false}",
-  },
-  {
-    "from": "nothing stored",
-    "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"scanlineIntensity":1.4}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"amber","scanlineIntensity":1.4,"curvature":0.6,"chromaticAberration":1.5,"glitchReactivity":0.5,"showBroadcastHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"curvature":9,"chromaticAberration":-1,"glitchReactivity":5}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"amber","scanlineIntensity":1.4,"curvature":2,"chromaticAberration":0,"glitchReactivity":2,"showBroadcastHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"palette":"amber","showBroadcastHud":false}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"amber","scanlineIntensity":1.4,"curvature":2,"chromaticAberration":0,"glitchReactivity":2,"showBroadcastHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"palette":"plasma","scanlineIntensity":null}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":2,"chromaticAberration":0,"glitchReactivity":2,"showBroadcastHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
-  },
-]
-`;
-
 exports[`what is written > by a change and by a reset of 'diorama_tuning' 1`] = `
 [
   {
@@ -909,61 +887,6 @@ exports[`what is written > by a change and by a reset of 'diorama_tuning' 1`] = 
     "from": "the current shape",
     "reset": true,
     "written": "{"render":{"scale":"global","antialias":"global"},"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true}",
-  },
-]
-`;
-
-exports[`what is written > by a change and by a reset of 'fisheye_tuning' 1`] = `
-[
-  {
-    "from": "nothing stored",
-    "patch": "{"lensStrength":1.4}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.4,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"lensStrength":9,"chromaticSplit":-1,"scanlineDepth":5,"motionBounce":-3}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.6,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":0,"tvFrame":true,"showChannelHud":true}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"palette":"vapor","tvFrame":false,"showChannelHud":false}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"vapor","lensStrength":1.6,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":0,"tvFrame":false,"showChannelHud":false}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"palette":"neon","lensStrength":null}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":0,"tvFrame":false,"showChannelHud":false}",
-  },
-  {
-    "from": "nothing stored",
-    "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"lensStrength":1.4}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"vapor","lensStrength":1.4,"chromaticSplit":1.4,"scanlineDepth":1.2,"motionBounce":1.5,"tvFrame":false,"showChannelHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"lensStrength":9,"chromaticSplit":-1,"scanlineDepth":5,"motionBounce":-3}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"vapor","lensStrength":1.6,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":0,"tvFrame":false,"showChannelHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"palette":"vapor","tvFrame":false,"showChannelHud":false}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"vapor","lensStrength":1.6,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":0,"tvFrame":false,"showChannelHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"palette":"neon","lensStrength":null}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":0,"scanlineDepth":2,"motionBounce":0,"tvFrame":false,"showChannelHud":false}",
-  },
-  {
-    "from": "the current shape",
-    "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   },
 ]
 `;
@@ -1544,61 +1467,6 @@ exports[`what is written > by a change and by a reset of 'nebbia_tuning' 1`] = `
     "from": "the current shape",
     "reset": true,
     "written": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  },
-]
-`;
-
-exports[`what is written > by a change and by a reset of 'neon_tuning' 1`] = `
-[
-  {
-    "from": "nothing stored",
-    "patch": "{"tubeGlow":1.5}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.5,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"tubeGlow":9,"pulseIntensity":-1,"laserSpeed":5}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":2,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":true,"laserHorizon":true}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"palette":"synthwave","tubeOutline":false,"laserHorizon":false}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"synthwave","tubeGlow":2,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":false,"laserHorizon":false}",
-  },
-  {
-    "from": "nothing stored",
-    "patch": "{"palette":"ultraviolet","tubeGlow":null}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":false,"laserHorizon":false}",
-  },
-  {
-    "from": "nothing stored",
-    "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"tubeGlow":1.5}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"synthwave","tubeGlow":1.5,"pulseIntensity":1.4,"laserSpeed":1.5,"tubeOutline":false,"laserHorizon":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"tubeGlow":9,"pulseIntensity":-1,"laserSpeed":5}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"synthwave","tubeGlow":2,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":false,"laserHorizon":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"palette":"synthwave","tubeOutline":false,"laserHorizon":false}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"synthwave","tubeGlow":2,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":false,"laserHorizon":false}",
-  },
-  {
-    "from": "the current shape",
-    "patch": "{"palette":"ultraviolet","tubeGlow":null}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":0,"laserSpeed":2,"tubeOutline":false,"laserHorizon":false}",
-  },
-  {
-    "from": "the current shape",
-    "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   },
 ]
 `;
@@ -2214,16 +2082,15 @@ exports[`what is written > for the chosen style, the chosen background, the opac
 
 exports[`what is written > for the chosen style, the chosen background, the opacities, the two switches of the common background and the web pages 2`] = `
 {
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.4",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
   "claddaghTuning": "{"focusScaleRatio":0.65,"radiusScale":1,"ellipseTiltDeg":45,"showAxisLine":true,"letterSpacingOffset":0,"positionX":0,"positionY":0,"showTranslation":false,"translationScale":1,"translationLetterSpacingOffset":0}",
   "classicTuning": "{"enableWordRotation":true,"breathingFloatMultiplier":1,"useLegacyLayout":false,"wordSpacing":0.7,"avoidOverlap":false}",
-  "crtTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"rgb-broadcast","scanlineIntensity":1,"curvature":1,"chromaticAberration":1,"glitchReactivity":1,"showBroadcastHud":true}",
   "dioramaTuning": "{"render":{"scale":"global","antialias":"global"},"cameraSpeed":1,"motionAmount":1,"audioReactivity":1,"geometryVisibility":{"enabled":true,"mode":"clouds","strands":true,"blobs":true,"ribbons":true,"rings":true},"particleDensity":576,"particleScale":1,"particleGlowEnabled":true,"particleGlowIntensity":0.65,"showParticles":true,"backgroundParticleCircumference":28,"backgroundParticleRadial":2,"glowEnabled":true,"glowIntensity":1,"soulEnabled":true,"soulIntensity":1,"soulActiveEnabled":false,"gradientEnabled":false,"gradientIntensity":1,"keywordColoringEnabled":true}",
   "disableVisualizerGeometricBackground": "true",
   "disableVisualizerVignette": "false",
-  "fisheyeTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"broadcast","lensStrength":1.1,"chromaticSplit":1,"scanlineDepth":0.75,"motionBounce":1.1,"tvFrame":true,"showChannelHud":true}",
   "fumeTuning": "{"render":{"scale":"global","antialias":"global"},"hidePrintSymbols":false,"disableGeometricBackground":true,"backgroundObjectOpacity":0.5,"textHoldRatio":1,"cameraTrackingMode":"smooth","cameraSpeed":1,"glowIntensity":1,"heroScale":1}",
   "glowBlurQuantize": "false",
   "hanabiTuning": "{"render":{"scale":"global","antialias":"global"},"colorMode":"mixed","sparkAmount":1,"ornamentAmount":1,"textMotion":1,"blockOpacity":1,"riseSpeed":1,"spin":1,"ambient":1,"glow":1,"bloom":0.8,"chorusBloom":1.3,"launches":true,"overlayFrame":true,"textOnly":false,"sky":0.85,"collage":1,"renderQuality":"full"}",
@@ -2236,12 +2103,11 @@ exports[`what is written > for the chosen style, the chosen background, the opac
   "monetBackgroundTuning": "{"backgroundSource":"cover-derived","backgroundLayout":"full-overlay","backgroundBlurPx":6,"backgroundOverlayOpacity":0.74,"backgroundGrayscale":0,"backgroundSaturation":1.05,"backgroundWash":0.34,"backgroundHalfPaneOffsetX":0,"backgroundWashColorMode":"theme","backgroundWashCustomColor":"#8fb7ff","backgroundDriftEnabled":true,"backgroundDriftStrength":0.5,"backgroundStreaksEnabled":true}",
   "monetTuning": "{"render":{"scale":"global","antialias":"global"},"keywordColoringEnabled":true,"showDescription":true,"descriptionVisibility":"auto","showAudioVisualization":true,"audioStyle":"bar","fontScale":1.2,"portraitSource":"cover","portraitOffsetX":0,"portraitStyle":"square","showPortraitDragHanger":true,"portraitHangerVisibility":"auto","mirrorLayout":false,"customDescription":""}",
   "nebbiaTuning": "{"render":{"scale":"global","antialias":"global"},"appear":["write","fade"],"fade":["fog"],"layouts":["ribbon","lines2","lines3","cross","pillar","header","badge","columns","orbit"],"behind":"night","glass":"rain","scenery":["spot","buildings","lights","cars","road"],"rain":"slant","credits":true,"jitter":0.6,"warp":0.6,"mist":0.75,"hold":1.2,"refog":4,"strokeWidth":0.09,"writeSpeed":1,"doodle":0.3,"busSpeed":1,"neon":1,"spot":0.5,"spotX":0.8,"rainHit":1,"rainBig":1,"bump":1,"jellies":16,"jellySize":1,"bubbles":0.6,"dew":1,"dewSize":1,"dewGlint":1,"snow":1,"snowSize":1,"snowMelt":1}",
-  "neonTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"cyber","tubeGlow":1.15,"pulseIntensity":1.1,"laserSpeed":1,"tubeOutline":true,"laserHorizon":true}",
   "nomandBackgroundTuning": "{"imageSource":"cover-derived","effect":"dithering","ditheringType":"8x8","size":3,"colorSteps":4,"originalColors":false,"inverted":false,"flutedGlassSize":0.5,"flutedGlassDistortion":0.5,"flutedGlassBlur":0.08,"paperTextureContrast":0.32,"paperTextureRoughness":0.42,"paperTextureFiber":0.3,"halftoneDotsSize":0.5,"halftoneDotsRadius":1.25,"halftoneDotsContrast":0.4,"halftoneDotsOriginalColors":false,"halftoneDotsInverted":false,"lensDistortionSpread":0.45,"lensDistortionBulge":0.3,"lensDistortionDispersion":0.65,"overlayEnabled":true,"overlayOpacity":0.35}",
   "partitaTuning": "{"showGuideLines":true,"useSemanticLayout":true,"staggerMin":20,"staggerMax":100,"avoidOverlap":false}",
   "pendoloTuning": "{"render":{"scale":"global","antialias":"global"},"arcRadius":0.42,"arcAngleDeg":100,"wheelCenterX":0,"wheelCenterY":0.5,"tickSnappiness":2,"activeScale":1.25,"showGearDecor":"subtle","showCenterGradient":true,"showCoverOnWatchFace":false,"enableLineGlow":false,"mirrorLayout":false,"tiltDeg":0,"tiltAxisDeg":0,"parallaxDepth":1,"hubView":false,"hubViewHeight":1.4,"hubViewBack":1.2}",
   "randomVisualizerModePerSong": "false",
-  "randomVisualizerModes": "["cadenza","cappella","claddagh","classic","crt","diorama","fisheye","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","neon","partita","pendolo","sonnet","still","tempera","tilt"]",
+  "randomVisualizerModes": "["alleppey","cadenza","cappella","claddagh","classic","diorama","nebbia","fume","hanabi","kerala","lumiere","machi","metaphor","monet","partita","pendolo","sonnet","still","tempera","tilt"]",
   "smartBeat": "{"mode":"off","effects":{}}",
   "sonnetTuning": "{"render":{"scale":"global","antialias":"global"},"cameraIntensity":1,"typographyMotion":1,"mgDensity":1,"showOnlyText":false,"showGuide":true,"showBackgroundMg":true,"showFixedGeo":true,"showGiantDecorativeText":true,"showBackgroundDecor":true,"enableTransitions":true,"outerFrameMode":"full","textureResolution":1.5,"postProcessEnabled":false,"postProcessGrain":0.2,"postProcessContrast":0,"postProcessRgbShift":0,"postProcessHalftone":0,"postProcessVignette":0.85,"postProcessLensDistortion":0.3,"postProcessLensDispersion":0.6}",
   "soraBackgroundTuning": "{"blank":false}",

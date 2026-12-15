@@ -14,7 +14,7 @@ export interface MobileLyricQuery {
 }
 
 const cleanMeta = (value: string): string => (
-    String(value || '')
+    (value || '')
         .replace(/\s*[[(](official|audio|video|lyric|lyrics|hd|4k|remastered|feat\.?[^\])]+)[\])]/gi, '')
         .replace(/\s+/g, ' ')
         .trim()
@@ -74,7 +74,7 @@ export const fetchMobileLyrics = async (query: MobileLyricQuery): Promise<LyricD
         params.set('duration', String(Math.round(query.durationSec)));
     }
 
-    let record: LrclibRecord | null = null;
+    let record: LrclibRecord | null;
     try {
         const raw = await mobileHttpRequest('GET', `https://lrclib.net/api/get?${params.toString()}`);
         record = JSON.parse(raw) as LrclibRecord;

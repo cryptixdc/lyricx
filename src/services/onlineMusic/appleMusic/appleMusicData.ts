@@ -264,7 +264,7 @@ export function appleMusicSongLikeId(song: SongResult): string | number {
 // Only Apple's explicitly editable library playlists accept additions; favorites use the heart action.
 export function canAddToAppleMusicPlaylist(playlist: ProviderCollection): boolean {
     return playlist.providerId === 'appleMusic' && playlist.type === 'playlist' && playlist.id !== APPLE_MUSIC_LIBRARY_PLAYLIST_ID && playlist.isLiked !== true
-        && playlist.providerData?.resourceType === 'library-playlists' && playlist.providerData?.canEdit === true;
+        && playlist.providerData?.resourceType === 'library-playlists' && playlist.providerData.canEdit === true;
 }
 
 // Keep the shared mutation contract, but expose only additions until deletion is implemented separately.

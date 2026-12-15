@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LYRICXY v1.5.0 — One & Only Kerala Munnar Mist & Neelakurinji Blossom
+   LYRICXY v1.6.0 — One & Only Kerala Munnar Mist & Neelakurinji Blossom
    Tea-hill contour atmosphere, firefly motion & luminous glassmorphism.
    ========================================================================== */
 
@@ -17,8 +17,9 @@
   --line: rgba(110, 231, 183, 0.22);
   --line-cyan: rgba(52, 211, 153, 0.36);
   --scanline: rgba(110, 231, 183, 0.035);
-  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --display: "Space Grotesk", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --editorial: "Cormorant Garamond", "Malayalam", Georgia, serif;
+  --sans: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", "Consolas", "Courier New", monospace;
 }
 
@@ -1565,7 +1566,22 @@ section {
   overflow: hidden;
 }
 
-.studio-stage canvas {
+.studio-stage .stage-gl-layer,
+.stage-layer .stage-gl-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.studio-stage > canvas:not(.stage-gl-layer),
+.stage-layer > canvas:not(.stage-gl-layer) {
+  position: relative;
+  z-index: 2;
+  display: block;
   width: 100%;
   height: 100%;
 }

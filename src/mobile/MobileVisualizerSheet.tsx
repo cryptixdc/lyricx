@@ -28,7 +28,7 @@ import {
 import { resolveVisualizerBackgroundMode } from '../stores/visualizerSettingsPersistence';
 import { useThemeSettingsStore } from '../stores/useThemeSettingsStore';
 import { useVisualizerSettingsStore } from '../stores/useVisualizerSettingsStore';
-import type { Theme, VisualizerBackgroundMode, VisualizerMode } from '../types';
+import type { Theme, VisualizerMode } from '../types';
 
 // src/mobile/MobileVisualizerSheet.tsx
 // Full 20-visualizer picker, animated background selector, and style tuning sheet for mobile Stage.
@@ -234,7 +234,7 @@ export const MobileVisualizerSheet: React.FC<MobileVisualizerSheetProps> = ({
                                             <button
                                                 key={bg.mode}
                                                 type="button"
-                                                onClick={() => handleSetVisualizerBackgroundMode(bg.mode as VisualizerBackgroundMode)}
+                                                onClick={() => handleSetVisualizerBackgroundMode(bg.mode)}
                                                 className={`flex flex-col items-start gap-1.5 p-2.5 rounded-2xl border text-left ${
                                                     selected
                                                         ? 'border-violet-400 bg-violet-500/20 text-white'
@@ -242,10 +242,10 @@ export const MobileVisualizerSheet: React.FC<MobileVisualizerSheetProps> = ({
                                                 }`}
                                             >
                                                 <span className={selected ? 'text-violet-300' : 'text-zinc-400'}>
-                                                    <BackgroundModeGlyph mode={bg.mode as VisualizerBackgroundMode} size={16} />
+                                                    <BackgroundModeGlyph mode={bg.mode} size={16} />
                                                 </span>
                                                 <span className="text-xs font-semibold truncate w-full">
-                                                    {getVisualizerBackgroundModeLabel(bg.mode as VisualizerBackgroundMode, t)}
+                                                    {getVisualizerBackgroundModeLabel(bg.mode, t)}
                                                 </span>
                                             </button>
                                         );
