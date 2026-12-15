@@ -1,4 +1,4 @@
-/* LyricXY v1.4.0 — Hybrid Glassmorphism & Retro Broadcast Controls */
+/* LyricXY v1.6.0 — Kerala Munnar Glassmorphism & Scenic Broadcast Controls */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -120,14 +120,15 @@
 
   $$('[data-hero-mode]').forEach(function (el) {
     el.addEventListener('click', function () {
-      var m = (el.getAttribute('data-hero-mode') || 'kerala').toUpperCase();
-      activateChannel('canvas', 'LIVE ' + m + ' DECK', 'CH-22 // LIVE ' + m);
+      var rawMode = el.getAttribute('data-hero-mode') || 'kerala';
+      var m = rawMode.toUpperCase();
+      activateChannel('canvas', 'LIVE ' + m + ' DECK', 'CH-20 // LIVE ' + m);
     });
   });
   var heroPlay = $('#heroPlayBtn');
   if (heroPlay) {
     heroPlay.addEventListener('click', function () {
-      activateChannel('canvas', 'LIVE 3D LINE-STAR', 'CH-22 // 3D MUNNAR LINE-STAR');
+      activateChannel('canvas', 'LIVE 3D STAGE', 'CH-20 // 3D MUNNAR & ALLEPPEY');
     });
   }
 
@@ -156,24 +157,24 @@
     }, 1200);
   }
 
-  /* OS Auto-Detection for Direct v1.5.0 Release Download */
+  /* OS Auto-Detection for Direct v1.6.0 Release Download */
   var osBtn = $('#heroOsBtn');
   var osLabel = $('#heroOsLabel');
   if (osBtn && osLabel) {
     var ua = (navigator.userAgent || '').toLowerCase();
-    var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.5.0/';
+    var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.6.0/';
     if (ua.indexOf('android') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.5.0-android.apk';
-      osLabel.textContent = 'GET ANDROID v1.5.0 APK';
+      osBtn.href = releaseBase + 'LyricXY-1.6.0-android.apk';
+      osLabel.textContent = 'GET ANDROID v1.6.0 APK';
     } else if (ua.indexOf('mac') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.5.0-arm64.dmg';
-      osLabel.textContent = 'GET macOS v1.5.0 (.DMG)';
+      osBtn.href = releaseBase + 'LyricXY-1.6.0-arm64.dmg';
+      osLabel.textContent = 'GET macOS v1.6.0 (.DMG)';
     } else if (ua.indexOf('linux') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.5.0-linux-x86_64.AppImage';
+      osBtn.href = releaseBase + 'LyricXY-1.6.0-linux-x86_64.AppImage';
       osLabel.textContent = 'GET LINUX AppImage';
     } else {
-      osBtn.href = releaseBase + 'LyricXY-Setup-1.5.0.exe';
-      osLabel.textContent = 'WINDOWS YTM v1.5.0 (.EXE · 153.4 MB)';
+      osBtn.href = releaseBase + 'LyricXY-Setup-1.6.0.exe';
+      osLabel.textContent = 'WINDOWS YTM v1.6.0 (.EXE)';
     }
   }
 

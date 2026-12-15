@@ -1,4 +1,4 @@
-/* LYRICXY v1.5.0 — Hero Embedded 32-Bar Munnar Spectrum + Lazy 2D Background Fallback */
+/* LYRICXY v1.6.0 — Hero Embedded 32-Bar Munnar Spectrum + Lazy 2D Background Fallback */
 (function () {
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var bgCtx = null;

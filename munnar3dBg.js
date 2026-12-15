@@ -1,4 +1,4 @@
-/* LyricXY v1.5.0 — Live Three.js 3D Kerala Munnar, Neelakurinji, God-Rays, Fireflies & Verci Line-Stars (#retroBg) */
+/* LyricXY v1.6.0 — Live Three.js 3D Kerala Munnar, Neelakurinji, God-Rays, Fireflies & Verci Line-Stars (#retroBg) */
 import * as THREE from './vendor/three.module.min.js';
 
 (function () {
@@ -56,10 +56,13 @@ import * as THREE from './vendor/three.module.min.js';
       var a = (p / 5) * Math.PI * 2;
       var lx = Math.cos(a - 0.5) * 0.44, ly = Math.sin(a - 0.5) * 0.44;
       var rx = Math.cos(a + 0.5) * 0.44, ry = Math.sin(a + 0.5) * 0.44;
-      var tx = Math.cos(a) * 0.85, ty = Math.sin(a) * 0.85;
+      var tx = Math.cos(a) * 0.88, ty = Math.sin(a) * 0.88;
       tri(0, 0, -0.26, 0.25, 0.12, 0.62, lx, ly, 0.14, 0.56, 0.4, 0.96, rx, ry, 0.14, 0.56, 0.4, 0.96);
-      tri(lx, ly, 0.14, 0.6, 0.46, 0.98, tx, ty, 0.32, 0.9, 0.84, 1.0, rx, ry, 0.14, 0.6, 0.46, 0.98);
+      tri(lx, ly, 0.14, 0.6, 0.46, 0.98, tx, ty, 0.32, 0.92, 0.86, 1.0, rx, ry, 0.14, 0.6, 0.46, 0.98);
       tri(0, 0, -0.34, 0.08, 0.42, 0.26, rx * 0.46, ry * 0.46, -0.02, 0.18, 0.68, 0.4, lx * 0.46, ly * 0.46, -0.02, 0.18, 0.68, 0.4);
+      var sa = a + 0.2;
+      var ax = Math.cos(sa) * 0.22, ay = Math.sin(sa) * 0.22;
+      tri(Math.cos(sa) * 0.04, Math.sin(sa) * 0.04, -0.04, 0.98, 0.82, 0.34, ax - Math.sin(sa) * 0.04, ay + Math.cos(sa) * 0.04, 0.28, 1.0, 0.96, 0.72, ax + Math.sin(sa) * 0.04, ay - Math.cos(sa) * 0.04, 0.28, 1.0, 0.96, 0.72);
     }
     var g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -164,8 +167,8 @@ import * as THREE from './vendor/three.module.min.js';
     ridges.push({ meshMat: rm, lineMat: cm });
   }
 
-  /* 4. 52 Swirling 3D Neelakurinji Blossoms */
-  var KCOUNT = 52;
+  /* 4. 84 Swirling 3D Neelakurinji Blossoms */
+  var KCOUNT = 84;
   var kGeom = createKurinjiGeom();
   var kMat = new THREE.MeshStandardMaterial({
     vertexColors: true, roughness: 0.3, emissive: 0x7c3aed, emissiveIntensity: 0.42, side: THREE.DoubleSide
@@ -185,7 +188,7 @@ import * as THREE from './vendor/three.module.min.js';
     });
   }
 
-  /* 5. Volumetric Diagonal God-Rays */
+  /* 5. Volumetric Diagonal God-Rays + Drifting Light Fog Billows */
   var rayTex = makeGlowTex('rgba(253,230,138,0.34)', 'rgba(110,231,183,0.14)');
   var rayGeom = new THREE.PlaneGeometry(14, 46);
   for (var bi = 0; bi < 4; bi++) {
@@ -196,9 +199,20 @@ import * as THREE from './vendor/three.module.min.js';
     bMesh.scale.set(0.65, 1.4, 1);
     scene.add(bMesh);
   }
+  var fogTex = makeGlowTex('rgba(209,250,229,0.28)', 'rgba(196,181,253,0.08)');
+  var fogGeom = new THREE.PlaneGeometry(46, 13);
+  var fogSheets = [];
+  for (var fg = 0; fg < 6; fg++) {
+    var fgMat = new THREE.MeshBasicMaterial({ map: fogTex, transparent: true, opacity: fg > 3 ? 0.14 : 0.24, depthWrite: false, fog: false });
+    var fgMesh = new THREE.Mesh(fogGeom, fgMat);
+    var fgx = -20 + fg * 8.5, fgy = -3.8 + (fg % 3) * 2.1, fgz = -28 + fg * 6.2;
+    fgMesh.position.set(fgx, fgy, fgz);
+    scene.add(fgMesh);
+    fogSheets.push({ mesh: fgMesh, bx: fgx, by: fgy, sp: (fg % 2 === 0 ? 1 : -1) * (0.28 + (fg % 3) * 0.12), ph: fg * 1.1 });
+  }
 
-  /* 6. 160 Physics Fireflies & Sky Shooting Line-Stars + Verci Constellation */
-  var FCOUNT = 160;
+  /* 6. 210 Physics Fireflies & Sky Shooting Line-Stars + Verci Constellation */
+  var FCOUNT = 210;
   var fPos = new Float32Array(FCOUNT * 3);
   var fCol = new Float32Array(FCOUNT * 3);
   var fData = [];
@@ -311,6 +325,13 @@ import * as THREE from './vendor/three.module.min.js';
       camera.position.x += (ptrX * 2.4 + Math.sin(t * 0.25) * 1.4 - camera.position.x) * 0.04;
       camera.position.y += (-ptrY * 1.2 + 2.2 - scrollFrac * 1.6 - camera.position.y) * 0.04;
       camera.lookAt(camera.position.x * 0.25, 0.5 - scrollFrac * 0.8, -12);
+
+      for (var fgIdx = 0; fgIdx < fogSheets.length; fgIdx++) {
+        var fgs = fogSheets[fgIdx];
+        var fSpan = 54;
+        fgs.mesh.position.x = ((((fgs.bx + t * fgs.sp) % fSpan) + fSpan) % fSpan) - fSpan * 0.5;
+        fgs.mesh.position.y = fgs.by + Math.sin(t * 0.38 + fgs.ph) * 0.65;
+      }
 
       // Update swirling 3D Neelakurinji flowers
       for (var i = 0; i < KCOUNT; i++) {

@@ -63,7 +63,6 @@
 | 32+ | `src/components/visualizer/colorMix.ts` |
 | 32+ | `src/components/visualizer/hanabi/types.ts` |
 | 32+ | `src/components/visualizer/machi/engine/materials.ts` |
-| 32+ | `src/components/visualizer/panelRows.tsx` |
 | 32+ | `src/components/visualizer/registry.tsx` |
 | 32+ | `src/components/visualizer/tuningDefinition.ts` |
 | 32+ | `src/components/visualizer/tuningRegistry.ts` |
@@ -273,6 +272,7 @@
 
 ### `src/components/visualizer/registry.tsx`
 
+- `src/components/visualizer/alleppey/entry.tsx`
 - `src/components/visualizer/cadenza/entry.tsx`
 - `src/components/visualizer/cappella/entry.tsx`
 - `src/components/visualizer/claddagh/entry.tsx`
@@ -298,6 +298,7 @@
 
 ### `src/components/visualizer/tuningRegistry.ts`
 
+- `src/components/visualizer/alleppey/tuning.ts`
 - `src/components/visualizer/backgrounds/latent/tuning.ts`
 - `src/components/visualizer/backgrounds/monet/tuning.ts`
 - `src/components/visualizer/backgrounds/nomand/tuning.ts`
@@ -333,6 +334,7 @@
 
 ### `test/unit/visualizer/tuningBundleTransport.test.ts`
 
+- `src/components/visualizer/alleppey/tuning.ts`
 - `src/components/visualizer/cadenza/tuning.ts`
 - `src/components/visualizer/cappella/tuning.ts`
 - `src/components/visualizer/claddagh/tuning.ts`
