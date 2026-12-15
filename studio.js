@@ -768,7 +768,7 @@
     var aodOrbitStatus = $('#aodOrbitStatus');
     var aodLyric = $('#aodSimLyric');
     var aodLines = [
-      'Every syllable locks on the transient beat',
+      'Silver mist drifts across Munnar hills',
       'Pure #000000 OLED canvas (<10% pixel duty)',
       'Lissajous anti-burn-in pixel orbit active',
       'Proximity pocket shield saves battery'
