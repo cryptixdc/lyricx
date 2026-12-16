@@ -9,7 +9,7 @@ on:
       tag:
         description: 'Release tag for the Visualizer edition'
         required: true
-        default: 'v1.6.0-visualizer'
+        default: 'v1.6.1-visualizer'
         type: string
 
 permissions:
@@ -60,7 +60,7 @@ jobs:
 
           <br>
 
-          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-kerala-preview.png" width="90%" alt="LyricXY Kerala Munnar Live Preview">
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-alleppey-preview.png" width="90%" alt="LyricXY Alappuzha Backwaters Live Preview">
 
           </div>
 

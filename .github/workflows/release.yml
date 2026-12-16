@@ -75,11 +75,11 @@ jobs:
             cat <<EOF > release-notes.md
           <div align="center">
 
-          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-kerala-preview.png" width="100%" alt="LyricXY ${TAG} — Kerala Munnar 3D Update">
+          <img src="https://raw.githubusercontent.com/cryptixdc/lyricx/master/.github/assets/release-alleppey-preview.png" width="100%" alt="LyricXY ${TAG} — Alappuzha Backwaters Cinema-Grade 3D Update">
 
           <br>
 
-          > **Three.js 3D Kerala Munnar misty tea hills, Alleppey Backwaters real-time reflection lagoon &amp; floating oil-lanterns, sculpted 5-petal Neelakurinji blooms, fireflies &amp; Verci-style 3D Line-Stars—alongside Hanabi &amp; Sonnet.** All **20 synchronized visualizers** across Windows YTM, Visualizer Companion, macOS, Linux &amp; Android OLED AOD. Developed by **Aman &amp; Aaron**.
+          > **Cinema-grade Three.js 3D Alappuzha Backwaters (`Golden Hour`, `Monsoon Dusk`, `Lantern Night`, `Dawn Mist`) with clipped planar water reflections, multi-part Kettuvallam &amp; Vallam canoes, riverside Kerala cottages &amp; feathered coconut palms — alongside Kerala Munnar 3D, Hanabi &amp; Sonnet.** All **20 synchronized visualizers** across Windows YTM, Visualizer Companion, macOS, Linux &amp; Android OLED AOD. Developed by **Aman &amp; Aaron**.
 
           </div>
 
@@ -91,7 +91,7 @@ jobs:
           - **Linux:** \`LyricXY-${VERSION}-linux-x86_64.AppImage\` / \`LyricXY-${VERSION}-linux-amd64.deb\`
           - **Android APKs:** \`LyricXY-${VERSION}-android.apk\` &amp; \`LyricXY-VIS-${VERSION}-android.apk\`
           EOF
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG} — Kerala Munnar & Alleppey 3D Update" --notes-file release-notes.md
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG} — Alappuzha Backwaters 3D Update" --notes-file release-notes.md
           fi
           for file in release/LyricXY* release/latest*.yml; do
             [ -f "$file" ] && gh release upload "${TAG}" "$file" --repo cryptixdc/lyricx --clobber

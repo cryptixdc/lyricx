@@ -6,7 +6,7 @@ on:
       tag:
         description: 'Release tag to upload APK into'
         required: false
-        default: 'v1.6.0'
+        default: 'v1.6.1'
         type: string
   push:
     tags:
@@ -61,7 +61,7 @@ jobs:
           elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v1.6.0"
+            TAG="v1.6.1"
           fi
           VERSION="${TAG#v}"
           VERSION="${VERSION%-visualizer}"
@@ -71,6 +71,6 @@ jobs:
           cp android/app/build/outputs/apk/ytm/debug/app-ytm-debug.apk "${APK_MAIN}"
           cp android/app/build/outputs/apk/visualizer/debug/app-visualizer-debug.apk "${APK_VIS}"
           if ! gh release view "${TAG}" --repo cryptixdc/lyricx >/dev/null 2>&1; then
-            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG}" --notes "LyricXY ${TAG} Munnar & Alleppey Backwaters 3D Update (20 Visualizers incl. Kerala Munnar, Alleppey Backwaters, Hanabi & Sonnet, Media3 ExoPlayer & OLED AOD)."
+            gh release create "${TAG}" --repo cryptixdc/lyricx --title "LyricXY ${TAG} — Alappuzha Backwaters 3D Update" --notes "LyricXY ${TAG} Cinema-Grade Alappuzha Backwaters 3D Update (4 atmospheric presets, clipped planar water reflections, Kettuvallam & Vallam vessels, Kerala riverside cottages, Malayalam/CJK grapheme safety, 20 Visualizers & OLED AOD)."
           fi
           gh release upload "${TAG}" "${APK_MAIN}" "${APK_VIS}" --repo cryptixdc/lyricx --clobber
