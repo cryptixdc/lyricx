@@ -1,4 +1,4 @@
-/* LyricXY v1.6.0 — Kerala Munnar Glassmorphism & Scenic Broadcast Controls */
+/* LyricXY v1.6.1 — Kerala Munnar Glassmorphism & Scenic Broadcast Controls */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -157,24 +157,24 @@
     }, 1200);
   }
 
-  /* OS Auto-Detection for Direct v1.6.0 Release Download */
+  /* OS Auto-Detection for Direct v1.6.1 Release Download */
   var osBtn = $('#heroOsBtn');
   var osLabel = $('#heroOsLabel');
   if (osBtn && osLabel) {
     var ua = (navigator.userAgent || '').toLowerCase();
-    var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.6.0/';
+    var releaseBase = 'https://github.com/cryptixdc/lyricx/releases/download/v1.6.1/';
     if (ua.indexOf('android') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.6.0-android.apk';
-      osLabel.textContent = 'GET ANDROID v1.6.0 APK';
+      osBtn.href = releaseBase + 'LyricXY-1.6.1-android.apk';
+      osLabel.textContent = 'GET ANDROID v1.6.1 APK';
     } else if (ua.indexOf('mac') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.6.0-arm64.dmg';
-      osLabel.textContent = 'GET macOS v1.6.0 (.DMG)';
+      osBtn.href = releaseBase + 'LyricXY-1.6.1-arm64.dmg';
+      osLabel.textContent = 'GET macOS v1.6.1 (.DMG)';
     } else if (ua.indexOf('linux') !== -1) {
-      osBtn.href = releaseBase + 'LyricXY-1.6.0-linux-x86_64.AppImage';
+      osBtn.href = releaseBase + 'LyricXY-1.6.1-linux-x86_64.AppImage';
       osLabel.textContent = 'GET LINUX AppImage';
     } else {
-      osBtn.href = releaseBase + 'LyricXY-Setup-1.6.0.exe';
-      osLabel.textContent = 'WINDOWS YTM v1.6.0 (.EXE)';
+      osBtn.href = releaseBase + 'LyricXY-Setup-1.6.1.exe';
+      osLabel.textContent = 'WINDOWS YTM v1.6.1 (.EXE)';
     }
   }
 
