@@ -61,6 +61,7 @@ export const BEAT_EFFECT_IDS = {
     nebbiaDrizzleRide: 'nebbia.drizzleRide',
     nebbiaAquaBeat: 'nebbia.aquaBeat',
     metaphorAnnihilation: 'metaphor.annihilation',
+    alleppeyWaterRipple: 'alleppey.waterRipple',
 } as const;
 
 /**

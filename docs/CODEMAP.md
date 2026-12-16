@@ -77,6 +77,7 @@
 | 32+ | `src/library/suites/bravais/bravaisLayer.ts` |
 | 32+ | `src/mods/types.ts` |
 | 32+ | `src/services/baseThemes.ts` |
+| 32+ | `src/services/beatFx/beatEffects.ts` |
 | 32+ | `src/services/onlineMusic/failure/onlineFailureCase.ts` |
 | 32+ | `src/services/onlineMusic/providerRegistry.ts` |
 | 32+ | `src/services/onlineMusic/songMetadata.ts` |
@@ -277,9 +278,7 @@
 - `src/components/visualizer/cappella/entry.tsx`
 - `src/components/visualizer/claddagh/entry.tsx`
 - `src/components/visualizer/classic/entry.tsx`
-- `src/components/visualizer/crt/entry.tsx`
 - `src/components/visualizer/diorama/entry.tsx`
-- `src/components/visualizer/fisheye/entry.tsx`
 - `src/components/visualizer/fume/entry.tsx`
 - `src/components/visualizer/hanabi/entry.tsx`
 - `src/components/visualizer/kerala/entry.tsx`
@@ -288,7 +287,6 @@
 - `src/components/visualizer/metaphor/entry.tsx`
 - `src/components/visualizer/monet/entry.tsx`
 - `src/components/visualizer/nebbia/entry.tsx`
-- `src/components/visualizer/neon/entry.tsx`
 - `src/components/visualizer/partita/entry.tsx`
 - `src/components/visualizer/pendolo/entry.tsx`
 - `src/components/visualizer/sonnet/entry.tsx`
@@ -308,9 +306,7 @@
 - `src/components/visualizer/cappella/tuning.ts`
 - `src/components/visualizer/claddagh/tuning.ts`
 - `src/components/visualizer/classic/tuning.ts`
-- `src/components/visualizer/crt/tuning.ts`
 - `src/components/visualizer/diorama/tuning.ts`
-- `src/components/visualizer/fisheye/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
 - `src/components/visualizer/kerala/tuning.ts`
@@ -319,7 +315,6 @@
 - `src/components/visualizer/metaphor/tuning.ts`
 - `src/components/visualizer/monet/tuning.ts`
 - `src/components/visualizer/nebbia/tuning.ts`
-- `src/components/visualizer/neon/tuning.ts`
 - `src/components/visualizer/partita/tuning.ts`
 - `src/components/visualizer/pendolo/tuning.ts`
 - `src/components/visualizer/sonnet/tuning.ts`
@@ -339,9 +334,7 @@
 - `src/components/visualizer/cappella/tuning.ts`
 - `src/components/visualizer/claddagh/tuning.ts`
 - `src/components/visualizer/classic/tuning.ts`
-- `src/components/visualizer/crt/tuning.ts`
 - `src/components/visualizer/diorama/tuning.ts`
-- `src/components/visualizer/fisheye/tuning.ts`
 - `src/components/visualizer/fume/tuning.ts`
 - `src/components/visualizer/hanabi/tuning.ts`
 - `src/components/visualizer/kerala/tuning.ts`
@@ -350,7 +343,6 @@
 - `src/components/visualizer/metaphor/tuning.ts`
 - `src/components/visualizer/monet/tuning.ts`
 - `src/components/visualizer/nebbia/tuning.ts`
-- `src/components/visualizer/neon/tuning.ts`
 - `src/components/visualizer/partita/tuning.ts`
 - `src/components/visualizer/pendolo/tuning.ts`
 - `src/components/visualizer/sonnet/tuning.ts`

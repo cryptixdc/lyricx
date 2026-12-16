@@ -4,17 +4,29 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { beatImpact, downbeatImpact } from '../../../stores/motionSignals';
 import type { AudioBands, Line, LyricRenderScale, Theme } from '../../../types';
 import { resolveThemeFontStack } from '../../../utils/fontStacks';
 import { resolveLyricPixelRatio } from '../../../utils/lyricRenderQuality';
+import type { KeralaPreparedLine } from '../kerala/keralaSceneModel';
+import { createKeralaRng } from '../kerala/keralaSceneModel';
 import { stepSpring, type SpringValue } from '../kerala/keralaPhysics';
-import { normalizeKeralaAudio, type KeralaPreparedLine } from '../kerala/keralaSceneModel';
 import { createFireflyGlowTexture } from '../kerala/keralaThreeGeometry';
 import {
+    buildBananaPlantGeometry,
     buildCoconutPalmGroup,
+    buildDetailedKettuvallamGroup,
+    buildKeralaHouseGroup,
     buildKettuvallamGeometry,
     buildLanternBowlGeometry,
+    buildMangroveBushGeometry,
+    buildShoreBankGeometry,
+    buildShoreReedGeometry,
+    buildVallamCanoeGroup,
+    createBackwaterSkyMaterial,
     createBackwaterWaterMaterial,
+    evaluateChannelCenterX,
+    evaluateChannelHalfWidth,
 } from './alleppeyGeometry';
 import { resolveAlleppeyColors, type AlleppeyResolvedColors } from './alleppeyPalette';
 import {
@@ -23,7 +35,7 @@ import {
     createFloatingLanterns,
     createRainSwarm,
     createRipplePool,
-    MAX_WATER_RIPPLES,
+    evaluateLagoonWaveY,
     spawnWaterRipple,
     stepBackwaterSimulation,
     type BackwaterFireflyBody,
@@ -37,13 +49,61 @@ import {
     updateAlleppeyLanternRigFrame,
     type AlleppeyLanternRig,
 } from './alleppeyWord3DBuilder';
-import type { AlleppeyTuning } from './types';
+import { normalizeAlleppeyTuning } from './tuning';
+import type { AlleppeyQuality, AlleppeyTuning } from './types';
 
 // src/components/visualizer/alleppey/createAlleppeyThreeRuntime.ts
-// Three.js WebGL + EffectComposer + planar Water Reflection Alleppey Backwaters runtime:
-// rippling dark-emerald lagoon with real-time reflections, monsoon-swaying coconut palms,
-// drifting Kettuvallam houseboat silhouette, floating oil lanterns, bass rain ripples, fireflies,
-// and lantern-gliding lyrics casting golden droplet shockwaves on the water.
+// Cinema-grade Alappuzha Backwaters Three.js runtime: GLSL sky scattering + clouds, planar clipped
+// water reflections with adaptive cadence & lyric shimmer, instanced Kerala shoreline ecology,
+// detailed Kettuvallam & Vallam vessels, riverside homesteads, hysteresis quality scaling, and zero-churn RAF loop.
+
+export type QualityTier = 0 | 1 | 2; // 0 = low, 1 = medium, 2 = high
+
+export interface QualityHysteresisState {
+    tier: QualityTier;
+    avgFrameMs: number;
+    cooldownSec: number;
+}
+
+/** Pure FPS hysteresis stepper preventing quality oscillation between tiers. */
+export const stepQualityHysteresis = (
+    state: QualityHysteresisState,
+    mode: AlleppeyQuality,
+    frameMs: number,
+    dt: number,
+): QualityTier => {
+    if (mode === 'low') {
+        state.tier = 0;
+        state.cooldownSec = 0;
+        return 0;
+    }
+    if (mode === 'medium') {
+        state.tier = 1;
+        state.cooldownSec = 0;
+        return 1;
+    }
+    if (mode === 'high') {
+        state.tier = 2;
+        state.cooldownSec = 0;
+        return 2;
+    }
+
+    const alpha = 1 - Math.exp(-3.2 * Math.max(0.001, dt));
+    state.avgFrameMs += (Math.min(120, Math.max(4, frameMs)) - state.avgFrameMs) * alpha;
+    if (state.cooldownSec > 0) {
+        state.cooldownSec = Math.max(0, state.cooldownSec - dt);
+        return state.tier;
+    }
+
+    if (state.avgFrameMs > 28 && state.tier > 0) {
+        state.tier = (state.tier - 1) as QualityTier;
+        state.cooldownSec = 2.0;
+    } else if (state.avgFrameMs < 18.5 && state.tier < 2) {
+        state.tier = (state.tier + 1) as QualityTier;
+        state.cooldownSec = 4.0;
+    }
+    return state.tier;
+};
 
 export interface AlleppeySongContext {
     seed: string;
@@ -53,7 +113,8 @@ export interface AlleppeySongContext {
 
 export interface AlleppeyLyricsFrame {
     activeLine: KeralaPreparedLine | null;
-    nextLine: KeralaPreparedLine | null;
+    completedLine: KeralaPreparedLine | null;
+    upcomingText: string;
     lyricsFontScale: number;
     waitingLabel: string;
     songTitle: string;
@@ -69,12 +130,12 @@ export interface AlleppeyRuntimeOptions {
     audioBands: AudioBands;
     lyrics: AlleppeyLyricsFrame;
     isDaylight: boolean;
-    staticMode: boolean;
-    reducedMotion: boolean;
     showText: boolean;
     seeThrough: boolean;
-    isPreviewMode: boolean;
+    staticMode: boolean;
+    reducedMotion: boolean;
     paused: boolean;
+    isPreviewMode: boolean;
     renderScale: LyricRenderScale;
     antialias: boolean;
     signal?: AbortSignal;
@@ -82,408 +143,681 @@ export interface AlleppeyRuntimeOptions {
     onContextRestored?: () => void;
 }
 
-interface PalmSpec {
+interface PalmActor {
     group: THREE.Group;
     crown: THREE.Group | null;
     baseRotZ: number;
     phase: number;
 }
 
-const MAX_RAIN = 150;
-const MAX_LANTERNS = 26;
-const MAX_FIREFLIES = 180;
-const clamp01 = (v: number): number => (v <= 0 ? 0 : v >= 1 ? 1 : v);
+interface SecondaryVessel {
+    group: THREE.Object3D;
+    baseZ: number;
+    baseX: number;
+    speed: number;
+    phase: number;
+    isVallam: boolean;
+}
 
-const resolveBaseRes = (dpr: number): number => {
-    const safe = Number.isFinite(dpr) && dpr > 0 ? dpr : 1;
-    const isNarrow = typeof window !== 'undefined' && window.innerWidth <= 900;
-    return Math.min(isNarrow ? 1.5 : 2, safe);
+const MAX_RAIN = 150;
+const MAX_LANTERNS = 24;
+const MAX_FIREFLIES = 160;
+const MAX_BANANAS = 28;
+const MAX_MANGROVES = 44;
+const MAX_REEDS = 84;
+
+const clamp01 = (v: number): number => (v <= 0 ? 0 : v >= 1 ? 1 : v);
+const expSmooth = (cur: number, target: number, rate: number, dt: number): number => (
+    cur + (target - cur) * (1 - Math.exp(-rate * Math.max(0.001, dt)))
+);
+
+const resolveDeviceDprCap = (): number => {
+    if (typeof window === 'undefined') return 1.5;
+    const isNarrowViewport = window.innerWidth <= 900
+        || (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
+    const ceiling = isNarrowViewport ? 1.5 : 2.0;
+    return Math.min(window.devicePixelRatio || 1, ceiling);
 };
 
-const paintSkyTexture = (colors: AlleppeyResolvedColors): THREE.CanvasTexture => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 4;
-    canvas.height = 512;
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-        const g = ctx.createLinearGradient(0, 0, 0, canvas.height);
-        g.addColorStop(0, colors.skyTop);
-        g.addColorStop(0.55, colors.skyMid);
-        g.addColorStop(1, colors.skyHorizon);
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 4, 512);
-    }
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
+const collectMeshesGeometry = (root: THREE.Object3D, sink: Array<{ dispose: () => void }>) => {
+    root.traverse(obj => {
+        if (obj instanceof THREE.Mesh && obj.geometry instanceof THREE.BufferGeometry) {
+            sink.push(obj.geometry);
+        }
+    });
+};
+
+const readUniformValue = (mat: THREE.ShaderMaterial, key: string): unknown => (
+    Object.prototype.hasOwnProperty.call(mat.uniforms, key) ? mat.uniforms[key].value : undefined
+);
+
+const setColorUniform = (mat: THREE.ShaderMaterial, key: string, hex: number) => {
+    const val = readUniformValue(mat, key);
+    if (val instanceof THREE.Color) val.setHex(hex);
+};
+
+const setColorCssUniform = (mat: THREE.ShaderMaterial, key: string, css: string) => {
+    const val = readUniformValue(mat, key);
+    if (val instanceof THREE.Color) val.set(css);
+};
+
+const setVec3Uniform = (mat: THREE.ShaderMaterial, key: string, v: THREE.Vector3) => {
+    const val = readUniformValue(mat, key);
+    if (val instanceof THREE.Vector3) val.copy(v);
+};
+
+const alleppeyTuningEqual = (a: AlleppeyTuning, b: AlleppeyTuning): boolean => (
+    a.palette === b.palette
+    && a.reflectionIntensity === b.reflectionIntensity
+    && a.waterCalmness === b.waterCalmness
+    && a.showLyricReflection === b.showLyricReflection
+    && a.lanternGlow === b.lanternGlow
+    && a.cameraDrift === b.cameraDrift
+    && a.quality === b.quality
+    && a.rainAmount === b.rainAmount
+    && a.sky === b.sky
+    && a.textMotion === b.textMotion
+    && a.bloom === b.bloom
+    && a.backwaterFrame === b.backwaterFrame
+    && a.showHouseboat === b.showHouseboat
+    && a.render.scale === b.render.scale
+    && a.render.antialias === b.render.antialias
+);
+
+const TIER_REFLECT_SCALE: Record<QualityTier, number> = {
+    0: 0.32,
+    1: 0.46,
+    2: 0.62,
+};
+
+const TIER_REFLECT_CADENCE: Record<QualityTier, number> = {
+    0: 3,
+    1: 2,
+    2: 1,
 };
 
 export class AlleppeyThreeRuntime {
-    private destroyed = false;
-    private contextLost = false;
-    private resizeObserver: ResizeObserver | null = null;
-    private rafId = 0;
-    private lastPerfMs = 0;
-    private width = 0;
-    private height = 0;
-    private renderRes = 1;
-    private colors: AlleppeyResolvedColors;
-    private paletteDirty = true;
-    private byteScaleAudio = false;
-    private elapsedSec = 0;
-    private prevBass = 0;
-    private lastRippleTriggerAt = -10;
-
+    private options: AlleppeyRuntimeOptions;
     private renderer: THREE.WebGLRenderer | null = null;
-    private composer: EffectComposer | null = null;
-    private renderPass: RenderPass | null = null;
-    private bloomPass: UnrealBloomPass | null = null;
-    private outputPass: OutputPass | null = null;
-    private reflectTarget: THREE.WebGLRenderTarget | null = null;
     private scene: THREE.Scene | null = null;
     private camera: THREE.PerspectiveCamera | null = null;
     private mirrorCamera: THREE.PerspectiveCamera | null = null;
-    private fog: THREE.FogExp2 | null = null;
+    private reflectTarget: THREE.WebGLRenderTarget | null = null;
+    private composer: EffectComposer | null = null;
+    private bloomPass: UnrealBloomPass | null = null;
+    private outputPass: OutputPass | null = null;
 
     private skyMesh: THREE.Mesh | null = null;
-    private skyMat: THREE.MeshBasicMaterial | null = null;
-    private skyTex: THREE.CanvasTexture | null = null;
-    private skyKey = '';
-
+    private skyMat: THREE.ShaderMaterial | null = null;
     private waterMesh: THREE.Mesh | null = null;
     private waterMat: THREE.ShaderMaterial | null = null;
+    private waterClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -BACKWATER_SURFACE_Y + 0.02);
 
-    private silhouetteMat: THREE.MeshStandardMaterial | null = null;
-    private palms: PalmSpec[] = [];
+    private ambientLight: THREE.AmbientLight | null = null;
+    private hemiLight: THREE.HemisphereLight | null = null;
+    private sunLight: THREE.DirectionalLight | null = null;
+    private boatLight: THREE.PointLight | null = null;
+
+    private bankMat: THREE.MeshStandardMaterial | null = null;
+    private palmMat: THREE.MeshStandardMaterial | null = null;
+    private foliageMat: THREE.MeshStandardMaterial | null = null;
+    private foliageHighlightMat: THREE.MeshStandardMaterial | null = null;
+    private houseWallMat: THREE.MeshStandardMaterial | null = null;
+    private houseRoofMat: THREE.MeshStandardMaterial | null = null;
+    private houseWoodMat: THREE.MeshStandardMaterial | null = null;
+    private houseWindowMat: THREE.MeshStandardMaterial | null = null;
+
+    private boatHullMat: THREE.MeshStandardMaterial | null = null;
+    private boatThatchMat: THREE.MeshStandardMaterial | null = null;
+    private boatTrimMat: THREE.MeshStandardMaterial | null = null;
+    private cabinGlowMat: THREE.MeshStandardMaterial | null = null;
+    private lampCoreMat: THREE.MeshBasicMaterial | null = null;
+
+    private palms: PalmActor[] = [];
     private houseboatGroup: THREE.Group | null = null;
-    private houseboatState: HouseboatState = {
-        x: -14,
-        z: -24,
-        speed: 0.72,
-        bobPhase: 0.8,
-        pitch: 0,
-        roll: 0,
-        y: BACKWATER_SURFACE_Y + 0.12,
-    };
+    private houseboatState: HouseboatState = { x: 5.6, z: -13.5, speed: 0.36, bobPhase: 0.6, pitch: 0, roll: 0, y: BACKWATER_SURFACE_Y + 0.1 };
+    private secondaryVessels: SecondaryVessel[] = [];
 
-    private lanternBowlInst: THREE.InstancedMesh | null = null;
-    private lanternBowlMat: THREE.MeshStandardMaterial | null = null;
-    private lanternFlameSprites: THREE.Sprite[] = [];
-    private lanternFlameMat: THREE.SpriteMaterial | null = null;
+    private lanternMeshes: THREE.Group[] = [];
+    private lanternOrbMat: THREE.MeshBasicMaterial | null = null;
+    private lanternSwarm: FloatingLanternBody[] = [];
 
-    private fireflyTexture: THREE.CanvasTexture | null = null;
-    private rainPositions = new Float32Array(MAX_RAIN * 6);
+    private rainLines: THREE.LineSegments | null = null;
     private rainGeom: THREE.BufferGeometry | null = null;
     private rainMat: THREE.LineBasicMaterial | null = null;
-    private rainLines: THREE.LineSegments | null = null;
+    private rainPositions = new Float32Array(MAX_RAIN * 2 * 3);
+    private rainSwarm: RaindropBody[] = [];
+    private ripplePool: WaterRippleWave[] = [];
 
-    private fireflyPositions = new Float32Array(MAX_FIREFLIES * 3);
-    private fireflyColors = new Float32Array(MAX_FIREFLIES * 3);
+    private fireflyPoints: THREE.Points | null = null;
     private fireflyGeom: THREE.BufferGeometry | null = null;
     private fireflyMat: THREE.PointsMaterial | null = null;
-    private fireflyPoints: THREE.Points | null = null;
+    private fireflyPositions = new Float32Array(MAX_FIREFLIES * 3);
+    private fireflyColors = new Float32Array(MAX_FIREFLIES * 3);
+    private fireflySwarm: BackwaterFireflyBody[] = [];
 
-    private rainSwarm: RaindropBody[];
-    private ripplePool: WaterRippleWave[] = createRipplePool();
-    private lanternSwarm: FloatingLanternBody[];
-    private fireflySwarm: BackwaterFireflyBody[];
-
-    private measureCanvas: HTMLCanvasElement | null = null;
-    private measureCtx: CanvasRenderingContext2D | null = null;
     private lyricGroup: THREE.Group | null = null;
-    private rig: AlleppeyLanternRig | null = null;
-    private rigStamp = '';
-
+    private waitPlane: THREE.Mesh | null = null;
     private waitCanvas: HTMLCanvasElement | null = null;
     private waitCtx: CanvasRenderingContext2D | null = null;
     private waitTex: THREE.CanvasTexture | null = null;
-    private waitPlane: THREE.Mesh | null = null;
+    private measureCanvas: HTMLCanvasElement | null = null;
+    private measureCtx: CanvasRenderingContext2D | null = null;
+    private rig: AlleppeyLanternRig | null = null;
+    private rigStamp = '';
     private waitKey = '';
 
     private hudCanvas: HTMLCanvasElement | null = null;
     private hudCtx: CanvasRenderingContext2D | null = null;
     private lastHudKey = '';
 
-    private camXSp: SpringValue = { x: 0, v: 0 };
-    private camYSp: SpringValue = { x: 1.4, v: 0 };
-    private camZSp: SpringValue = { x: 21.5, v: 0 };
-    private dummyObj = new THREE.Object3D();
-    private tmpCol = new THREE.Color();
-    private disposableGeoms: THREE.BufferGeometry[] = [];
-    private disposableMats: THREE.Material[] = [];
+    private colors: AlleppeyResolvedColors;
+    private paletteDirty = true;
 
-    private handleLostBound = (e: Event) => {
+    private camXSp: SpringValue = { x: 0, v: 0 };
+    private camYSp: SpringValue = { x: 0.95, v: 0 };
+    private camZSp: SpringValue = { x: 20.6, v: 0 };
+
+    private smoothBass = 0;
+    private smoothLow = 0;
+    private smoothMid = 0;
+    private smoothHigh = 0;
+    private smoothPulse = 0;
+    private prevBassTrigger = 0;
+    private lastRippleTriggerAt = -10;
+
+    private qualityState: QualityHysteresisState = { tier: 2, avgFrameMs: 16.6, cooldownSec: 0 };
+    private appliedTier: QualityTier = 2;
+    private frameCounter = 0;
+    private isRenderingReflection = false;
+    private animClock = 0;
+
+    private width = 0;
+    private height = 0;
+    private renderRes = 1;
+    private rafId = 0;
+    private lastPerfMs = 0;
+    private destroyed = false;
+    private contextLost = false;
+
+    private resizeObserver: ResizeObserver | null = null;
+    private disposableGeoms: Array<{ dispose: () => void }> = [];
+    private disposableMats: THREE.Material[] = [];
+    private disposableTex: THREE.Texture[] = [];
+    private disposableTargets: THREE.WebGLRenderTarget[] = [];
+
+    private tmpCol = new THREE.Color();
+    private tmpSunDir = new THREE.Vector3();
+
+    private handleContextLost = (e: Event) => {
         e.preventDefault();
         this.contextLost = true;
         this.stopLoop();
         this.options.onContextLost?.();
     };
 
-    private handleRestoredBound = () => {
-        if (this.destroyed) return;
+    private handleContextRestored = () => {
         this.contextLost = false;
         this.options.onContextRestored?.();
     };
 
-    private constructor(private readonly options: AlleppeyRuntimeOptions) {
-        this.colors = resolveAlleppeyColors(options.tuning.palette, options.song.theme, options.isDaylight);
-        this.rainSwarm = createRainSwarm(options.song.seed, MAX_RAIN);
-        this.lanternSwarm = createFloatingLanterns(options.song.seed, MAX_LANTERNS);
-        this.fireflySwarm = createBackwaterFireflies(options.song.seed, MAX_FIREFLIES);
+    private constructor(options: AlleppeyRuntimeOptions) {
+        const normalizedTuning = normalizeAlleppeyTuning(options.tuning);
+        this.options = { ...options, tuning: normalizedTuning };
+        this.colors = resolveAlleppeyColors(normalizedTuning.palette, options.isDaylight);
+        this.appliedTier = stepQualityHysteresis(this.qualityState, normalizedTuning.quality, 16.6, 0.016);
     }
 
-    static async create(options: AlleppeyRuntimeOptions): Promise<AlleppeyThreeRuntime> {
-        await new Promise((r) => { window.setTimeout(r, 0); });
+    static create(options: AlleppeyRuntimeOptions): Promise<AlleppeyThreeRuntime> {
+        const instance = new AlleppeyThreeRuntime(options);
         if (options.signal?.aborted) {
-            throw new DOMException('Alleppey runtime cancelled', 'AbortError');
+            return Promise.reject(new DOMException('Aborted', 'AbortError'));
         }
-        const rt = new AlleppeyThreeRuntime(options);
         try {
-            rt.initScene();
-            if (options.signal?.aborted) {
-                rt.destroy();
-                throw new DOMException('Alleppey runtime cancelled', 'AbortError');
-            }
-            rt.install();
-            return rt;
+            instance.init();
+            instance.install();
         } catch (err) {
-            rt.destroy();
-            throw err;
+            instance.destroy();
+            return Promise.reject(err instanceof Error ? err : new Error(String(err)));
         }
+        if (options.signal?.aborted) {
+            instance.destroy();
+            return Promise.reject(new DOMException('Aborted', 'AbortError'));
+        }
+        return Promise.resolve(instance);
     }
 
-    private initScene() {
-        const { antialias, seeThrough, tuning } = this.options;
+    private init() {
+        const { tuning, seeThrough, antialias, song } = this.options;
         const renderer = new THREE.WebGLRenderer({
             alpha: true,
             antialias,
             powerPreference: 'high-performance',
-            preserveDrawingBuffer: false,
         });
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.15;
-        renderer.domElement.addEventListener('webglcontextlost', this.handleLostBound);
-        renderer.domElement.addEventListener('webglcontextrestored', this.handleRestoredBound);
+        renderer.toneMappingExposure = this.colors.exposure;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.localClippingEnabled = true;
+        renderer.autoClear = true;
+        renderer.domElement.addEventListener('webglcontextlost', this.handleContextLost, false);
+        renderer.domElement.addEventListener('webglcontextrestored', this.handleContextRestored, false);
         this.renderer = renderer;
 
         const scene = new THREE.Scene();
-        const fog = new THREE.FogExp2(this.colors.waterDeepHex, 0.015);
-        scene.fog = fog;
+        scene.fog = seeThrough ? null : new THREE.FogExp2(this.colors.fogHex, this.colors.fogDensity);
         this.scene = scene;
-        this.fog = fog;
 
-        const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 180);
-        camera.position.set(0, 1.4, 21.5);
+        const camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.25, 180);
+        camera.position.set(0, 0.95, 20.6);
+        camera.lookAt(0, 0.2, -16);
         this.camera = camera;
-        this.mirrorCamera = camera.clone();
+        this.mirrorCamera = new THREE.PerspectiveCamera(44, 16 / 9, 0.25, 180);
 
-        this.reflectTarget = new THREE.WebGLRenderTarget(512, 288, {
+        const reflectTarget = new THREE.WebGLRenderTarget(512, 288, {
             minFilter: THREE.LinearFilter,
             magFilter: THREE.LinearFilter,
-            format: THREE.RGBAFormat,
             depthBuffer: true,
         });
+        this.reflectTarget = reflectTarget;
+        this.disposableTargets.push(reflectTarget);
 
-        const hemi = new THREE.HemisphereLight(this.colors.mistHex, this.colors.waterDeepHex, 1.1);
-        const moonLight = new THREE.DirectionalLight(this.colors.mistHex, 1.3);
-        moonLight.position.set(-14, 18, -28);
-        const lanternRim = new THREE.DirectionalLight(this.colors.lanternHex, 1.0);
-        lanternRim.position.set(14, 6, 10);
-        scene.add(hemi, moonLight, lanternRim);
+        // Lighting hierarchy: Hemisphere bounce + directional solar/lunar + ambient + warm boat glow
+        const ambient = new THREE.AmbientLight(this.colors.ambientHex, this.colors.ambientIntensity);
+        const hemi = new THREE.HemisphereLight(this.colors.hemiSkyHex, this.colors.hemiGroundHex, 0.68);
+        const sun = new THREE.DirectionalLight(this.colors.sunLightHex, this.colors.sunLightIntensity);
+        sun.position.set(...this.colors.sunPos);
+        const boatLight = new THREE.PointLight(this.colors.lanternHex, 3.2, 22, 1.4);
+        boatLight.position.set(0, BACKWATER_SURFACE_Y + 2.0, -11.5);
+        scene.add(ambient, hemi, sun, boatLight);
+        this.ambientLight = ambient;
+        this.hemiLight = hemi;
+        this.sunLight = sun;
+        this.boatLight = boatLight;
 
-        this.fireflyTexture = createFireflyGlowTexture();
-
-        // Monsoon dusk sky backdrop
-        this.skyTex = paintSkyTexture(this.colors);
-        this.skyMat = new THREE.MeshBasicMaterial({ map: this.skyTex, depthWrite: false, fog: false, transparent: true });
-        const skyGeom = new THREE.PlaneGeometry(240, 130);
+        // 1. Procedural GLSL sky backdrop
+        const skyMat = createBackwaterSkyMaterial();
+        const skyGeom = new THREE.PlaneGeometry(250, 128, 1, 1);
+        const skyMesh = new THREE.Mesh(skyGeom, skyMat);
+        skyMesh.position.set(0, 26, -74);
+        skyMesh.renderOrder = -20;
+        scene.add(skyMesh);
+        this.skyMesh = skyMesh;
+        this.skyMat = skyMat;
         this.disposableGeoms.push(skyGeom);
-        this.disposableMats.push(this.skyMat);
-        this.skyMesh = new THREE.Mesh(skyGeom, this.skyMat);
-        this.skyMesh.position.set(0, 18, -80);
-        this.skyMesh.renderOrder = -20;
-        scene.add(this.skyMesh);
+        this.disposableMats.push(skyMat);
 
-        // Real-time rippling dark-emerald lagoon reflection plane
-        const waterGeom = new THREE.PlaneGeometry(140, 96, 84, 56);
-        waterGeom.rotateX(-Math.PI * 0.5);
+        // 2. Planar reflection water channel plane
+        const waterMat = createBackwaterWaterMaterial(reflectTarget.texture);
+        const waterGeom = new THREE.PlaneGeometry(92, 92, 52, 52);
+        const waterMesh = new THREE.Mesh(waterGeom, waterMat);
+        waterMesh.rotation.x = -Math.PI * 0.5;
+        waterMesh.position.set(0, BACKWATER_SURFACE_Y, -22);
+        waterMesh.renderOrder = 2;
+        scene.add(waterMesh);
+        this.waterMesh = waterMesh;
+        this.waterMat = waterMat;
         this.disposableGeoms.push(waterGeom);
-        this.waterMat = createBackwaterWaterMaterial(this.reflectTarget.texture);
-        this.disposableMats.push(this.waterMat);
-        this.waterMesh = new THREE.Mesh(waterGeom, this.waterMat);
-        this.waterMesh.position.set(0, BACKWATER_SURFACE_Y, -22);
-        this.waterMesh.renderOrder = 2;
-        scene.add(this.waterMesh);
+        this.disposableMats.push(waterMat);
 
-        // Silhouette shores, coconut palms & drifting Kettuvallam houseboat
-        this.silhouetteMat = new THREE.MeshStandardMaterial({
-            color: this.colors.silhouetteHex,
+        // 3. Vegetated winding S-curve banks
+        const bankMat = new THREE.MeshStandardMaterial({
+            color: this.colors.foliageHex,
             roughness: 0.92,
+            metalness: 0.04,
+        });
+        this.bankMat = bankMat;
+        this.disposableMats.push(bankMat);
+        for (const side of [-1, 1] as const) {
+            const bankGeom = buildShoreBankGeometry(side, BACKWATER_SURFACE_Y);
+            const bankMesh = new THREE.Mesh(bankGeom, bankMat);
+            scene.add(bankMesh);
+            this.disposableGeoms.push(bankGeom);
+        }
+
+        // 4. Shared scene materials
+        const palmMat = new THREE.MeshStandardMaterial({
+            color: this.colors.palmHex,
+            roughness: 0.88,
             metalness: 0.04,
             side: THREE.DoubleSide,
         });
-        this.disposableMats.push(this.silhouetteMat);
+        const foliageMat = new THREE.MeshStandardMaterial({
+            color: this.colors.foliageHex,
+            roughness: 0.85,
+            metalness: 0.04,
+            side: THREE.DoubleSide,
+        });
+        const foliageHighlightMat = new THREE.MeshStandardMaterial({
+            color: this.colors.foliageHighlightHex,
+            roughness: 0.82,
+            metalness: 0.04,
+            side: THREE.DoubleSide,
+        });
+        const houseWallMat = new THREE.MeshStandardMaterial({ color: this.colors.houseWallHex, roughness: 0.9 });
+        const houseRoofMat = new THREE.MeshStandardMaterial({ color: this.colors.houseRoofHex, roughness: 0.78 });
+        const houseWoodMat = new THREE.MeshStandardMaterial({ color: this.colors.houseWoodHex, roughness: 0.85 });
+        const houseWindowMat = new THREE.MeshStandardMaterial({
+            color: this.colors.lanternHex,
+            emissive: new THREE.Color(this.colors.lanternHex),
+            emissiveIntensity: 1.5,
+            roughness: 0.3,
+        });
+        const boatHullMat = new THREE.MeshStandardMaterial({ color: this.colors.boatWoodHex, roughness: 0.72, side: THREE.DoubleSide });
+        const boatThatchMat = new THREE.MeshStandardMaterial({ color: this.colors.boatThatchHex, roughness: 0.9, side: THREE.DoubleSide });
+        const boatTrimMat = new THREE.MeshStandardMaterial({ color: this.colors.houseWoodHex, roughness: 0.78 });
+        const cabinGlowMat = new THREE.MeshStandardMaterial({
+            color: this.colors.lanternHex,
+            emissive: new THREE.Color(this.colors.lanternHex),
+            emissiveIntensity: 1.9,
+            roughness: 0.25,
+        });
+        const lampCoreMat = new THREE.MeshBasicMaterial({ color: this.colors.lanternHex });
+        this.palmMat = palmMat;
+        this.foliageMat = foliageMat;
+        this.foliageHighlightMat = foliageHighlightMat;
+        this.houseWallMat = houseWallMat;
+        this.houseRoofMat = houseRoofMat;
+        this.houseWoodMat = houseWoodMat;
+        this.houseWindowMat = houseWindowMat;
+        this.boatHullMat = boatHullMat;
+        this.boatThatchMat = boatThatchMat;
+        this.boatTrimMat = boatTrimMat;
+        this.cabinGlowMat = cabinGlowMat;
+        this.lampCoreMat = lampCoreMat;
+        this.disposableMats.push(
+            palmMat, foliageMat, foliageHighlightMat,
+            houseWallMat, houseRoofMat, houseWoodMat, houseWindowMat,
+            boatHullMat, boatThatchMat, boatTrimMat, cabinGlowMat, lampCoreMat,
+        );
 
-        const shoreSpecs = [
-            { x: -19, y: BACKWATER_SURFACE_Y - 0.1, z: -18, lean: 1, h: 12.2, ph: 0.3 },
-            { x: -16.2, y: BACKWATER_SURFACE_Y - 0.2, z: -13, lean: 1.2, h: 9.8, ph: 1.5 },
-            { x: 18.8, y: BACKWATER_SURFACE_Y - 0.1, z: -17, lean: -1, h: 12.6, ph: 2.7 },
-            { x: 15.8, y: BACKWATER_SURFACE_Y - 0.2, z: -12, lean: -1.15, h: 9.6, ph: 3.9 },
-            { x: -24, y: BACKWATER_SURFACE_Y - 0.2, z: -32, lean: 0.85, h: 14.5, ph: 4.4 },
-            { x: 23, y: BACKWATER_SURFACE_Y - 0.2, z: -34, lean: -0.9, h: 14.0, ph: 5.2 },
+        // 5. Traditional Kerala riverside homesteads along elevated banks
+        const housePlacements = [
+            { x: -15.8, z: -15.5, rotY: 1.24, scale: 1.0 },
+            { x: 16.4, z: -21.0, rotY: -1.32, scale: 0.96 },
+            { x: -14.0, z: -32.0, rotY: 1.15, scale: 0.85 },
+            { x: 14.2, z: -38.5, rotY: -1.25, scale: 0.8 },
         ];
-        for (const sp of shoreSpecs) {
-            const pGrp = buildCoconutPalmGroup(this.silhouetteMat, sp.lean, sp.h);
-            pGrp.position.set(sp.x, sp.y, sp.z);
-            pGrp.traverse((obj) => {
-                if (obj instanceof THREE.Mesh) {
-                    this.disposableGeoms.push(obj.geometry as THREE.BufferGeometry);
-                }
+        for (const hp of housePlacements) {
+            const house = buildKeralaHouseGroup({
+                wall: houseWallMat,
+                roof: houseRoofMat,
+                wood: houseWoodMat,
+                windowGlow: houseWindowMat,
             });
-            scene.add(pGrp);
+            house.position.set(hp.x + evaluateChannelCenterX(hp.z) * 0.5, BACKWATER_SURFACE_Y + 0.55, hp.z);
+            house.rotation.y = hp.rotY;
+            house.scale.setScalar(hp.scale);
+            collectMeshesGeometry(house, this.disposableGeoms);
+            scene.add(house);
+        }
+
+        // 6. Coconut palm clusters framing foreground edges, midground shores & distant bends
+        const palmSpecs: Array<[number, number, number, number, number]> = [
+            // Foreground framing silhouettes (wide edges keeping center horizon open)
+            [-14.6, 5.5, 1, 12.6, 0.2],
+            [14.8, 5.0, -1, 12.2, 1.4],
+            [-15.8, -0.5, 1, 13.4, 2.3],
+            [15.6, -1.2, -1, 12.8, 3.1],
+            // Midground riverbank clusters
+            [-13.4, -7.2, 1, 11.4, 0.8],
+            [13.6, -8.8, -1, 11.9, 1.9],
+            [-15.0, -11.5, 1, 13.2, 2.7],
+            [14.2, -14.2, -1, 10.8, 0.4],
+            [-12.8, -19.2, 1, 12.1, 1.2],
+            [13.1, -17.5, -1, 11.5, 2.9],
+            [-14.5, -24.0, 1, 13.8, 0.6],
+            [13.8, -25.8, -1, 12.5, 2.1],
+            [-11.8, -27.5, 1, 10.6, 3.5],
+            [12.2, -29.8, -1, 11.2, 1.7],
+            // Distant horizon groves
+            [-11.4, -34.0, 1, 11.8, 0.9],
+            [11.6, -34.5, -1, 11.4, 2.4],
+            [-10.2, -39.5, 1, 10.5, 1.5],
+            [10.8, -41.0, -1, 10.9, 3.0],
+            [-9.5, -45.5, 1, 9.8, 0.3],
+            [9.9, -46.8, -1, 10.2, 2.2],
+            [-8.8, -51.5, 1, 9.4, 1.1],
+            [9.1, -52.2, -1, 9.6, 2.6],
+        ];
+        palmSpecs.forEach(([px, pz, lean, h, rot], idx) => {
+            const cX = evaluateChannelCenterX(pz) * 0.65;
+            const grp = buildCoconutPalmGroup(palmMat, lean, h, idx * 1.1);
+            grp.position.set(px + cX, BACKWATER_SURFACE_Y + 0.12, pz);
+            const baseRotZ = lean * 0.085;
+            grp.rotation.z = baseRotZ;
+            grp.rotation.y = rot;
+            collectMeshesGeometry(grp, this.disposableGeoms);
+            scene.add(grp);
             this.palms.push({
-                group: pGrp,
-                crown: (pGrp.userData.crown as THREE.Group | undefined) ?? null,
-                baseRotZ: 0,
-                phase: sp.ph,
+                group: grp,
+                crown: (grp.userData.crown as THREE.Group | undefined) ?? null,
+                baseRotZ,
+                phase: idx * 0.72,
             });
-        }
-
-        const houseboatGrp = new THREE.Group();
-        const hbGeom = buildKettuvallamGeometry();
-        this.disposableGeoms.push(hbGeom);
-        const hbMesh = new THREE.Mesh(hbGeom, this.silhouetteMat);
-        const bowGlowMat = new THREE.SpriteMaterial({
-            map: this.fireflyTexture,
-            color: this.colors.lanternHex,
-            transparent: true,
-            opacity: 0.95,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
         });
-        this.disposableMats.push(bowGlowMat);
-        const bowLantern = new THREE.Sprite(bowGlowMat);
-        bowLantern.position.set(4.3, 0.9, 0.1);
-        bowLantern.scale.setScalar(1.35);
-        const cabinLantern = new THREE.Sprite(bowGlowMat);
-        cabinLantern.position.set(-0.2, 0.95, 1.08);
-        cabinLantern.scale.set(1.9, 1.1, 1);
-        houseboatGrp.add(hbMesh, bowLantern, cabinLantern);
-        houseboatGrp.position.set(this.houseboatState.x, this.houseboatState.y, this.houseboatState.z);
-        scene.add(houseboatGrp);
-        this.houseboatGroup = houseboatGrp;
 
-        // Floating brass oil-lantern bowls + glowing flame sprites
+        // 7. Instanced Kerala tropical shoreline vegetation (banana plants, mangrove thickets & reeds)
+        const vegRng = createKeralaRng(`${song.seed}:alleppey-shore`);
+        const dummy = new THREE.Object3D();
+
+        const bananaGeom = buildBananaPlantGeometry();
+        const bananaInst = new THREE.InstancedMesh(bananaGeom, foliageHighlightMat, MAX_BANANAS);
+        for (let i = 0; i < MAX_BANANAS; i += 1) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const z = 4 - (i / MAX_BANANAS) * 46 + (vegRng() - 0.5) * 2;
+            const edge = evaluateChannelCenterX(z) + side * (evaluateChannelHalfWidth(z) + 1.4 + vegRng() * 3.8);
+            dummy.position.set(edge, BACKWATER_SURFACE_Y + 0.38, z);
+            dummy.rotation.set(0, vegRng() * Math.PI * 2, (vegRng() - 0.5) * 0.12);
+            dummy.scale.setScalar(0.85 + vegRng() * 0.55);
+            dummy.updateMatrix();
+            bananaInst.setMatrixAt(i, dummy.matrix);
+        }
+        bananaInst.instanceMatrix.needsUpdate = true;
+        scene.add(bananaInst);
+        this.disposableGeoms.push(bananaGeom, bananaInst);
+
+        const mangroveGeom = buildMangroveBushGeometry();
+        const mangroveInst = new THREE.InstancedMesh(mangroveGeom, foliageMat, MAX_MANGROVES);
+        for (let i = 0; i < MAX_MANGROVES; i += 1) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const z = 6 - (i / MAX_MANGROVES) * 56 + (vegRng() - 0.5) * 2;
+            const edge = evaluateChannelCenterX(z) + side * (evaluateChannelHalfWidth(z) + 0.25 + vegRng() * 2.2);
+            dummy.position.set(edge, BACKWATER_SURFACE_Y + 0.15, z);
+            dummy.rotation.set(0, vegRng() * Math.PI * 2, 0);
+            dummy.scale.set(1.1 + vegRng() * 1.1, 0.9 + vegRng() * 0.8, 1.0 + vegRng() * 0.9);
+            dummy.updateMatrix();
+            mangroveInst.setMatrixAt(i, dummy.matrix);
+        }
+        mangroveInst.instanceMatrix.needsUpdate = true;
+        scene.add(mangroveInst);
+        this.disposableGeoms.push(mangroveGeom, mangroveInst);
+
+        const reedGeom = buildShoreReedGeometry();
+        const reedInst = new THREE.InstancedMesh(reedGeom, foliageHighlightMat, MAX_REEDS);
+        for (let i = 0; i < MAX_REEDS; i += 1) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const z = 8 - (i / MAX_REEDS) * 52 + (vegRng() - 0.5) * 1.4;
+            const edge = evaluateChannelCenterX(z) + side * (evaluateChannelHalfWidth(z) - 0.35 + vegRng() * 0.9);
+            dummy.position.set(edge, BACKWATER_SURFACE_Y - 0.04, z);
+            dummy.rotation.set(0, vegRng() * Math.PI * 2, (vegRng() - 0.5) * 0.16);
+            dummy.scale.setScalar(0.8 + vegRng() * 0.7);
+            dummy.updateMatrix();
+            reedInst.setMatrixAt(i, dummy.matrix);
+        }
+        reedInst.instanceMatrix.needsUpdate = true;
+        scene.add(reedInst);
+        this.disposableGeoms.push(reedGeom, reedInst);
+
+        // 8. Detailed primary Kettuvallam houseboat + distant kettuvallams + slender vallam canoes
+        const hbGroup = buildDetailedKettuvallamGroup({
+            hull: boatHullMat,
+            thatch: boatThatchMat,
+            woodTrim: boatTrimMat,
+            cabinGlow: cabinGlowMat,
+            lampCore: lampCoreMat,
+        });
+        hbGroup.scale.setScalar(0.8);
+        hbGroup.visible = tuning.showHouseboat;
+        collectMeshesGeometry(hbGroup, this.disposableGeoms);
+        scene.add(hbGroup);
+        this.houseboatGroup = hbGroup;
+
+        const distantBoatGeom = buildKettuvallamGeometry();
+        this.disposableGeoms.push(distantBoatGeom);
+        const distantSpecs = [
+            { x: 4.5, z: -29.5, speed: -0.24, scale: 0.48, rotY: Math.PI },
+            { x: -3.8, z: -43.0, speed: 0.18, scale: 0.36, rotY: 0 },
+        ];
+        distantSpecs.forEach((ds, idx) => {
+            const db = new THREE.Group();
+            const hull = new THREE.Mesh(distantBoatGeom, boatHullMat);
+            const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), lampCoreMat);
+            lamp.position.set(4.1, 1.05, 0);
+            this.disposableGeoms.push(lamp.geometry);
+            db.add(hull, lamp);
+            db.scale.setScalar(ds.scale);
+            db.rotation.y = ds.rotY;
+            db.position.set(ds.x, BACKWATER_SURFACE_Y + 0.06, ds.z);
+            scene.add(db);
+            this.secondaryVessels.push({ group: db, baseZ: ds.z, baseX: ds.x, speed: ds.speed, phase: idx * 2.1, isVallam: false });
+        });
+
+        const vallamSpecs = [
+            { x: -6.8, z: -8.2, speed: 0.32, rotY: 0.08 },
+            { x: 6.4, z: -18.5, speed: -0.28, rotY: Math.PI - 0.1 },
+        ];
+        vallamSpecs.forEach((vs, idx) => {
+            const canoe = buildVallamCanoeGroup(boatHullMat, lampCoreMat);
+            canoe.scale.setScalar(0.75);
+            canoe.rotation.y = vs.rotY;
+            canoe.position.set(vs.x, BACKWATER_SURFACE_Y + 0.06, vs.z);
+            collectMeshesGeometry(canoe, this.disposableGeoms);
+            scene.add(canoe);
+            this.secondaryVessels.push({ group: canoe, baseZ: vs.z, baseX: vs.x, speed: vs.speed, phase: idx * 1.6, isVallam: true });
+        });
+
+        // 9. Floating brass oil-lantern bowls bobbing gently on waves
         const bowlGeom = buildLanternBowlGeometry();
-        this.disposableGeoms.push(bowlGeom);
-        this.lanternBowlMat = new THREE.MeshStandardMaterial({
-            color: 0x451a03,
-            emissive: this.colors.lanternHex,
-            emissiveIntensity: 0.55,
-            roughness: 0.35,
-        });
-        this.disposableMats.push(this.lanternBowlMat);
-        this.lanternBowlInst = new THREE.InstancedMesh(bowlGeom, this.lanternBowlMat, MAX_LANTERNS);
-        this.lanternBowlInst.frustumCulled = false;
-        scene.add(this.lanternBowlInst);
-
-        this.lanternFlameMat = new THREE.SpriteMaterial({
-            map: this.fireflyTexture,
-            color: this.colors.lanternHex,
-            transparent: true,
-            opacity: 0.96,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-        });
-        this.disposableMats.push(this.lanternFlameMat);
+        const orbGeom = new THREE.SphereGeometry(0.19, 10, 8);
+        const bowlMat = new THREE.MeshStandardMaterial({ color: this.colors.houseWoodHex, roughness: 0.68 });
+        const orbMat = new THREE.MeshBasicMaterial({ color: this.colors.lanternHex });
+        this.lanternOrbMat = orbMat;
+        this.disposableGeoms.push(bowlGeom, orbGeom);
+        this.disposableMats.push(bowlMat, orbMat);
         for (let i = 0; i < MAX_LANTERNS; i += 1) {
-            const spr = new THREE.Sprite(this.lanternFlameMat);
-            spr.renderOrder = 20;
-            scene.add(spr);
-            this.lanternFlameSprites.push(spr);
+            const lg = new THREE.Group();
+            const bowl = new THREE.Mesh(bowlGeom, bowlMat);
+            const orb = new THREE.Mesh(orbGeom, orbMat);
+            orb.position.y = 0.2;
+            lg.add(bowl, orb);
+            scene.add(lg);
+            this.lanternMeshes.push(lg);
         }
 
-        // Monsoon rain streaks + firefly swarm
-        this.rainGeom = new THREE.BufferGeometry();
-        this.rainGeom.setAttribute('position', new THREE.BufferAttribute(this.rainPositions, 3));
-        this.rainMat = new THREE.LineBasicMaterial({
+        // 10. Monsoon rain streaks
+        const rainGeom = new THREE.BufferGeometry();
+        rainGeom.setAttribute('position', new THREE.BufferAttribute(this.rainPositions, 3));
+        const rainMat = new THREE.LineBasicMaterial({
             color: this.colors.rainHex,
             transparent: true,
-            opacity: 0.34,
+            opacity: 0.28,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
         });
-        this.disposableGeoms.push(this.rainGeom);
-        this.disposableMats.push(this.rainMat);
-        this.rainLines = new THREE.LineSegments(this.rainGeom, this.rainMat);
-        this.rainLines.frustumCulled = false;
-        scene.add(this.rainLines);
+        const rainLines = new THREE.LineSegments(rainGeom, rainMat);
+        rainLines.frustumCulled = false;
+        scene.add(rainLines);
+        this.rainLines = rainLines;
+        this.rainGeom = rainGeom;
+        this.rainMat = rainMat;
+        this.disposableGeoms.push(rainGeom);
+        this.disposableMats.push(rainMat);
 
-        this.fireflyGeom = new THREE.BufferGeometry();
-        this.fireflyGeom.setAttribute('position', new THREE.BufferAttribute(this.fireflyPositions, 3));
-        this.fireflyGeom.setAttribute('color', new THREE.BufferAttribute(this.fireflyColors, 3));
-        this.fireflyMat = new THREE.PointsMaterial({
-            size: 1.05,
-            map: this.fireflyTexture,
-            vertexColors: true,
+        // 11. Backwater dusk & lantern-night fireflies
+        const fireflyTex = createFireflyGlowTexture();
+        this.disposableTex.push(fireflyTex);
+        const fireflyGeom = new THREE.BufferGeometry();
+        fireflyGeom.setAttribute('position', new THREE.BufferAttribute(this.fireflyPositions, 3));
+        fireflyGeom.setAttribute('color', new THREE.BufferAttribute(this.fireflyColors, 3));
+        const fireflyMat = new THREE.PointsMaterial({
+            size: 0.34,
+            map: fireflyTex,
             transparent: true,
-            opacity: 0.96,
+            opacity: 0.9,
+            vertexColors: true,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
+            depthTest: false,
         });
-        this.disposableGeoms.push(this.fireflyGeom);
-        this.disposableMats.push(this.fireflyMat);
-        this.fireflyPoints = new THREE.Points(this.fireflyGeom, this.fireflyMat);
-        this.fireflyPoints.frustumCulled = false;
-        this.fireflyPoints.renderOrder = 30;
-        scene.add(this.fireflyPoints);
+        const fireflyPoints = new THREE.Points(fireflyGeom, fireflyMat);
+        fireflyPoints.frustumCulled = false;
+        fireflyPoints.renderOrder = 15;
+        scene.add(fireflyPoints);
+        this.fireflyPoints = fireflyPoints;
+        this.fireflyGeom = fireflyGeom;
+        this.fireflyMat = fireflyMat;
+        this.disposableGeoms.push(fireflyGeom);
+        this.disposableMats.push(fireflyMat);
 
-        // Lyric lantern group & waiting emblem
+        // 12. Foreground 3D lyric channel stage & instrumental waiting line
+        const lyricGroup = new THREE.Group();
+        scene.add(lyricGroup);
+        this.lyricGroup = lyricGroup;
+
+        const waitCanvas = document.createElement('canvas');
+        waitCanvas.width = 1024;
+        waitCanvas.height = 192;
+        this.waitCanvas = waitCanvas;
+        this.waitCtx = waitCanvas.getContext('2d');
+        const waitTex = new THREE.CanvasTexture(waitCanvas);
+        waitTex.colorSpace = THREE.SRGBColorSpace;
+        waitTex.generateMipmaps = false;
+        waitTex.minFilter = THREE.LinearFilter;
+        this.waitTex = waitTex;
+        this.disposableTex.push(waitTex);
+        const waitMat = new THREE.MeshBasicMaterial({ map: waitTex, transparent: true, opacity: 0.82, depthWrite: false });
+        const waitGeom = new THREE.PlaneGeometry(11.6, 2.15);
+        const waitPlane = new THREE.Mesh(waitGeom, waitMat);
+        waitPlane.position.set(0, 0.55, 0);
+        waitPlane.visible = false;
+        waitPlane.renderOrder = 22;
+        lyricGroup.add(waitPlane);
+        this.waitPlane = waitPlane;
+        this.disposableGeoms.push(waitGeom);
+        this.disposableMats.push(waitMat);
+
         this.measureCanvas = document.createElement('canvas');
-        this.measureCanvas.width = 16;
-        this.measureCanvas.height = 16;
+        this.measureCanvas.width = 64;
+        this.measureCanvas.height = 64;
         this.measureCtx = this.measureCanvas.getContext('2d');
-        this.lyricGroup = new THREE.Group();
-        scene.add(this.lyricGroup);
 
-        this.waitCanvas = document.createElement('canvas');
-        this.waitCanvas.width = 1280;
-        this.waitCanvas.height = 200;
-        this.waitCtx = this.waitCanvas.getContext('2d');
-        this.waitTex = new THREE.CanvasTexture(this.waitCanvas);
-        this.waitTex.colorSpace = THREE.SRGBColorSpace;
-        const wGeom = new THREE.PlaneGeometry(13.5, 2.1);
-        const wMat = new THREE.MeshBasicMaterial({ map: this.waitTex, transparent: true, depthWrite: false, fog: false });
-        this.disposableGeoms.push(wGeom);
-        this.disposableMats.push(wMat);
-        this.waitPlane = new THREE.Mesh(wGeom, wMat);
-        this.waitPlane.position.set(0, 1.35, 1.6);
-        this.waitPlane.renderOrder = 26;
-        this.lyricGroup.add(this.waitPlane);
+        const hudCanvas = document.createElement('canvas');
+        hudCanvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';
+        this.hudCanvas = hudCanvas;
+        this.hudCtx = hudCanvas.getContext('2d');
 
-        // HUD overlay canvas
-        this.hudCanvas = document.createElement('canvas');
-        this.hudCanvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';
-        this.hudCtx = this.hudCanvas.getContext('2d');
+        // Initialize deterministic swarms
+        this.rainSwarm = createRainSwarm(song.seed, MAX_RAIN);
+        this.ripplePool = createRipplePool();
+        this.lanternSwarm = createFloatingLanterns(song.seed, MAX_LANTERNS);
+        this.fireflySwarm = createBackwaterFireflies(song.seed, MAX_FIREFLIES);
 
-        // Post-processing UnrealBloom
-        const composer = new EffectComposer(renderer);
-        const renderPass = new RenderPass(scene, camera);
-        const bloomPass = new UnrealBloomPass(new THREE.Vector2(640, 360), 0.36, 0.55, 0.72);
-        const outputPass = new OutputPass();
-        composer.addPass(renderPass);
+        // Post-processing pipeline (HalfFloat composer + restrained UnrealBloomPass + OutputPass)
+        const composerTarget = new THREE.WebGLRenderTarget(1, 1, {
+            type: THREE.HalfFloatType,
+            minFilter: THREE.LinearFilter,
+            magFilter: THREE.LinearFilter,
+        });
+        this.disposableTargets.push(composerTarget);
+        const composer = new EffectComposer(renderer, composerTarget);
+        composer.addPass(new RenderPass(scene, camera));
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.35, 0.42, 0.65);
         composer.addPass(bloomPass);
+        const outputPass = new OutputPass();
         composer.addPass(outputPass);
         this.composer = composer;
-        this.renderPass = renderPass;
         this.bloomPass = bloomPass;
         this.outputPass = outputPass;
-
-        if (seeThrough) {
-            this.skyMesh.visible = false;
-            this.waterMesh.visible = false;
-        }
-        renderer.setClearColor(this.colors.waterDeepHex, seeThrough || tuning.sky < 0.99 ? 0 : 1);
     }
 
     private install() {
@@ -493,7 +827,7 @@ export class AlleppeyThreeRuntime {
         this.options.host.appendChild(webgl);
         this.options.host.appendChild(this.hudCanvas);
 
-        this.resizeToHost();
+        this.resizeToHost(true);
         this.renderStep(0.016);
 
         this.resizeObserver = new ResizeObserver(() => {
@@ -525,8 +859,15 @@ export class AlleppeyThreeRuntime {
                 this.rafId = 0;
                 return;
             }
-            const dt = Math.min(0.05, Math.max(0.001, (now - this.lastPerfMs) / 1000));
+            const rawMs = Math.max(1, now - this.lastPerfMs);
+            const dt = Math.min(0.05, rawMs / 1000);
             this.lastPerfMs = now;
+            const prevTier = this.appliedTier;
+            const nextTier = stepQualityHysteresis(this.qualityState, this.options.tuning.quality, rawMs, dt);
+            if (nextTier !== prevTier) {
+                this.appliedTier = nextTier;
+                this.resizeToHost(true);
+            }
             this.renderStep(dt);
             this.rafId = window.requestAnimationFrame(tick);
         };
@@ -540,15 +881,17 @@ export class AlleppeyThreeRuntime {
         }
     }
 
-    private resizeToHost(): boolean {
+    private resizeToHost(force = false): boolean {
         if (this.destroyed || !this.renderer || !this.camera || !this.hudCanvas) return false;
         const w = Math.max(this.options.host.clientWidth, 1);
         const h = Math.max(this.options.host.clientHeight, 1);
+        const dprCap = resolveDeviceDprCap();
+        const tierDprMax = this.appliedTier === 0 ? Math.min(1.15, dprCap) : this.appliedTier === 1 ? Math.min(1.5, dprCap) : dprCap;
         const res = this.options.isPreviewMode
-            ? resolveBaseRes(window.devicePixelRatio)
-            : resolveLyricPixelRatio(resolveBaseRes(window.devicePixelRatio), this.options.renderScale);
+            ? Math.min(dprCap, 1.5)
+            : resolveLyricPixelRatio(tierDprMax, this.options.renderScale);
 
-        if (w === this.width && h === this.height && res === this.renderRes) return false;
+        if (!force && w === this.width && h === this.height && res === this.renderRes) return false;
         this.width = w;
         this.height = h;
         this.renderRes = res;
@@ -556,11 +899,12 @@ export class AlleppeyThreeRuntime {
         this.renderer.setPixelRatio(res);
         this.renderer.setSize(w, h, false);
         if (this.composer) {
-            (this.composer as unknown as { _pixelRatio: number })._pixelRatio = res;
+            this.composer.setPixelRatio(res);
             this.composer.setSize(w, h);
         }
         if (this.reflectTarget) {
-            this.reflectTarget.setSize(Math.max(128, Math.round(w * 0.5)), Math.max(72, Math.round(h * 0.5)));
+            const reflScale = TIER_REFLECT_SCALE[this.appliedTier];
+            this.reflectTarget.setSize(Math.max(128, Math.round(w * reflScale)), Math.max(72, Math.round(h * reflScale)));
         }
         this.camera.aspect = Math.max(0.2, w / h);
         this.camera.updateProjectionMatrix();
@@ -573,51 +917,99 @@ export class AlleppeyThreeRuntime {
         return true;
     }
 
-    private syncPalette(bass: number) {
-        const { tuning, seeThrough, isPreviewMode } = this.options;
+    private syncPresetAppearance(bass: number, animTime: number) {
+        const { tuning, seeThrough } = this.options;
+        const c = this.colors;
         const bloomNorm = clamp01(tuning.bloom / 2);
-        if (this.bloomPass) {
-            this.bloomPass.strength = 0.16 + bloomNorm * 0.34 + bass * 0.14;
-        }
-        if (!this.paletteDirty) return;
-        this.paletteDirty = false;
+        const lanternScale = clamp01(tuning.lanternGlow / 2) * 1.45 + 0.15;
 
-        const skyAlpha = seeThrough ? 0 : clamp01(tuning.sky);
-        if (this.renderer) {
-            this.renderer.setClearColor(this.colors.waterDeepHex, seeThrough || skyAlpha < 0.99 ? 0 : 1);
-            this.renderer.toneMappingExposure = 1.05 + bloomNorm * 0.28;
-        }
-        if (this.skyMesh && this.skyMat) {
-            this.skyMesh.visible = skyAlpha > 0.01;
-            this.skyMat.opacity = skyAlpha;
-            const k = `${this.colors.skyTop}|${this.colors.skyMid}|${this.colors.skyHorizon}`;
-            if (k !== this.skyKey) {
-                this.skyKey = k;
-                const old = this.skyTex;
-                this.skyTex = paintSkyTexture(this.colors);
-                this.skyMat.map = this.skyTex;
-                this.skyMat.needsUpdate = true;
-                old?.dispose();
+        if (this.paletteDirty) {
+            this.paletteDirty = false;
+            if (this.scene) {
+                this.scene.fog = seeThrough ? null : new THREE.FogExp2(c.fogHex, c.fogDensity);
             }
+            if (this.renderer) {
+                this.renderer.toneMappingExposure = c.exposure;
+                this.renderer.setClearColor(c.waterDeepHex, seeThrough ? 0 : 1);
+            }
+            if (this.skyMat) {
+                setColorUniform(this.skyMat, 'uSkyTop', c.skyTopHex);
+                setColorUniform(this.skyMat, 'uSkyMid', c.skyMidHex);
+                setColorUniform(this.skyMat, 'uSkyHorizon', c.skyHorizonHex);
+                setColorUniform(this.skyMat, 'uSunColor', c.sunColorHex);
+                setColorUniform(this.skyMat, 'uSunGlow', c.sunGlowHex);
+                this.skyMat.uniforms.uSunDiscOpacity.value = c.sunDiscOpacity;
+                setColorUniform(this.skyMat, 'uCloudColor', c.cloudColorHex);
+                setColorUniform(this.skyMat, 'uCloudShadow', c.cloudShadowHex);
+                this.skyMat.uniforms.uCloudOpacity.value = c.cloudOpacity;
+                this.skyMat.uniforms.uStarOpacity.value = c.starOpacity;
+                this.tmpSunDir.set(...c.sunPos).normalize();
+                setVec3Uniform(this.skyMat, 'uSunDir', this.tmpSunDir);
+            }
+            if (this.waterMat) {
+                setColorUniform(this.waterMat, 'uWaterDeep', c.waterDeepHex);
+                setColorUniform(this.waterMat, 'uWaterTint', c.waterTintHex);
+                setColorUniform(this.waterMat, 'uWaterSpecular', c.waterSpecularHex);
+                setColorUniform(this.waterMat, 'uShoreOcclusion', c.shoreOcclusionHex);
+                setColorUniform(this.waterMat, 'uLanternGlow', c.lanternHex);
+                setColorCssUniform(this.waterMat, 'uLyricColor', c.litCore);
+                this.tmpSunDir.set(...c.sunPos).normalize();
+                setVec3Uniform(this.waterMat, 'uSunDir', this.tmpSunDir);
+            }
+            this.ambientLight?.color.setHex(c.ambientHex);
+            if (this.ambientLight) this.ambientLight.intensity = c.ambientIntensity;
+            this.hemiLight?.color.setHex(c.hemiSkyHex);
+            this.hemiLight?.groundColor.setHex(c.hemiGroundHex);
+            this.sunLight?.color.setHex(c.sunLightHex);
+            if (this.sunLight) {
+                this.sunLight.intensity = c.sunLightIntensity;
+                this.sunLight.position.set(...c.sunPos);
+            }
+            this.bankMat?.color.setHex(c.foliageHex);
+            this.palmMat?.color.setHex(c.palmHex);
+            this.foliageMat?.color.setHex(c.foliageHex);
+            this.foliageHighlightMat?.color.setHex(c.foliageHighlightHex);
+            this.houseWallMat?.color.setHex(c.houseWallHex);
+            this.houseRoofMat?.color.setHex(c.houseRoofHex);
+            this.houseWoodMat?.color.setHex(c.houseWoodHex);
+            this.boatHullMat?.color.setHex(c.boatWoodHex);
+            this.boatThatchMat?.color.setHex(c.boatThatchHex);
+            this.boatTrimMat?.color.setHex(c.houseWoodHex);
+            this.houseWindowMat?.color.setHex(c.lanternHex);
+            this.houseWindowMat?.emissive.setHex(c.lanternHex);
+            this.cabinGlowMat?.color.setHex(c.lanternHex);
+            this.cabinGlowMat?.emissive.setHex(c.lanternHex);
+            this.lampCoreMat?.color.setHex(c.lanternHex);
+            this.lanternOrbMat?.color.setHex(c.lanternHex);
+            this.rainMat?.color.setHex(c.rainHex);
         }
-        if (this.fog) {
-            this.fog.color.setHex(this.colors.waterDeepHex);
-            this.fog.density = seeThrough ? 0 : 0.014;
+
+        if (this.skyMesh && this.skyMat) {
+            this.skyMesh.visible = !seeThrough && tuning.sky > 0.02;
+            this.skyMat.uniforms.uOpacity.value = clamp01(tuning.sky);
+            this.skyMat.uniforms.uTime.value = animTime;
         }
-        if (this.waterMat) {
-            (this.waterMat.uniforms.uWaterDeep.value as THREE.Color).setHex(this.colors.waterDeepHex);
-            (this.waterMat.uniforms.uWaterTint.value as THREE.Color).setHex(this.colors.waterTintHex);
-            (this.waterMat.uniforms.uLanternGlow.value as THREE.Color).setHex(this.colors.lanternHex);
+        if (this.waterMesh && this.waterMat) {
+            this.waterMesh.visible = true;
+            this.waterMat.uniforms.uSeeThrough.value = seeThrough ? 1 : 0;
+            this.waterMat.uniforms.uReflectionIntensity.value = seeThrough ? 0 : clamp01(tuning.reflectionIntensity / 1.5) * 1.5;
+            this.waterMat.uniforms.uCalmness.value = Math.max(0, Math.min(2, tuning.waterCalmness));
+            this.waterMat.uniforms.uShowLyricReflection.value = tuning.showLyricReflection ? 1 : 0;
         }
-        this.silhouetteMat?.color.setHex(this.colors.silhouetteHex);
-        this.lanternBowlMat?.emissive.setHex(this.colors.lanternHex);
-        this.lanternFlameMat?.color.setHex(this.colors.lanternHex);
-        this.rainMat?.color.setHex(this.colors.rainHex);
-        if (this.waterMesh) {
-            this.waterMesh.visible = !seeThrough;
+        if (this.houseWindowMat) {
+            this.houseWindowMat.emissiveIntensity = (0.7 + lanternScale * 1.1 + bass * 0.25);
         }
-        if (this.houseboatGroup) {
-            this.houseboatGroup.visible = tuning.showHouseboat && !seeThrough && !isPreviewMode;
+        if (this.cabinGlowMat) {
+            this.cabinGlowMat.emissiveIntensity = (0.85 + lanternScale * 1.25 + bass * 0.35);
+        }
+        if (this.boatLight) {
+            this.boatLight.color.setHex(c.lanternHex);
+            this.boatLight.intensity = (1.6 + bass * 1.5) * lanternScale;
+        }
+        if (this.bloomPass) {
+            this.bloomPass.strength = c.bloomStrength * (0.45 + bloomNorm * 0.85) * (0.65 + lanternScale * 0.35) + bass * 0.14;
+            this.bloomPass.threshold = c.bloomThreshold;
+            this.bloomPass.radius = 0.42;
         }
     }
 
@@ -639,10 +1031,10 @@ export class AlleppeyThreeRuntime {
         if (tuning.backwaterFrame && !isPreviewMode) {
             const pad = Math.max(10, Math.round(Math.min(w, h) * 0.02));
             ctx.strokeStyle = this.colors.frameCss;
-            ctx.globalAlpha = 0.45;
+            ctx.globalAlpha = 0.42;
             ctx.lineWidth = 1.5;
             ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
-            ctx.globalAlpha = 0.2;
+            ctx.globalAlpha = 0.18;
             ctx.lineWidth = 1;
             ctx.strokeRect(pad + 5, pad + 5, w - (pad + 5) * 2, h - (pad + 5) * 2);
             ctx.globalAlpha = 1;
@@ -652,7 +1044,14 @@ export class AlleppeyThreeRuntime {
             const padX = Math.max(74, w * 0.055);
             const padY = Math.max(22, h * 0.045);
             const hudSize = Math.max(10, Math.min(13, Math.round(h * 0.017)));
-            const badge = 'KERALA // ALLEPPEY BACKWATERS · MONSOON 3D';
+            const presetLabel = this.options.tuning.palette === 'goldenHour'
+                ? 'GOLDEN HOUR'
+                : this.options.tuning.palette === 'monsoon'
+                    ? 'MONSOON DUSK'
+                    : this.options.tuning.palette === 'lantern'
+                        ? 'LANTERN NIGHT'
+                        : 'DAWN MIST';
+            const badge = `KERALA // ALAPPUZHA BACKWATERS · ${presetLabel}`;
             const meta = `${lyrics.songTitle}${lyrics.songArtist ? ` — ${lyrics.songArtist}` : ''}`.toUpperCase();
             ctx.font = `700 ${hudSize}px ui-monospace, Consolas, monospace`;
             ctx.textBaseline = 'top';
@@ -666,17 +1065,26 @@ export class AlleppeyThreeRuntime {
         ctx.restore();
     }
 
-    private updateLyrics(timeSec: number, dt: number, snapMotion: boolean, pulse: number, bass: number) {
-        if (!this.lyricGroup || !this.camera || !this.measureCtx || !this.waitPlane) return;
+    private updateLyrics(
+        timeSec: number,
+        dt: number,
+        snapMotion: boolean,
+        pulse: number,
+        bass: number,
+    ): { activeCenterX: number; activeGlow: number } {
+        if (!this.lyricGroup || !this.camera || !this.measureCtx || !this.waitPlane) {
+            return { activeCenterX: 0, activeGlow: 0 };
+        }
         const { lyrics, showText, isPreviewMode, song, tuning } = this.options;
         this.lyricGroup.visible = showText;
-        if (!showText) return;
+        if (!showText) return { activeCenterX: 0, activeGlow: 0 };
 
         const bloomNorm = clamp01(tuning.bloom / 2);
         const textMotion = snapMotion ? 0 : clamp01(tuning.textMotion / 2);
-        const active = lyrics.activeLine;
+        const displayLine = lyrics.activeLine ?? lyrics.completedLine;
+        const isCompleted = !lyrics.activeLine && lyrics.completedLine !== null;
 
-        if (!active || active.tokens.length === 0) {
+        if (!displayLine || displayLine.tokens.length === 0) {
             this.rig?.root.removeFromParent();
             this.rig?.dispose();
             this.rig = null;
@@ -686,25 +1094,42 @@ export class AlleppeyThreeRuntime {
             if (wKey !== this.waitKey && this.waitCanvas && this.waitCtx && this.waitTex) {
                 this.waitKey = wKey;
                 this.waitCtx.clearRect(0, 0, this.waitCanvas.width, this.waitCanvas.height);
-                this.waitCtx.font = `700 54px "Cormorant Garamond", "Noto Serif Malayalam", ${resolveThemeFontStack(song.theme)}`;
+                this.waitCtx.font = `600 50px "Cormorant Garamond", "Noto Sans Malayalam", "Noto Serif Malayalam", ${resolveThemeFontStack(song.theme)}`;
                 this.waitCtx.textAlign = 'center';
                 this.waitCtx.textBaseline = 'middle';
+                this.waitCtx.strokeStyle = this.colors.rimOutlineCss;
+                this.waitCtx.lineWidth = 6;
+                this.waitCtx.strokeText(lyrics.waitingLabel, this.waitCanvas.width * 0.5, this.waitCanvas.height * 0.5, this.waitCanvas.width * 0.88);
                 this.waitCtx.fillStyle = this.colors.unlitInk;
                 this.waitCtx.fillText(lyrics.waitingLabel, this.waitCanvas.width * 0.5, this.waitCanvas.height * 0.5, this.waitCanvas.width * 0.88);
                 this.waitTex.needsUpdate = true;
             }
-            return;
+            return { activeCenterX: 0, activeGlow: 0 };
         }
 
         this.waitPlane.visible = false;
         const aspectBucket = Math.round(this.camera.aspect * 16);
-        const stamp = `${active.line.startTime}|${active.line.fullText}|${lyrics.lyricsFontScale}|${isPreviewMode ? 1 : 0}|${aspectBucket}|${document.fonts.status}|${tuning.palette}|${this.options.isDaylight ? 1 : 0}`;
+        const stamp = [
+            displayLine.line.startTime,
+            displayLine.line.fullText,
+            isCompleted ? 1 : 0,
+            lyrics.upcomingText,
+            lyrics.lyricsFontScale,
+            isPreviewMode ? 1 : 0,
+            aspectBucket,
+            document.fonts.status,
+            tuning.palette,
+            this.options.isDaylight ? 1 : 0,
+        ].join('|');
+
         if (stamp !== this.rigStamp || !this.rig) {
             this.rigStamp = stamp;
             this.rig?.root.removeFromParent();
             this.rig?.dispose();
             this.rig = createAlleppeyLanternRig({
-                line: active,
+                line: displayLine,
+                upcomingText: lyrics.upcomingText,
+                isCompletedState: isCompleted,
                 theme: song.theme,
                 colors: this.colors,
                 lyricsFontScale: lyrics.lyricsFontScale,
@@ -715,71 +1140,84 @@ export class AlleppeyThreeRuntime {
             if (this.rig) this.lyricGroup.add(this.rig.root);
         }
 
-        if (this.rig) {
-            updateAlleppeyLanternRigFrame(this.rig, {
-                timeSec,
-                dt,
-                snapMotion,
-                pulse,
-                bass,
-                textMotion,
-                bloomNorm,
-                colors: this.colors,
-                onWordShockwave: (x, z) => {
-                    spawnWaterRipple(this.ripplePool, x, z, 1.15, 2.5);
-                },
-            });
-        }
+        if (!this.rig) return { activeCenterX: 0, activeGlow: 0 };
+
+        return updateAlleppeyLanternRigFrame(this.rig, {
+            timeSec,
+            dt,
+            snapMotion,
+            pulse,
+            bass,
+            textMotion,
+            bloomNorm,
+            colors: this.colors,
+            onWordShockwave: (x, z) => {
+                if (this.options.staticMode || this.options.reducedMotion) return;
+                spawnWaterRipple(this.ripplePool, x, z, 0.92 + bass * 0.45, 2.5);
+            },
+        });
     }
 
     private renderStep(dt: number) {
-        if (this.destroyed || this.contextLost || this.width === 0) return;
-        if (!this.renderer || !this.scene || !this.camera || !this.mirrorCamera || !this.waterMesh || !this.waterMat || !this.reflectTarget || !this.lanternBowlInst || !this.rainGeom || !this.fireflyGeom) {
+        if (this.destroyed || !this.renderer || !this.scene || !this.camera || !this.mirrorCamera || !this.reflectTarget || !this.waterMat || !this.waterMesh || !this.rainGeom || !this.fireflyGeom) {
             return;
         }
+        const safeDt = Math.min(0.05, Math.max(0.001, dt));
+        this.frameCounter += 1;
 
-        const safeDt = Number.isFinite(dt) ? Math.min(0.05, Math.max(0.001, dt)) : 0.016;
-        const rawTime = this.options.currentTime.get();
-        const timeSec = Number.isFinite(rawTime) ? rawTime : 0;
         const frozen = this.options.staticMode || this.options.reducedMotion;
         const snapMotion = frozen || this.options.paused;
-        if (!snapMotion) {
-            this.elapsedSec += safeDt;
-        }
+        const timeSec = this.options.staticMode ? Math.max(0.8, this.options.currentTime.get()) : this.options.currentTime.get();
+        if (!snapMotion) this.animClock += safeDt;
 
-        const rawPower = this.options.audioPower.get();
-        const rawBass = this.options.audioBands.bass.get();
-        if ((Number.isFinite(rawPower) && rawPower > 1) || (Number.isFinite(rawBass) && rawBass > 1)) {
-            this.byteScaleAudio = true;
-        }
-        const power = snapMotion ? 0 : normalizeKeralaAudio(Number.isFinite(rawPower) ? rawPower : 0, this.byteScaleAudio);
-        const bass = snapMotion ? 0 : normalizeKeralaAudio(Number.isFinite(rawBass) ? rawBass : 0, this.byteScaleAudio);
-        const pulse = snapMotion ? 0 : clamp01(power * 0.6 + bass * 0.6);
+        // Direct MotionValue reads inside loop + frame-rate-independent damping
+        const normAudio = (v: number): number => clamp01(v > 1.5 ? v / 255 : v);
+        const rawPower = frozen ? 0.14 : normAudio(this.options.audioPower.get());
+        const rawLow = frozen ? 0.14 : normAudio(this.options.audioBands.lowMid.get());
+        const rawMid = frozen ? 0.16 : normAudio(Math.max(this.options.audioBands.mid.get(), this.options.audioBands.vocal.get()));
+        const rawHigh = frozen ? 0.12 : normAudio(this.options.audioBands.treble.get());
+        const rawBass = frozen ? 0.14 : normAudio(this.options.audioBands.bass.get());
+        const liveBeat = frozen ? 0 : clamp01(beatImpact.get());
+        const liveDownbeat = frozen ? 0 : clamp01(downbeatImpact.get());
 
-        const bassHit = !snapMotion && (bass - this.prevBass > 0.14 || bass > 0.72) && (this.elapsedSec - this.lastRippleTriggerAt > 0.28);
-        if (bassHit) this.lastRippleTriggerAt = this.elapsedSec;
-        this.prevBass = bass;
+        this.smoothBass = expSmooth(this.smoothBass, Math.max(rawBass, liveDownbeat * 0.85), 11, safeDt);
+        this.smoothLow = expSmooth(this.smoothLow, rawLow, 9, safeDt);
+        this.smoothMid = expSmooth(this.smoothMid, rawMid, 10, safeDt);
+        this.smoothHigh = expSmooth(this.smoothHigh, rawHigh, 12, safeDt);
+        this.smoothPulse = expSmooth(this.smoothPulse, clamp01(rawPower * 0.45 + rawMid * 0.45 + liveBeat * 0.4), 10, safeDt);
 
-        this.syncPalette(bass);
+        const bass = this.smoothBass;
+        const pulse = this.smoothPulse;
+        const combinedBassTrig = Math.max(rawBass, liveBeat * 0.9);
+        const bassHit = !snapMotion && ((combinedBassTrig - this.prevBassTrigger > 0.18 && combinedBassTrig > 0.34) || liveDownbeat > 0.65)
+            && (timeSec - this.lastRippleTriggerAt > 0.3);
+        if (bassHit) this.lastRippleTriggerAt = timeSec;
+        this.prevBassTrigger = combinedBassTrig;
 
-        const animTime = frozen ? 1.5 : timeSec;
-        const waveMotion = clamp01(this.options.tuning.waveMotion / 2);
-        const rainAmt = clamp01(this.options.tuning.rainAmount / 2);
+        const animTime = frozen ? 2.4 : this.animClock;
+        const waveMotion = Math.max(0.15, (2.0 - clamp01(this.options.tuning.waterCalmness / 2) * 1.65));
+        const rainAmt = clamp01((this.options.tuning.rainAmount * this.colors.rainDefaultScale) / 1.5);
         const lanternGlow = clamp01(this.options.tuning.lanternGlow / 2);
+        const cameraDrift = frozen ? 0 : clamp01(this.options.tuning.cameraDrift / 2) * 1.4;
 
-        // Camera smooth backwater drift
-        const targetCamX = frozen ? 0 : Math.sin(animTime * 0.26) * (1.8 + waveMotion * 1.1);
-        const targetCamY = frozen ? 1.4 : (1.45 + Math.cos(animTime * 0.22) * 0.45 + bass * 0.25);
-        const targetCamZ = frozen ? 21.5 : (21.5 - bass * 1.15);
+        this.syncPresetAppearance(bass, animTime);
+
+        // Gentle boat-like water-level camera drift keeping horizon open for lyrics
+        const targetCamX = frozen ? 0 : Math.sin(animTime * 0.22) * (1.25 * cameraDrift);
+        const targetCamY = frozen ? 0.95 : (0.95 + Math.cos(animTime * 0.19) * 0.22 * cameraDrift + bass * 0.08);
+        const targetCamZ = frozen ? 20.6 : (20.6 + Math.sin(animTime * 0.15) * 0.55 * cameraDrift - bass * 0.35);
         if (!snapMotion) {
-            stepSpring(this.camXSp, targetCamX, 18, 6.5, safeDt);
-            stepSpring(this.camYSp, targetCamY, 20, 7, safeDt);
-            stepSpring(this.camZSp, targetCamZ, 26, 8, safeDt);
+            stepSpring(this.camXSp, targetCamX, 16, 6.2, safeDt);
+            stepSpring(this.camYSp, targetCamY, 18, 6.5, safeDt);
+            stepSpring(this.camZSp, targetCamZ, 20, 7.2, safeDt);
         } else {
             this.camXSp.x = targetCamX; this.camYSp.x = targetCamY; this.camZSp.x = targetCamZ;
         }
+        const lookAtX = this.camXSp.x * 0.22;
+        const lookAtY = 0.18;
+        const lookAtZ = -16;
         this.camera.position.set(this.camXSp.x, this.camYSp.x, this.camZSp.x);
-        this.camera.lookAt(this.camXSp.x * 0.25, 0.4, -12);
+        this.camera.lookAt(lookAtX, lookAtY, lookAtZ);
 
         if (!snapMotion) {
             stepBackwaterSimulation({
@@ -797,53 +1235,70 @@ export class AlleppeyThreeRuntime {
             });
         }
 
-        // Sway silhouetted coconut palms in monsoon wind
+        // Sway silhouetted coconut palms organically in breeze
+        const swayAmp = (0.032 + waveMotion * 0.042 + this.smoothLow * 0.025) * (frozen ? 0 : 1);
         for (const p of this.palms) {
-            const sway = Math.sin(animTime * 1.1 + p.phase) * (0.045 + waveMotion * 0.07 + bass * 0.05);
-            p.group.rotation.z = p.baseRotZ + sway * 0.45;
+            const sway = Math.sin(animTime * 0.95 + p.phase) * swayAmp;
+            p.group.rotation.z = p.baseRotZ + sway * 0.42;
             if (p.crown) {
                 p.crown.rotation.z = sway;
-                p.crown.rotation.x = Math.cos(animTime * 1.3 + p.phase) * 0.04;
+                p.crown.rotation.x = Math.cos(animTime * 1.15 + p.phase) * swayAmp * 0.55;
             }
         }
 
+        // Primary Kettuvallam positioned gracefully to starboard/midground away from centered horizon lyrics
         if (this.houseboatGroup) {
-            this.houseboatGroup.position.set(this.houseboatState.x, this.houseboatState.y, this.houseboatState.z);
-            this.houseboatGroup.rotation.set(this.houseboatState.pitch, 0, this.houseboatState.roll);
-        }
-
-        // Floating oil-lantern bowls & warm flames
-        this.lanternBowlInst.visible = lanternGlow > 0.02;
-        for (let i = 0; i < this.lanternSwarm.length; i += 1) {
-            const l = this.lanternSwarm[i];
-            this.dummyObj.position.set(l.x, l.y, l.z);
-            this.dummyObj.rotation.set(l.tiltX, 0, l.tiltZ);
-            this.dummyObj.scale.setScalar(l.scale);
-            this.dummyObj.updateMatrix();
-            this.lanternBowlInst.setMatrixAt(i, this.dummyObj.matrix);
-
-            if (i < this.lanternFlameSprites.length) {
-                const spr = this.lanternFlameSprites[i];
-                spr.visible = lanternGlow > 0.02;
-                spr.position.set(l.x, l.y + 0.34 * l.scale, l.z);
-                const fFlicker = 0.85 + 0.25 * Math.sin(animTime * 6.5 + l.phase) + bass * 0.35;
-                spr.scale.setScalar(l.scale * 1.45 * lanternGlow * fFlicker);
+            this.houseboatGroup.visible = this.options.tuning.showHouseboat;
+            const hx = frozen ? 5.6 : this.houseboatState.x;
+            const hy = frozen
+                ? evaluateLagoonWaveY(hx, this.houseboatState.z, 2.4, 0.1, waveMotion) + 0.1
+                : this.houseboatState.y;
+            this.houseboatGroup.position.set(hx, hy, this.houseboatState.z);
+            this.houseboatGroup.rotation.z = frozen ? 0 : this.houseboatState.roll;
+            this.houseboatGroup.rotation.x = frozen ? 0 : this.houseboatState.pitch;
+            this.houseboatGroup.rotation.y = frozen ? 0 : Math.sin(animTime * 0.12) * 0.05;
+            if (this.boatLight) {
+                this.boatLight.position.set(hx + 3.4, hy + 1.35, this.houseboatState.z + 0.4);
             }
         }
-        this.lanternBowlInst.instanceMatrix.needsUpdate = true;
+
+        // Distant Kettuvallams and slender Vallam canoes
+        for (const v of this.secondaryVessels) {
+            v.group.visible = this.options.tuning.showHouseboat || v.isVallam;
+            if (!v.group.visible) continue;
+            const driftX = frozen ? v.baseX : (((v.baseX + animTime * v.speed + 24) % 48) - 24);
+            const wy = evaluateLagoonWaveY(driftX, v.baseZ, animTime, bass * 0.35, waveMotion);
+            v.group.position.set(driftX, wy + 0.06, v.baseZ);
+            v.group.rotation.z = Math.sin(animTime * 0.9 + v.phase) * (v.isVallam ? 0.032 : 0.018) * waveMotion;
+        }
+
+        // Floating brass oil lanterns bobbing on ripples
+        const showLanterns = lanternGlow > 0.04;
+        const activeLanternCount = this.appliedTier === 0 ? 12 : MAX_LANTERNS;
+        for (let i = 0; i < this.lanternMeshes.length; i += 1) {
+            const mesh = this.lanternMeshes[i];
+            const b = this.lanternSwarm.at(i);
+            mesh.visible = showLanterns && i < activeLanternCount && b !== undefined;
+            if (!mesh.visible || !b) continue;
+            mesh.position.set(b.x, b.y, b.z);
+            mesh.rotation.set(b.tiltX, 0, b.tiltZ);
+            const flicker = 0.85 + 0.15 * Math.sin(animTime * 4.5 + b.phase) + bass * 0.22;
+            mesh.scale.setScalar(b.scale * (0.68 + lanternGlow * 0.65) * flicker);
+        }
 
         // Monsoon rain streaks
         if (this.rainLines) {
-            this.rainLines.visible = rainAmt > 0.02 && !this.options.seeThrough;
+            this.rainLines.visible = rainAmt > 0.04 && !this.options.seeThrough && !frozen;
             if (this.rainLines.visible) {
-                const activeDrops = Math.max(12, Math.floor(MAX_RAIN * rainAmt));
+                const maxForTier = this.appliedTier === 0 ? 50 : this.appliedTier === 1 ? 100 : MAX_RAIN;
+                const activeDrops = Math.max(8, Math.floor(maxForTier * rainAmt));
                 this.rainGeom.setDrawRange(0, activeDrops * 2);
                 for (let i = 0; i < activeDrops; i += 1) {
                     const r = this.rainSwarm[i];
                     this.rainPositions[i * 6] = r.x;
                     this.rainPositions[i * 6 + 1] = r.y;
                     this.rainPositions[i * 6 + 2] = r.z;
-                    this.rainPositions[i * 6 + 3] = r.x - r.vx * 0.035;
+                    this.rainPositions[i * 6 + 3] = r.x - r.vx * 0.032;
                     this.rainPositions[i * 6 + 4] = r.y + r.length;
                     this.rainPositions[i * 6 + 5] = r.z;
                 }
@@ -851,58 +1306,95 @@ export class AlleppeyThreeRuntime {
             }
         }
 
-        // Backwater fireflies
-        for (let i = 0; i < MAX_FIREFLIES; i += 1) {
-            const f = this.fireflySwarm[i];
-            this.fireflyPositions[i * 3] = f.x;
-            this.fireflyPositions[i * 3 + 1] = f.y;
-            this.fireflyPositions[i * 3 + 2] = f.z;
-            const glow = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(animTime * 3.1 + f.phase)) + bass * 0.3;
-            const hex = this.colors.fireflyHexes[f.colorSlot % this.colors.fireflyHexes.length] ?? 0xfde68a;
-            this.tmpCol.setHex(hex).multiplyScalar(clamp01(glow * (0.5 + lanternGlow * 0.6)));
-            this.fireflyColors[i * 3] = this.tmpCol.r;
-            this.fireflyColors[i * 3 + 1] = this.tmpCol.g;
-            this.fireflyColors[i * 3 + 2] = this.tmpCol.b;
+        // Warm dusk & night fireflies modulated by high frequencies
+        if (this.fireflyPoints) {
+            const fireflyLimit = this.appliedTier === 0 ? 60 : this.appliedTier === 1 ? 110 : MAX_FIREFLIES;
+            this.fireflyGeom.setDrawRange(0, fireflyLimit);
+            this.fireflyPoints.visible = this.colors.fireflyOpacity * (0.2 + lanternGlow * 0.8) > 0.05;
+            if (this.fireflyPoints.visible) {
+                for (let i = 0; i < fireflyLimit; i += 1) {
+                    const f = this.fireflySwarm[i];
+                    this.fireflyPositions[i * 3] = f.x;
+                    this.fireflyPositions[i * 3 + 1] = f.y;
+                    this.fireflyPositions[i * 3 + 2] = f.z;
+                    const glow = (0.4 + 0.6 * (0.5 + 0.5 * Math.sin(animTime * 2.8 + f.phase)) + this.smoothHigh * 0.35) * this.colors.fireflyOpacity;
+                    const hex = this.colors.fireflyHexes[f.colorSlot % this.colors.fireflyHexes.length] ?? 0xfde68a;
+                    this.tmpCol.setHex(hex).multiplyScalar(clamp01(glow * (0.45 + lanternGlow * 0.65)));
+                    this.fireflyColors[i * 3] = this.tmpCol.r;
+                    this.fireflyColors[i * 3 + 1] = this.tmpCol.g;
+                    this.fireflyColors[i * 3 + 2] = this.tmpCol.b;
+                }
+                (this.fireflyGeom.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
+                (this.fireflyGeom.getAttribute('color') as THREE.BufferAttribute).needsUpdate = true;
+            }
         }
-        (this.fireflyGeom.getAttribute('position') as THREE.BufferAttribute).needsUpdate = true;
-        (this.fireflyGeom.getAttribute('color') as THREE.BufferAttribute).needsUpdate = true;
 
-        this.updateLyrics(timeSec, safeDt, snapMotion, pulse, bass);
+        const lyricTelemetry = this.updateLyrics(timeSec, safeDt, snapMotion, pulse, bass);
         this.drawHudOverlay();
 
-        // Update water shader uniforms & render real-time planar mirror pass
+        // Update water shader uniforms
         this.waterMat.uniforms.uTime.value = animTime;
         this.waterMat.uniforms.uBass.value = bass;
+        this.waterMat.uniforms.uLow.value = this.smoothLow;
+        this.waterMat.uniforms.uMid.value = this.smoothMid;
+        this.waterMat.uniforms.uHigh.value = this.smoothHigh;
+        this.waterMat.uniforms.uLyricGlow.value = lyricTelemetry.activeGlow;
+        this.waterMat.uniforms.uLyricPosX.value = lyricTelemetry.activeCenterX;
+        this.waterMat.uniforms.uLyricWidth.value = this.rig ? Math.max(3.5, this.rig.spanWorldW * 0.55) : 5.5;
+
         const rippleVecs = this.waterMat.uniforms.uRipples.value as THREE.Vector4[];
-        for (let i = 0; i < MAX_WATER_RIPPLES; i += 1) {
+        for (let i = 0; i < this.ripplePool.length; i += 1) {
             const rp = this.ripplePool[i];
             rippleVecs[i].set(rp.x, rp.z, rp.age, rp.strength);
         }
 
-        if (!this.options.seeThrough) {
-            this.mirrorCamera.fov = this.camera.fov;
-            this.mirrorCamera.aspect = this.camera.aspect;
-            this.mirrorCamera.position.set(
-                this.camera.position.x,
-                2 * BACKWATER_SURFACE_Y - this.camera.position.y,
-                this.camera.position.z,
-            );
-            this.mirrorCamera.lookAt(
-                this.camXSp.x * 0.25,
-                2 * BACKWATER_SURFACE_Y - 0.4,
-                -12,
-            );
-            this.mirrorCamera.updateProjectionMatrix();
+        // Selective planar mirror reflection pass with recursion & cadence control
+        const cadence = TIER_REFLECT_CADENCE[this.appliedTier];
+        const shouldRenderReflection = !this.options.seeThrough
+            && !this.isRenderingReflection
+            && this.options.tuning.reflectionIntensity > 0.02
+            && (snapMotion || (this.frameCounter % cadence === 0));
 
-            this.waterMesh.visible = false;
-            this.renderer.setRenderTarget(this.reflectTarget);
-            this.renderer.clear();
-            this.renderer.render(this.scene, this.mirrorCamera);
-            this.renderer.setRenderTarget(null);
-            this.waterMesh.visible = true;
+        if (shouldRenderReflection) {
+            this.isRenderingReflection = true;
+            const prevLyricVis = this.lyricGroup?.visible ?? true;
+            const prevRainVis = this.rainLines?.visible ?? false;
+            try {
+                this.mirrorCamera.fov = this.camera.fov;
+                this.mirrorCamera.aspect = this.camera.aspect;
+                this.mirrorCamera.near = this.camera.near;
+                this.mirrorCamera.far = this.camera.far;
+                this.mirrorCamera.position.set(
+                    this.camera.position.x,
+                    2 * BACKWATER_SURFACE_Y - this.camera.position.y,
+                    this.camera.position.z,
+                );
+                this.mirrorCamera.lookAt(lookAtX, 2 * BACKWATER_SURFACE_Y - lookAtY, lookAtZ);
+                this.mirrorCamera.updateProjectionMatrix();
+
+                this.waterMesh.visible = false;
+                if (this.lyricGroup) this.lyricGroup.visible = false;
+                if (this.rainLines) this.rainLines.visible = false;
+
+                this.renderer.clippingPlanes = [this.waterClipPlane];
+                this.renderer.setRenderTarget(this.reflectTarget);
+                this.renderer.clear();
+                this.renderer.render(this.scene, this.mirrorCamera);
+            } finally {
+                this.renderer.clippingPlanes = [];
+                this.renderer.setRenderTarget(null);
+                this.waterMesh.visible = true;
+                if (this.lyricGroup) this.lyricGroup.visible = prevLyricVis;
+                if (this.rainLines) this.rainLines.visible = prevRainVis;
+                this.isRenderingReflection = false;
+            }
         }
 
-        if (this.composer && !this.options.seeThrough && clamp01(this.options.tuning.bloom / 2) > 0.01) {
+        const allowBloom = this.composer
+            && this.appliedTier > 0
+            && !this.options.seeThrough
+            && clamp01(this.options.tuning.bloom / 2) > 0.01;
+        if (allowBloom && this.composer) {
             this.composer.render();
         } else {
             this.renderer.render(this.scene, this.camera);
@@ -917,9 +1409,9 @@ export class AlleppeyThreeRuntime {
     swapSong(song: AlleppeySongContext): Promise<boolean> {
         if (this.destroyed) return Promise.resolve(false);
         this.options.song = song;
-        this.colors = resolveAlleppeyColors(this.options.tuning.palette, song.theme, this.options.isDaylight);
+        this.colors = resolveAlleppeyColors(this.options.tuning.palette, this.options.isDaylight);
         this.paletteDirty = true;
-        this.prevBass = 0;
+        this.prevBassTrigger = 0;
         this.lastRippleTriggerAt = -10;
         this.rainSwarm = createRainSwarm(song.seed, MAX_RAIN);
         this.lanternSwarm = createFloatingLanterns(song.seed, MAX_LANTERNS);
@@ -938,12 +1430,24 @@ export class AlleppeyThreeRuntime {
         if (!this.shouldRunLoop()) this.renderOnce();
     }
 
-    setTuning(tuning: AlleppeyTuning) {
-        if (this.destroyed || this.options.tuning === tuning) return;
+    setTuning(rawTuning: AlleppeyTuning) {
+        if (this.destroyed || this.options.tuning === rawTuning) return;
+        const tuning = normalizeAlleppeyTuning(rawTuning);
+        if (alleppeyTuningEqual(this.options.tuning, tuning)) {
+            this.options.tuning = tuning;
+            return;
+        }
+        const prevQuality = this.options.tuning.quality;
         this.options.tuning = tuning;
-        this.colors = resolveAlleppeyColors(tuning.palette, this.options.song.theme, this.options.isDaylight);
+        this.colors = resolveAlleppeyColors(tuning.palette, this.options.isDaylight);
         this.paletteDirty = true;
+        this.rigStamp = '';
+        this.waitKey = '';
         this.lastHudKey = '';
+        if (prevQuality !== tuning.quality) {
+            this.appliedTier = stepQualityHysteresis(this.qualityState, tuning.quality, 16.6, 0.016);
+            this.resizeToHost(true);
+        }
         if (!this.shouldRunLoop()) this.renderOnce();
     }
 
@@ -955,7 +1459,6 @@ export class AlleppeyThreeRuntime {
 
     setAudioSources(audioPower: MotionValue<number>, audioBands: AudioBands) {
         if (this.destroyed || (this.options.audioPower === audioPower && this.options.audioBands === audioBands)) return;
-        this.byteScaleAudio = false;
         this.options.audioPower = audioPower;
         this.options.audioBands = audioBands;
     }
@@ -981,7 +1484,7 @@ export class AlleppeyThreeRuntime {
         const themeChanged = this.options.isDaylight !== flags.isDaylight;
         Object.assign(this.options, flags);
         if (themeChanged) {
-            this.colors = resolveAlleppeyColors(this.options.tuning.palette, this.options.song.theme, flags.isDaylight);
+            this.colors = resolveAlleppeyColors(this.options.tuning.palette, flags.isDaylight);
             this.lastHudKey = '';
             this.rigStamp = '';
             this.waitKey = '';
@@ -994,7 +1497,7 @@ export class AlleppeyThreeRuntime {
             this.renderOnce();
         } else if (!wasRunning && nowRunning) {
             this.startLoop();
-        } else if (!nowRunning) {
+        } else {
             this.renderOnce();
         }
     }
@@ -1006,51 +1509,31 @@ export class AlleppeyThreeRuntime {
         this.resizeObserver?.disconnect();
         this.resizeObserver = null;
 
+        if (this.renderer) {
+            this.renderer.domElement.removeEventListener('webglcontextlost', this.handleContextLost, false);
+            this.renderer.domElement.removeEventListener('webglcontextrestored', this.handleContextRestored, false);
+        }
+
         this.rig?.root.removeFromParent();
         this.rig?.dispose();
         this.rig = null;
 
-        this.reflectTarget?.dispose(); this.reflectTarget = null;
-        this.skyTex?.dispose(); this.skyTex = null;
-        this.fireflyTexture?.dispose(); this.fireflyTexture = null;
-        this.waitTex?.dispose(); this.waitTex = null;
-        this.lanternBowlInst?.dispose(); this.lanternBowlInst = null;
-
-        for (const g of this.disposableGeoms) g.dispose();
-        for (const m of this.disposableMats) m.dispose();
-        this.disposableGeoms = [];
-        this.disposableMats = [];
-
-        this.bloomPass?.materialHighPassFilter.dispose();
+        this.composer?.dispose();
         this.bloomPass?.dispose();
         this.outputPass?.dispose();
-        this.renderPass?.dispose();
-        this.composer?.dispose();
-        this.composer = null;
-        this.renderPass = null;
-        this.bloomPass = null;
-        this.outputPass = null;
+        for (const t of this.disposableTargets) t.dispose();
+        for (const g of this.disposableGeoms) g.dispose();
+        for (const m of this.disposableMats) m.dispose();
+        for (const t of this.disposableTex) t.dispose();
 
-        if (this.renderer) {
-            this.renderer.domElement.removeEventListener('webglcontextlost', this.handleLostBound);
-            this.renderer.domElement.removeEventListener('webglcontextrestored', this.handleRestoredBound);
-            if (!this.contextLost) {
-                try {
-                    this.renderer.forceContextLoss();
-                } catch {
-                    // Ignore release errors
-                }
-            }
-            this.renderer.dispose();
-            this.renderer.domElement.remove();
-            this.renderer = null;
-        }
+        this.renderer?.domElement.remove();
+        this.renderer?.dispose();
         this.hudCanvas?.remove();
-        this.hudCanvas = null;
-        this.hudCtx = null;
-        this.measureCanvas = null;
-        this.measureCtx = null;
-        this.waitCanvas = null;
-        this.waitCtx = null;
+
+        this.renderer = null;
+        this.scene = null;
+        this.camera = null;
+        this.mirrorCamera = null;
+        this.composer = null;
     }
 }

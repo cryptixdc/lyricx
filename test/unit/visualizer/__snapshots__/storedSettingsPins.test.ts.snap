@@ -22,7 +22,7 @@ exports[`what is read at start-up > from a JSON list under an older key, and bes
 
 exports[`what is read at start-up > from a JSON list under every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"lanternGlow":1,"cameraDrift":1,"rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"0":1,"1":2,"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -84,7 +84,7 @@ exports[`what is read at start-up > from a JSON number under an older key, and b
 
 exports[`what is read at start-up > from a JSON number under every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"lanternGlow":1,"cameraDrift":1,"rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -146,7 +146,7 @@ exports[`what is read at start-up > from a JSON text under an older key, and bes
 
 exports[`what is read at start-up > from a JSON text under every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"lanternGlow":1,"cameraDrift":1,"rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"0":"w","1":"o","2":"r","3":"d","4":"s","render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -188,7 +188,7 @@ exports[`what is read at start-up > from a JSON text under every key 1`] = `
 
 exports[`what is read at start-up > from a stored object that holds one field only: the rest are the defaults 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"lantern","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"lantern","reflectionIntensity":1,"waterCalmness":1,"lanternGlow":1,"cameraDrift":1,"rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":0.5,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"builtin"}",
@@ -250,7 +250,7 @@ exports[`what is read at start-up > from an empty text under an older key, and b
 
 exports[`what is read at start-up > from an empty text under every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -312,7 +312,7 @@ exports[`what is read at start-up > from text that is not JSON under an older ke
 
 exports[`what is read at start-up > from text that is not JSON under every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -374,7 +374,7 @@ exports[`what is read at start-up > from the JSON null under an older key, and b
 
 exports[`what is read at start-up > from the JSON null under every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"lanternGlow":1,"cameraDrift":1,"rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -416,7 +416,7 @@ exports[`what is read at start-up > from the JSON null under every key 1`] = `
 
 exports[`what is read at start-up > from the current shape of every key 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","rainAmount":1.5,"lanternGlow":1.4,"waveMotion":0.7,"sky":0.5,"textMotion":1.2,"bloom":1.1,"backwaterFrame":false,"showHouseboat":false}",
+  "alleppeyTuning": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","reflectionIntensity":1.35,"waterCalmness":0.7,"lanternGlow":1.4,"cameraDrift":0.6,"rainAmount":1.5,"sky":0.5,"textMotion":1.2,"bloom":1.1,"showLyricReflection":false,"quality":"medium","backwaterFrame":false,"showHouseboat":false}",
   "backgroundOpacity": "0.4",
   "cadenzaTuning": "{"render":{"scale":1.5,"antialias":"global"},"fontScale":1.3,"widthRatio":0.6,"motionAmount":0.8,"glowIntensity":1.4,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":false,"emojiPackSource":"custom","avatarSource":"color"}",
@@ -458,7 +458,7 @@ exports[`what is read at start-up > from the current shape of every key 1`] = `
 
 exports[`what is read at start-up > from the old shapes still on disks 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.4,"widthRatio":0.5,"motionAmount":1.2,"glowIntensity":0.7,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":false,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -500,7 +500,7 @@ exports[`what is read at start-up > from the old shapes still on disks 1`] = `
 
 exports[`what is read at start-up > from values out of range, of the wrong kind, and of no known name 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":0,"waveMotion":2,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1.5,"waterCalmness":0,"lanternGlow":0,"cameraDrift":1,"rainAmount":2,"sky":0,"textMotion":1,"bloom":2,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":99,"widthRatio":"wide","motionAmount":null,"glowIntensity":-1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":0,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -551,7 +551,7 @@ exports[`what is read at start-up > prefers the new key where an old one is ther
 
 exports[`what is read at start-up > with nothing stored 1`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.75",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",
@@ -595,53 +595,53 @@ exports[`what is written > by a change and by a reset of 'alleppey_tuning' 1`] =
 [
   {
     "from": "nothing stored",
-    "patch": "{"rainAmount":1.6}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.6,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+    "patch": "{"rainAmount":1.6,"reflectionIntensity":0.6}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":0.6,"waterCalmness":1,"lanternGlow":1,"cameraDrift":1,"rainAmount":1.6,"sky":0.96,"textMotion":1,"bloom":0.72,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   },
   {
     "from": "nothing stored",
-    "patch": "{"rainAmount":9,"sky":-1,"bloom":5}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":1.1,"waveMotion":1,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":true,"showHouseboat":true}",
+    "patch": "{"rainAmount":9,"sky":-1,"bloom":5,"waterCalmness":-2,"cameraDrift":9}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":0.6,"waterCalmness":0,"lanternGlow":1,"cameraDrift":2,"rainAmount":2,"sky":0,"textMotion":1,"bloom":2,"showLyricReflection":true,"quality":"auto","backwaterFrame":true,"showHouseboat":true}",
   },
   {
     "from": "nothing stored",
-    "patch": "{"palette":"emerald","backwaterFrame":false,"showHouseboat":false}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"emerald","rainAmount":2,"lanternGlow":1.1,"waveMotion":1,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+    "patch": "{"palette":"emerald","showLyricReflection":false,"quality":"high","backwaterFrame":false,"showHouseboat":false}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"dawn","reflectionIntensity":0.6,"waterCalmness":0,"lanternGlow":1,"cameraDrift":2,"rainAmount":2,"sky":0,"textMotion":1,"bloom":2,"showLyricReflection":false,"quality":"high","backwaterFrame":false,"showHouseboat":false}",
   },
   {
     "from": "nothing stored",
-    "patch": "{"palette":"invalid","waveMotion":null}",
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":1.1,"waveMotion":1,"sky":0,"textMotion":1,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+    "patch": "{"palette":"invalid","waterCalmness":null,"quality":"ultra"}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":0.6,"waterCalmness":1,"lanternGlow":1,"cameraDrift":2,"rainAmount":2,"sky":0,"textMotion":1,"bloom":2,"showLyricReflection":false,"quality":"auto","backwaterFrame":false,"showHouseboat":false}",
   },
   {
     "from": "nothing stored",
     "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   },
   {
     "from": "the current shape",
-    "patch": "{"rainAmount":1.6}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","rainAmount":1.6,"lanternGlow":1.4,"waveMotion":0.7,"sky":0.5,"textMotion":1.2,"bloom":1.1,"backwaterFrame":false,"showHouseboat":false}",
+    "patch": "{"rainAmount":1.6,"reflectionIntensity":0.6}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","reflectionIntensity":0.6,"waterCalmness":0.7,"lanternGlow":1.4,"cameraDrift":0.6,"rainAmount":1.6,"sky":0.5,"textMotion":1.2,"bloom":1.1,"showLyricReflection":false,"quality":"medium","backwaterFrame":false,"showHouseboat":false}",
   },
   {
     "from": "the current shape",
-    "patch": "{"rainAmount":9,"sky":-1,"bloom":5}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","rainAmount":2,"lanternGlow":1.4,"waveMotion":0.7,"sky":0,"textMotion":1.2,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+    "patch": "{"rainAmount":9,"sky":-1,"bloom":5,"waterCalmness":-2,"cameraDrift":9}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"lantern","reflectionIntensity":0.6,"waterCalmness":0,"lanternGlow":1.4,"cameraDrift":2,"rainAmount":2,"sky":0,"textMotion":1.2,"bloom":2,"showLyricReflection":false,"quality":"medium","backwaterFrame":false,"showHouseboat":false}",
   },
   {
     "from": "the current shape",
-    "patch": "{"palette":"emerald","backwaterFrame":false,"showHouseboat":false}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"emerald","rainAmount":2,"lanternGlow":1.4,"waveMotion":0.7,"sky":0,"textMotion":1.2,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+    "patch": "{"palette":"emerald","showLyricReflection":false,"quality":"high","backwaterFrame":false,"showHouseboat":false}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"dawn","reflectionIntensity":0.6,"waterCalmness":0,"lanternGlow":1.4,"cameraDrift":2,"rainAmount":2,"sky":0,"textMotion":1.2,"bloom":2,"showLyricReflection":false,"quality":"high","backwaterFrame":false,"showHouseboat":false}",
   },
   {
     "from": "the current shape",
-    "patch": "{"palette":"invalid","waveMotion":null}",
-    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"monsoon","rainAmount":2,"lanternGlow":1.4,"waveMotion":1,"sky":0,"textMotion":1.2,"bloom":2,"backwaterFrame":false,"showHouseboat":false}",
+    "patch": "{"palette":"invalid","waterCalmness":null,"quality":"ultra"}",
+    "written": "{"render":{"scale":0.75,"antialias":"global"},"palette":"goldenHour","reflectionIntensity":0.6,"waterCalmness":1,"lanternGlow":1.4,"cameraDrift":2,"rainAmount":2,"sky":0,"textMotion":1.2,"bloom":2,"showLyricReflection":false,"quality":"auto","backwaterFrame":false,"showHouseboat":false}",
   },
   {
     "from": "the current shape",
     "reset": true,
-    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+    "written": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   },
 ]
 `;
@@ -2082,7 +2082,7 @@ exports[`what is written > for the chosen style, the chosen background, the opac
 
 exports[`what is written > for the chosen style, the chosen background, the opacities, the two switches of the common background and the web pages 2`] = `
 {
-  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"monsoon","rainAmount":1.05,"lanternGlow":1.1,"waveMotion":1,"sky":0.94,"textMotion":1,"bloom":0.78,"backwaterFrame":true,"showHouseboat":true}",
+  "alleppeyTuning": "{"render":{"scale":"global","antialias":"global"},"palette":"goldenHour","reflectionIntensity":1,"waterCalmness":1,"showLyricReflection":true,"lanternGlow":1,"cameraDrift":1,"quality":"auto","rainAmount":0.75,"sky":0.96,"textMotion":1,"bloom":0.72,"backwaterFrame":true,"showHouseboat":true}",
   "backgroundOpacity": "0.4",
   "cadenzaTuning": "{"render":{"scale":"global","antialias":"global"},"fontScale":1.12,"widthRatio":0.72,"motionAmount":1,"glowIntensity":1,"beamIntensity":0}",
   "cappellaTuning": "{"showEmoMessages":true,"emojiPackSource":"builtin","avatarSource":"cover"}",

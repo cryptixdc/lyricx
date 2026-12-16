@@ -5,7 +5,6 @@ import { resolveThemeFontStack, resolveThemeFontWeight } from '../../../utils/fo
 import { resolveLyricAntialias } from '../../../utils/lyricRenderQuality';
 import { getLineRenderEndTime } from '../../../utils/lyrics/renderHints';
 import type { VisualizerSharedProps } from '../definition';
-import { prepareKeralaLine } from '../kerala/keralaSceneModel';
 import { useVisualizerPixiHost } from '../pixi/pixiRuntimeHost';
 import { useLyricRenderQuality } from '../renderQuality/useLyricRenderQuality';
 import { useVisualizerRuntime } from '../runtime';
@@ -13,11 +12,13 @@ import { useVisualizerSongCommit } from '../songHandover';
 import { resolveSubtitleFontSizes } from '../subtitleFontSizes';
 import VisualizerShell from '../VisualizerShell';
 import VisualizerSubtitleOverlay from '../VisualizerSubtitleOverlay';
+import { prepareAlleppeyLine } from './alleppeyLyricPrep';
 import type { AlleppeyLyricsFrame, AlleppeySongContext, AlleppeyThreeRuntime } from './createAlleppeyThreeRuntime';
+import { normalizeAlleppeyTuning } from './tuning';
 import type { AlleppeyTuning } from './types';
 
 // src/components/visualizer/alleppey/VisualizerAlleppey.tsx
-// React shell binding Alleppey Backwaters planar reflection 3D runtime, song handover, and subtitle overlay.
+// React shell binding Alappuzha Backwaters Three.js runtime, song handover, CJK/Malayalam lyric prep & subtitle overlay.
 
 interface VisualizerAlleppeyProps extends VisualizerSharedProps {
     alleppeyTuning: AlleppeyTuning;
@@ -25,7 +26,7 @@ interface VisualizerAlleppeyProps extends VisualizerSharedProps {
 
 const VisualizerAlleppey: React.FC<VisualizerAlleppeyProps> = (props) => {
     const {
-        alleppeyTuning,
+        alleppeyTuning: rawAlleppeyTuning,
         currentTime,
         currentLineIndex,
         lines,
@@ -52,6 +53,7 @@ const VisualizerAlleppey: React.FC<VisualizerAlleppeyProps> = (props) => {
     } = props;
 
     const seeThrough = !isPreviewMode && (props.background?.transparent ?? false);
+    const alleppeyTuning = useMemo(() => normalizeAlleppeyTuning(rawAlleppeyTuning), [rawAlleppeyTuning]);
     const { t } = useTranslation();
     const reducedMotion = useReducedMotionFor('uiMicroMotion');
     const hostRef = useRef<HTMLDivElement>(null);
@@ -70,28 +72,32 @@ const VisualizerAlleppey: React.FC<VisualizerAlleppeyProps> = (props) => {
     });
     const committedSeed = committedSong.seed ? String(committedSong.seed) : 'alleppey';
 
-    const { activeLine, recentCompletedLine, nextLines } = useVisualizerRuntime({
+    const { activeLine, recentCompletedLine, upcomingLine, nextLines } = useVisualizerRuntime({
         currentTime,
         currentLineIndex,
         lines,
         getLineEndTime: getLineRenderEndTime,
     });
 
-    const lineForStage = currentLineIndex >= 0 && currentLineIndex < lines.length ? activeLine : recentCompletedLine;
     const preparedActive = useMemo(
-        () => prepareKeralaLine(lineForStage),
-        [lineForStage],
+        () => prepareAlleppeyLine(activeLine),
+        [activeLine],
     );
-    const preparedNext = useMemo(() => prepareKeralaLine(nextLines[0]), [nextLines]);
+    const preparedCompleted = useMemo(
+        () => prepareAlleppeyLine(recentCompletedLine),
+        [recentCompletedLine],
+    );
+    const upcomingText = upcomingLine?.fullText.trim() ?? '';
 
     const lyricsFrame = useMemo<AlleppeyLyricsFrame>(() => ({
         activeLine: preparedActive,
-        nextLine: preparedNext,
+        completedLine: preparedCompleted,
+        upcomingText,
         lyricsFontScale,
         waitingLabel: t('ui.waitingForMusic'),
         songTitle: songTitle ?? '',
         songArtist: songArtist ?? '',
-    }), [lyricsFontScale, preparedActive, preparedNext, songArtist, songTitle, t]);
+    }), [lyricsFontScale, preparedActive, preparedCompleted, songArtist, songTitle, t, upcomingText]);
 
     const flags = useMemo(() => ({
         isDaylight,
@@ -178,7 +184,8 @@ const VisualizerAlleppey: React.FC<VisualizerAlleppeyProps> = (props) => {
     }), [currentTime, paused, reducedMotion, runtimeRef, staticMode]);
 
     const fontSizes = resolveSubtitleFontSizes(lyricsFontScale);
-    const currentLine = currentLineIndex >= 0 && currentLineIndex < lines.length ? lines[currentLineIndex] : undefined;
+    const hasActiveLine = currentLineIndex >= 0 && currentLineIndex < lines.length;
+    const currentLine = hasActiveLine ? activeLine : recentCompletedLine;
     const fallbackText = currentLine ? currentLine.fullText : '';
 
     return (

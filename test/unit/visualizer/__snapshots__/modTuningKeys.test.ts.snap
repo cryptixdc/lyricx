@@ -11,6 +11,11 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "min": 0,
       "type": "number",
     },
+    "cameraDrift": {
+      "max": 2,
+      "min": 0,
+      "type": "number",
+    },
     "lanternGlow": {
       "max": 2,
       "min": 0,
@@ -18,11 +23,10 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
     },
     "palette": {
       "options": [
+        "goldenHour",
         "monsoon",
         "lantern",
-        "emerald",
-        "midnight",
-        "theme",
+        "dawn",
       ],
       "type": "choice",
     },
@@ -31,7 +35,15 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "min": 0,
       "type": "number",
     },
+    "reflectionIntensity": {
+      "max": 1.5,
+      "min": 0,
+      "type": "number",
+    },
     "showHouseboat": {
+      "type": "boolean",
+    },
+    "showLyricReflection": {
       "type": "boolean",
     },
     "sky": {
@@ -44,7 +56,7 @@ exports[`mod tuning keys > are pinned, so a renamed or dropped key is a visible 
       "min": 0,
       "type": "number",
     },
-    "waveMotion": {
+    "waterCalmness": {
       "max": 2,
       "min": 0,
       "type": "number",

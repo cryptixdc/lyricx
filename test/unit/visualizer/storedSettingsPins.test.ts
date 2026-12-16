@@ -163,7 +163,9 @@ const CURRENT: Record<string, unknown> = {
     },
     alleppey_tuning: {
         ...DEFAULT_ALLEPPEY_TUNING,
-        palette: 'lantern', rainAmount: 1.5, lanternGlow: 1.4, waveMotion: 0.7, sky: 0.5, textMotion: 1.2, bloom: 1.1,
+        palette: 'lantern', reflectionIntensity: 1.35, waterCalmness: 0.7, showLyricReflection: !DEFAULT_ALLEPPEY_TUNING.showLyricReflection,
+        lanternGlow: 1.4, cameraDrift: 0.6, quality: 'medium',
+        rainAmount: 1.5, sky: 0.5, textMotion: 1.2, bloom: 1.1,
         backwaterFrame: !DEFAULT_ALLEPPEY_TUNING.backwaterFrame, showHouseboat: !DEFAULT_ALLEPPEY_TUNING.showHouseboat,
         render: { scale: 0.75, antialias: 'global' },
     },
@@ -354,7 +356,9 @@ describe('what is read at start-up', () => {
                 launches: 0, overlayFrame: 'no', textOnly: 'yes', sky: -1, collage: 9,
             }),
             alleppey_tuning: json({
-                palette: 'invalid-alleppey', rainAmount: 9, lanternGlow: -1, waveMotion: 99, sky: -0.5, textMotion: 'bad', bloom: 8,
+                palette: 'invalid-alleppey', reflectionIntensity: 9, waterCalmness: -2, showLyricReflection: 'no',
+                lanternGlow: -1, cameraDrift: 'fast', quality: 'ultra',
+                rainAmount: 9, sky: -0.5, textMotion: 'bad', bloom: 8,
                 backwaterFrame: 'no', showHouseboat: 1, render: { scale: 7, antialias: 'taa' },
             }),
             kerala_tuning: json({
@@ -439,7 +443,7 @@ const UNITS: Array<{ key: string; field: string; set: string; reset: string; pat
     { key: 'tempera_tuning', field: 'temperaTuning', set: 'handleSetTemperaTuning', reset: 'handleResetTemperaTuning', patches: [{ glyphMotion: 1.3 }, { cameraIntensity: 9, layerImageFrequency: 4, textureResolution: 99 }, { colorMode: 'duo', layerImageDepth: 'front', wholeLineLyrics: true }, { layerImages: [{ id: 'p', name: 'P', align: 'free', verticalAlign: 'bottom', scale: 9, opacity: 0.5 }, { name: 'no id' }] }, { colorMode: 'rainbow', layerImageDepth: 'middle' }] },
     { key: 'lumiere_tuning', field: 'lumiereTuning', set: 'handleSetLumiereTuning', reset: 'handleResetLumiereTuning', patches: [{ lightIntensity: 1.4 }, { lightIntensity: 9, fogOctaves: 4.6, unlitOpacity: 0 }, { renderQuality: 'low', hideTrails: true, windowNeighbors: 2 }, { renderQuality: 'ultra', windowNeighbors: 3 }] },
     { key: 'hanabi_tuning', field: 'hanabiTuning', set: 'handleSetHanabiTuning', reset: 'handleResetHanabiTuning', patches: [{ sparkAmount: 1.4 }, { sparkAmount: 9, sky: -1, blockOpacity: 4 }, { colorMode: 'theme', launches: false, textOnly: true }, { colorMode: 'neon', riseSpeed: Number.NaN }] },
-    { key: 'alleppey_tuning', field: 'alleppeyTuning', set: 'handleSetAlleppeyTuning', reset: 'handleResetAlleppeyTuning', patches: [{ rainAmount: 1.6 }, { rainAmount: 9, sky: -1, bloom: 5 }, { palette: 'emerald', backwaterFrame: false, showHouseboat: false }, { palette: 'invalid', waveMotion: Number.NaN }] },
+    { key: 'alleppey_tuning', field: 'alleppeyTuning', set: 'handleSetAlleppeyTuning', reset: 'handleResetAlleppeyTuning', patches: [{ rainAmount: 1.6, reflectionIntensity: 0.6 }, { rainAmount: 9, sky: -1, bloom: 5, waterCalmness: -2, cameraDrift: 9 }, { palette: 'emerald', showLyricReflection: false, quality: 'high', backwaterFrame: false, showHouseboat: false }, { palette: 'invalid', waterCalmness: Number.NaN, quality: 'ultra' }] },
     { key: 'kerala_tuning', field: 'keralaTuning', set: 'handleSetKeralaTuning', reset: 'handleResetKeralaTuning', patches: [{ fireflyAmount: 1.6 }, { fireflyAmount: 9, sky: -1, bloom: 5 }, { palette: 'monsoon', mountainFrame: false, showWaterfall: false }, { palette: 'invalid', mistDensity: Number.NaN }] },
     { key: 'machi_tuning', field: 'machiTuning', set: 'handleSetMachiTuning', reset: 'handleResetMachiTuning', patches: [{ weather: 'snow' }, { scene: 'beach', timeOfDay: 'noon' }, { scene: 'konbini', timeOfDay: 'dusk', weather: 'fog' }, { weather: 'hail' }, { camera: 'custom', views: { konbini: { azimuth: 30, elevation: -5, zoom: 1.2, panX: 0, panZ: 2 } } }, { motion: true }, { dof: 5, focus: 'manual', focusOffset: -3 }, { quality: { renderScale: 0.5, antialias: 'fxaa', shadows: 'off', reflections: 'low', glow: true, adaptive: false } }] },
     { key: 'nebbia_tuning', field: 'nebbiaTuning', set: 'handleSetNebbiaTuning', reset: 'handleResetNebbiaTuning', patches: [{ mist: 0.4 }, { mist: 9, refog: -1, spotX: 4 }, { appearMode: 'fade', fadeMode: 'fingers' }, { appearMode: 'type', busSpeed: Number.NaN }] },
